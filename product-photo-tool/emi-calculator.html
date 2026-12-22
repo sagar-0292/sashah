@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="EMI Calculator – Home, Car & Personal Loan EMI | Sahaay"><meta property="og:description" content="Free EMI calculator for India: monthly instalment, total interest and total payment for home, car and personal loans. No signup."><meta property="og:url" content="https://sahaay.online/emi-calculator.html">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3849514229245369" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#F7F1E6;--surface:#fff;--surface2:#FBF6EC;--border:#E9DFCC;--text:#201D1B;--text2:#6E6156;--accent:#C4798A;--accent2:#8B5D67;--accent-bg:#F5E4E7;--green:#5C7A5A;--green-bg:#EAF0E4;--red:#B2483F;--red-bg:#F8E9E5;--amber:#A47417;--amber-bg:#F6EAD2;--shadow:0 2px 10px rgba(60,45,20,.07)}
@@ -63,7 +63,8 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style></head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
+</style><link rel="stylesheet" href="theme.css?v=1">
+</head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>EMI Calculator</h1><p class="lede">Work out the monthly instalment on any loan in seconds — home, car, bike or personal — and see exactly how much interest you will pay over the full term.</p>
 <div class="card"><label for="p">Loan amount (₹)</label><input id="p" type="number" step="any" value="500000"><label for="r">Interest rate (% per year)</label><input id="r" type="number" step="any" value="9.5"><label for="y">Tenure (years)</label><input id="y" type="number" step="any" value="5"><div class="stats" id="out"></div><p id="note" style="font-size:13.5px"></p></div>
 <h2>How EMI is calculated</h2><p>EMI stands for Equated Monthly Instalment — the fixed amount you pay your lender every month until the loan closes. Indian banks use the reducing-balance method: each month, interest is charged only on the principal still outstanding, so early EMIs are mostly interest and later EMIs are mostly principal, even though the EMI itself never changes. The formula is EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1), where P is the loan amount, r is the monthly interest rate (annual rate divided by 12) and n is the number of monthly instalments. This calculator applies that exact formula, so the figure should match your bank's sanction letter to within a few rupees of rounding.</p>

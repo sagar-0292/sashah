@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Percentage Calculator – % of, Increase & Difference | Sahaay"><meta property="og:description" content="Free percentage calculator: what is X% of Y, percentage increase or decrease, and percentage difference between two numbers."><meta property="og:url" content="https://sahaay.online/percentage-calculator.html">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3849514229245369" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#F7F1E6;--surface:#fff;--surface2:#FBF6EC;--border:#E9DFCC;--text:#201D1B;--text2:#6E6156;--accent:#C4798A;--accent2:#8B5D67;--accent-bg:#F5E4E7;--green:#5C7A5A;--green-bg:#EAF0E4;--red:#B2483F;--red-bg:#F8E9E5;--amber:#A47417;--amber-bg:#F6EAD2;--shadow:0 2px 10px rgba(60,45,20,.07)}
@@ -63,7 +63,8 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style></head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
+</style><link rel="stylesheet" href="theme.css?v=1">
+</head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>Percentage Calculator</h1><p class="lede">The three percentage questions everyone actually asks — percent of a number, percentage change, and what percent one number is of another — answered instantly.</p>
 <div class="card"><label for="a">First number</label><input id="a" type="number" step="any" value="250"><label for="b">Second number / percent</label><input id="b" type="number" step="any" value="20"><label for="mode">Calculation</label><select id="mode"><option value="of">What is B% of A?</option><option value="change">Percentage change from A to B</option><option value="what">A is what percent of B?</option></select><div class="stats" id="out"></div><p id="note" style="font-size:13.5px"></p></div>
 <h2>The three percentage formulas</h2><p>Almost every percentage question in daily life is one of three shapes. <strong>Percent of a number:</strong> multiply by the percentage and divide by 100 — 20% of 250 is 250 × 20 ÷ 100 = 50. <strong>Percentage change:</strong> subtract the old value from the new, divide by the old value, multiply by 100 — a price rising from ₹250 to ₹300 is a 20% increase, while falling back from ₹300 to ₹250 is only a 16.7% decrease, because the base changed. <strong>What percent is A of B:</strong> divide A by B and multiply by 100 — 45 marks out of 60 is 75%. Pick the shape above and this calculator handles the arithmetic.</p>

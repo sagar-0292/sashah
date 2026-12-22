@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="SIP Calculator – Mutual Fund SIP Returns | Sahaay"><meta property="og:description" content="Free SIP calculator: estimate mutual fund SIP maturity value, invested amount and gains for any monthly amount, return and duration."><meta property="og:url" content="https://sahaay.online/sip-calculator.html">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3849514229245369" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#F7F1E6;--surface:#fff;--surface2:#FBF6EC;--border:#E9DFCC;--text:#201D1B;--text2:#6E6156;--accent:#C4798A;--accent2:#8B5D67;--accent-bg:#F5E4E7;--green:#5C7A5A;--green-bg:#EAF0E4;--red:#B2483F;--red-bg:#F8E9E5;--amber:#A47417;--amber-bg:#F6EAD2;--shadow:0 2px 10px rgba(60,45,20,.07)}
@@ -63,7 +63,8 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style></head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
+</style><link rel="stylesheet" href="theme.css?v=1">
+</head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>SIP Calculator</h1><p class="lede">See what a monthly mutual fund SIP could grow to. Enter your monthly amount, expected return and years — compounding does the heavy lifting.</p>
 <div class="card"><label for="m">Monthly SIP amount (₹)</label><input id="m" type="number" step="any" value="5000"><label for="r">Expected return (% per year)</label><input id="r" type="number" step="any" value="12"><label for="y">Duration (years)</label><input id="y" type="number" step="any" value="15"><div class="stats" id="out"></div><p id="note" style="font-size:13.5px"></p></div>
 <h2>How a SIP grows</h2><p>A Systematic Investment Plan invests a fixed amount into a mutual fund every month. Two forces work for you: rupee-cost averaging, which buys more units when markets fall and fewer when they rise, and compounding, where returns themselves start earning returns. The future value formula used here is FV = P × [((1+i)<sup>n</sup> − 1) ÷ i] × (1+i), where P is the monthly SIP, i the monthly return and n the number of months. The last (1+i) reflects investing at the start of each month, which is how most Indian SIPs are debited.</p>

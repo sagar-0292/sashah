@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Age Calculator – Exact Age in Years, Months & Days | Sahaay"><meta property="og:description" content="Free age calculator: exact age from date of birth in years, months and days, total days lived, and days until your next birthday."><meta property="og:url" content="https://sahaay.online/age-calculator.html">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3849514229245369" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#F7F1E6;--surface:#fff;--surface2:#FBF6EC;--border:#E9DFCC;--text:#201D1B;--text2:#6E6156;--accent:#C4798A;--accent2:#8B5D67;--accent-bg:#F5E4E7;--green:#5C7A5A;--green-bg:#EAF0E4;--red:#B2483F;--red-bg:#F8E9E5;--amber:#A47417;--amber-bg:#F6EAD2;--shadow:0 2px 10px rgba(60,45,20,.07)}
@@ -63,7 +63,8 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style></head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
+</style><link rel="stylesheet" href="theme.css?v=1">
+</head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>Age Calculator</h1><p class="lede">Enter a date of birth and get the exact age in years, months and days — the way government forms, school admissions and exam eligibility actually count it.</p>
 <div class="card"><label for="dob">Date of birth</label><input id="dob" type="date" value="2000-01-15"><label for="on">Age on date</label><input id="on" type="date"><div class="stats" id="out"></div><p id="note" style="font-size:13.5px"></p></div>
 <h2>How exact age is counted</h2><p>Age sounds simple until a form asks for it in years, months and days. The standard method counts completed years first, then completed months since the last birthday, then remaining days — borrowing days from the previous month when the current day-of-month is smaller than the birth day. That borrowing step is where most hand calculations go wrong, especially around month-ends and leap years. This calculator follows the calendar exactly, including February having 29 days in leap years, so the result matches how schools, passport offices and exam boards compute age on a given date.</p>

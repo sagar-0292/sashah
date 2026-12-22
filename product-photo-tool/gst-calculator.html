@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="GST Calculator – Add or Remove GST | Sahaay"><meta property="og:description" content="Free GST calculator for India: add GST to a price or extract GST from a GST-inclusive amount at 5%, 12%, 18% or 28%, with CGST/SGST split."><meta property="og:url" content="https://sahaay.online/gst-calculator.html">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3849514229245369" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#F7F1E6;--surface:#fff;--surface2:#FBF6EC;--border:#E9DFCC;--text:#201D1B;--text2:#6E6156;--accent:#C4798A;--accent2:#8B5D67;--accent-bg:#F5E4E7;--green:#5C7A5A;--green-bg:#EAF0E4;--red:#B2483F;--red-bg:#F8E9E5;--amber:#A47417;--amber-bg:#F6EAD2;--shadow:0 2px 10px rgba(60,45,20,.07)}
@@ -63,7 +63,8 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style></head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
+</style><link rel="stylesheet" href="theme.css?v=1">
+</head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>GST Calculator</h1><p class="lede">Add GST to a base price, or pull the tax out of a GST-inclusive MRP — with the CGST and SGST halves shown separately for your invoice.</p>
 <div class="card"><label for="amt">Amount (₹)</label><input id="amt" type="number" step="any" value="10000"><label for="rate">GST rate</label><select id="rate"><option>5</option><option>12</option><option selected>18</option><option>28</option><option>0</option></select><label for="mode">Amount entered is</label><select id="mode"><option value="ex">Excluding GST (add tax)</option><option value="in">Including GST (extract tax)</option></select><div class="stats" id="out"></div><p id="note" style="font-size:13.5px"></p></div>
 <h2>Adding GST vs extracting GST</h2><p>There are two GST calculations every Indian business does daily, and mixing them up is expensive. If your price excludes GST, tax is simply amount × rate: ₹10,000 at 18% gives ₹1,800 GST and an invoice total of ₹11,800. If your price already includes GST — an MRP, a menu price, a marketplace listing — you cannot just take 18% of the total. The tax inside a GST-inclusive amount is amount × rate ÷ (100 + rate): inside ₹11,800 at 18%, the GST is ₹1,800 and the base is ₹10,000. Taking a flat 18% of ₹11,800 would overstate tax by ₹324 and understate your revenue on every single sale.</p>
