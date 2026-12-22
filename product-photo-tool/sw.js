@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'snaplist-v2';
+const CACHE_NAME = 'sahaay-v3';
 const SHELL_FILES = [
   './',
   './index.html',

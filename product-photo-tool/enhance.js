@@ -114,3 +114,55 @@ if(finder){
   });
 }
 })();
+
+/* Dynamic, live-feeling layer (real data only) */
+(function(){
+"use strict";
+/* Live date + financial year */
+var now=new Date(), months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var fyStart=now.getMonth()>=3?now.getFullYear():now.getFullYear()-1;
+document.querySelectorAll('[data-live-date]').forEach(function(el){
+  el.textContent=now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear()+' · FY '+fyStart+'-'+String(fyStart+1).slice(2);
+});
+/* Rotating popular queries */
+var rot=document.querySelector('[data-rotator]');
+if(rot&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var items=rot.getAttribute('data-rotator').split('|'),i=0;
+  setInterval(function(){i=(i+1)%items.length;rot.style.opacity=0;setTimeout(function(){rot.textContent=items[i];rot.style.opacity=1;},220);},3400);
+  rot.style.transition='opacity .22s';
+}
+/* Animated counters */
+var counters=document.querySelectorAll('[data-count]');
+if('IntersectionObserver' in window&&counters.length){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    var end=parseFloat(e.target.getAttribute('data-count')),t0=null;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  });},{threshold:.4});
+  counters.forEach(function(c){io.observe(c);});
+}
+/* Scroll reveals */
+var secs=document.querySelectorAll('.section');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target);}});},{threshold:.08});
+  secs.forEach(function(s){s.classList.add('reveal');io2.observe(s);});
+}
+/* Hero mini EMI calculator */
+var amt=document.getElementById('mcAmount'),rate=document.getElementById('mcRate'),yrs=document.getElementById('mcYears');
+if(amt&&rate&&yrs){
+  var fmt=function(n){return '₹'+Math.round(n).toLocaleString('en-IN');};
+  function calc(){
+    var P=+amt.value,r=+rate.value/1200,n=+yrs.value*12;
+    var emi=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;
+    document.getElementById('mcAmountVal').textContent=fmt(P);
+    document.getElementById('mcRateVal').textContent=(+rate.value).toFixed(1)+'%';
+    document.getElementById('mcYearsVal').textContent=yrs.value+' years';
+    document.getElementById('mcEmi').textContent=fmt(emi);
+    document.getElementById('mcInterest').textContent='Total interest '+fmt(emi*n-P)+' over '+yrs.value+' years';
+    [amt,rate,yrs].forEach(function(s){s.style.setProperty('--fill',((s.value-s.min)/(s.max-s.min)*100)+'%');});
+  }
+  [amt,rate,yrs].forEach(function(s){s.addEventListener('input',calc);});
+  calc();
+}
+})();
