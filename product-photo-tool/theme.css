@@ -271,3 +271,7 @@ input,textarea,select{border-radius:8px}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 .footnote{font-size:12.5px;color:var(--text3);border-top:1px solid var(--border);padding-top:12px;margin-top:26px}
+
+/* Logo mark — white S + amber help-plus on deep green (fixes blank square: v3 override had painted over the mark) */
+.brand::before,.brand-mark{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2711%27%20fill%3D%27%230B6B4F%27%2F%3E%3Cpath%20d%3D%27M31.5%2016.2c-1.9-3.4-5.6-5.2-9.3-4.6-4.9.8-7.8%204.6-6.6%208.6%201.1%203.7%204.7%204.7%208.2%205.7%203.9%201.1%207.7%202.2%208%206%20.3%204.4-3.7%207.6-8.6%207.6-4.2%200-8-2-9.9-5.5%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M37.5%207v7M34%2010.5h7%27%20stroke%3D%27%23E8A33D%27%20stroke-width%3D%273.4%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");background-size:cover;background-position:center;box-shadow:none;border-radius:7px;color:transparent;font-size:0}
+.brand-mark svg{display:block;width:100%;height:100%}
