@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify Product Descriptions That Sell: Structure & Examples | Sahaay</title>
+<meta name="description" content="The Shopify product page structure that answers buyer questions in the right order — headline benefit, scannable features, specs, trust and FAQ — with examples.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sahaay.online/guide-shopify-descriptions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shopify Product Descriptions That Sell: Structure & Examples | Sahaay">
+<meta property="og:description" content="The Shopify product page structure that answers buyer questions in the right order — headline benefit, scannable features, specs, trust and FAQ — with examples.">
+<meta property="og:url" content="https://sahaay.online/guide-shopify-descriptions.html">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3849514229245369" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#F7F1E6;--surface:#fff;--surface2:#FBF6EC;--border:#E9DFCC;--text:#201D1B;--text2:#6E6156;--accent:#C4798A;--accent2:#8B5D67;--accent-bg:#F5E4E7;--green:#5C7A5A;--green-bg:#EAF0E4;--red:#B2483F;--red-bg:#F8E9E5;--amber:#A47417;--amber-bg:#F6EAD2;--shadow:0 2px 10px rgba(60,45,20,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#17140F;--surface:#221E17;--surface2:#2A251C;--border:#3D3527;--text:#F5EEE1;--text2:#C4B8A3;--accent:#E39BAB;--accent2:#F0B8C4;--accent-bg:#3A2A2E;--green:#8FB08A;--green-bg:#22301F;--red:#E08A80;--red-bg:#3A2420;--amber:#D9B25E;--amber-bg:#382E17}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+header.site{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:10}
+.nav{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:var(--text)}
+.brand span{color:var(--accent)}
+nav.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav.links a{color:var(--text2);font-weight:500}
+main{max-width:960px;margin:0 auto;padding:36px 20px 56px}
+.narrow{max-width:760px;margin:0 auto}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin-bottom:12px}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:23px;margin:34px 0 10px}
+h3{font-size:16px;margin:22px 0 8px}
+p,li{color:var(--text2);font-size:15.5px;margin-bottom:12px}
+ul,ol{padding-left:22px;margin-bottom:14px}
+.lede{font-size:17px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:20px 0}
+.grid .card{margin:0}
+.grid h3{margin-top:0}.grid h3 a{color:var(--text)}
+.tag{display:inline-block;background:var(--accent-bg);color:var(--accent2);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px;color:var(--text)}
+input,textarea,select{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button,.btn{display:inline-block;background:var(--accent2);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:18px}
+button:hover,.btn:hover{opacity:.9;text-decoration:none}
+button.secondary{background:var(--surface2);color:var(--accent2);border:1px solid var(--border)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--text2)}
+.check{padding:10px 14px;border-radius:10px;margin-bottom:8px;font-size:14.5px}
+.check.ok{background:var(--green-bg);color:var(--green)}
+.check.warn{background:var(--amber-bg);color:var(--amber)}
+.check.bad{background:var(--red-bg);color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;color:var(--text2)}
+th{background:var(--surface2);color:var(--text)}
+.tablewrap{overflow-x:auto}
+.example{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.example p{margin-bottom:6px}
+.before{color:var(--red)}.after{color:var(--green)}
+output,.output{display:block;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:15px;color:var(--text);margin-top:16px;min-height:60px}
+.note{font-size:13.5px;color:var(--text2)}
+footer.site{border-top:1px solid var(--border);margin-top:20px}
+.foot{max-width:960px;margin:0 auto;padding:28px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--text2)}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--text2);font-weight:500}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a>
+<nav class="links"><a href="/">Home</a><a href="tools.html">Tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main><div class="narrow"><h1>Shopify product descriptions that sell</h1>
+<p class="lede">On your own store there is no marketplace traffic to borrow — your product page must do all the persuading. Here is the structure that answers buyer questions in the order they ask them.</p>
+<h2>The structure</h2>
+<ol>
+<li><strong>Headline benefit (1–2 lines).</strong> Not the product name repeated, but the outcome: "A 1-litre steel bottle that keeps water cold through a full Mumbai commute — and fits your bag's side pocket."</li>
+<li><strong>Scannable feature bullets (4–6).</strong> Each bullet pairs a feature with its benefit: "Double-wall vacuum insulation — ice-cold for 18 hours, no sweating on your desk."</li>
+<li><strong>Specifications.</strong> Size, weight, material, what's in the box, care instructions. Specifics reduce returns and "quick question" emails.</li>
+<li><strong>Trust block.</strong> Shipping time and cost, returns window, COD/UPI availability, warranty — stated plainly, near the buy button.</li>
+<li><strong>Mini-FAQ.</strong> The three questions every customer asks, answered on the page.</li>
+</ol>
+<h2>Example</h2>
+<div class="example"><p><strong>Weak:</strong> "High quality kurti. Best fabric. Buy now. Limited stock!!!"</p>
+<p><strong>Strong:</strong> "Handloom cotton that breathes through a humid afternoon — with pockets deep enough for your phone. • 100% handloom cotton, pre-washed so it won't shrink • Straight fit, side slits, sizes S–XXL (size chart below) • Natural indigo dye; colour deepens with washing • Free shipping over ₹999, COD available, 7-day easy size exchange"</p></div>
+<h2>Write for search, too</h2>
+<p>Unlike Amazon or Etsy, Shopify traffic largely comes from Google, Instagram and ads — so your product title and description should contain the phrases buyers search ("handloom cotton kurti with pockets"), and your page title and meta description should read like an invitation, not a keyword list. One product, one clear primary keyword, used naturally in the title, first paragraph and image alt text.</p>
+<h2>Trust is the conversion rate</h2>
+<p>Shoppers on an unfamiliar store are deciding whether you are real. Real photos (including one on a person or in use), a visible returns policy, delivery estimates with dates, customer reviews, and a working contact page all move that decision. So does honest pricing: if you run a discount, show the comparison price truthfully and check the maths with our <a href="discount-calculator.html">discount &amp; GST calculator</a> and <a href="seller-profit-calculator.html">profit calculator</a> before the sale goes live.</p>
+<h2>Keep it maintainable</h2>
+<p>Use one description template for your whole catalogue so every product page answers the same questions in the same order — consistency looks professional and makes updates fast. Draft the first version from a photo with <a href="/">SnapList</a>, then edit in your brand's voice and the specifics only you know.</p>
+</div></main>
+<footer class="site"><div class="foot"><div>© 2026 Sahaay — free tools for online sellers.</div>
+<nav><a href="/">Home</a><a href="tools.html">Tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div></footer>
+
+</body>
+</html>

@@ -1,27 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sagar-0292.github.io/sashah/product-photo-tool/</loc>
-    <lastmod>2026-09-22</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://sahaay.online/</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sagar-0292.github.io/sashah/product-photo-tool/how-it-works.html</loc>
-    <lastmod>2026-09-22</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://sahaay.online/how-it-works.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sagar-0292.github.io/sashah/product-photo-tool/about.html</loc>
-    <lastmod>2026-09-22</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://sahaay.online/about.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sagar-0292.github.io/sashah/product-photo-tool/privacy.html</loc>
-    <lastmod>2026-09-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <loc>https://sahaay.online/privacy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/tools.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/amazon-title-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/seller-profit-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/discount-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/whatsapp-catalogue-message.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/hashtag-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/guides.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/guide-amazon-listing-title.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/guide-etsy-seo.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/guide-instagram-selling.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/guide-shopify-descriptions.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/guide-where-to-sell-india.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sahaay.online/contact.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.5</priority>
   </url>
 </urlset>

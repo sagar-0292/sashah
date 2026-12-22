@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount & GST Calculator (India) – % Off, GST Inclusive/Exclusive | Sahaay</title>
+<meta name="description" content="Free discount calculator for Indian sellers and shoppers: percentage or flat discount plus GST at 0/5/12/18/28%, with GST-inclusive and GST-exclusive modes.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sahaay.online/discount-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Discount & GST Calculator (India) – % Off, GST Inclusive/Exclusive | Sahaay">
+<meta property="og:description" content="Free discount calculator for Indian sellers and shoppers: percentage or flat discount plus GST at 0/5/12/18/28%, with GST-inclusive and GST-exclusive modes.">
+<meta property="og:url" content="https://sahaay.online/discount-calculator.html">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3849514229245369" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#F7F1E6;--surface:#fff;--surface2:#FBF6EC;--border:#E9DFCC;--text:#201D1B;--text2:#6E6156;--accent:#C4798A;--accent2:#8B5D67;--accent-bg:#F5E4E7;--green:#5C7A5A;--green-bg:#EAF0E4;--red:#B2483F;--red-bg:#F8E9E5;--amber:#A47417;--amber-bg:#F6EAD2;--shadow:0 2px 10px rgba(60,45,20,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#17140F;--surface:#221E17;--surface2:#2A251C;--border:#3D3527;--text:#F5EEE1;--text2:#C4B8A3;--accent:#E39BAB;--accent2:#F0B8C4;--accent-bg:#3A2A2E;--green:#8FB08A;--green-bg:#22301F;--red:#E08A80;--red-bg:#3A2420;--amber:#D9B25E;--amber-bg:#382E17}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+header.site{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:10}
+.nav{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:var(--text)}
+.brand span{color:var(--accent)}
+nav.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav.links a{color:var(--text2);font-weight:500}
+main{max-width:960px;margin:0 auto;padding:36px 20px 56px}
+.narrow{max-width:760px;margin:0 auto}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin-bottom:12px}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:23px;margin:34px 0 10px}
+h3{font-size:16px;margin:22px 0 8px}
+p,li{color:var(--text2);font-size:15.5px;margin-bottom:12px}
+ul,ol{padding-left:22px;margin-bottom:14px}
+.lede{font-size:17px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:20px 0}
+.grid .card{margin:0}
+.grid h3{margin-top:0}.grid h3 a{color:var(--text)}
+.tag{display:inline-block;background:var(--accent-bg);color:var(--accent2);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px;color:var(--text)}
+input,textarea,select{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button,.btn{display:inline-block;background:var(--accent2);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:18px}
+button:hover,.btn:hover{opacity:.9;text-decoration:none}
+button.secondary{background:var(--surface2);color:var(--accent2);border:1px solid var(--border)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--text2)}
+.check{padding:10px 14px;border-radius:10px;margin-bottom:8px;font-size:14.5px}
+.check.ok{background:var(--green-bg);color:var(--green)}
+.check.warn{background:var(--amber-bg);color:var(--amber)}
+.check.bad{background:var(--red-bg);color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;color:var(--text2)}
+th{background:var(--surface2);color:var(--text)}
+.tablewrap{overflow-x:auto}
+.example{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.example p{margin-bottom:6px}
+.before{color:var(--red)}.after{color:var(--green)}
+output,.output{display:block;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:15px;color:var(--text);margin-top:16px;min-height:60px}
+.note{font-size:13.5px;color:var(--text2)}
+footer.site{border-top:1px solid var(--border);margin-top:20px}
+.foot{max-width:960px;margin:0 auto;padding:28px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--text2)}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--text2);font-weight:500}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a>
+<nav class="links"><a href="/">Home</a><a href="tools.html">Tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main><div class="narrow"><h1>Discount &amp; GST Calculator</h1>
+<p class="lede">Work out the final price after a percentage or flat discount, with Indian GST handled correctly whether your price already includes GST or not.</p>
+<div class="card">
+<div class="row">
+<div><label for="price">Original price (₹)</label><input id="price" type="number" min="0" value="1000"></div>
+<div><label for="mode">Discount type</label><select id="mode"><option value="pct">Percentage off (%)</option><option value="flat">Flat amount off (₹)</option></select></div>
+<div><label for="val">Discount value</label><input id="val" type="number" min="0" value="20"></div>
+<div><label for="rate">GST rate</label><select id="rate"><option value="0">0% (exempt/nil)</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div>
+</div>
+<label style="font-weight:500"><input id="incl" type="checkbox" checked style="width:auto;margin-right:8px">Price already includes GST (typical MRP / consumer price)</label>
+<div class="stats">
+<div class="stat"><b id="final">–</b><span>final price to pay</span></div>
+<div class="stat"><b id="saved">–</b><span>you save</span></div>
+<div class="stat"><b id="base">–</b><span>price before GST</span></div>
+<div class="stat"><b id="gst">–</b><span>GST amount</span></div>
+</div>
+<p class="note" id="summary"></p>
+</div>
+<h2>GST-inclusive vs GST-exclusive: which should you pick?</h2>
+<p>In India, prices shown to consumers — MRP on packaging, prices on Amazon or Flipkart listings, a rate card in a WhatsApp catalogue — are almost always <strong>GST-inclusive</strong>: the tax is already inside the number the customer sees. When you discount such a price, the discount comes off the inclusive amount, and the GST portion is then worked out backwards from what remains. That is what the ticked checkbox does: final price first, then split into base value plus tax for your invoice.</p>
+<p><strong>GST-exclusive</strong> pricing is common in B2B quotes, wholesale rate lists and service proposals, where the quoted figure is the base value and GST is added on top. Untick the box for that case: the discount applies to the base price, and GST is calculated on the discounted base. Mixing the two up is one of the most common small-seller accounting errors — it either overstates your tax liability or quietly eats your margin, so it is worth the two seconds to choose correctly.</p>
+<h2>Choosing the right GST rate</h2>
+<p>Most goods and services in India fall into the 5%, 12%, 18% or 28% slabs, with some essentials at 0%. The correct rate depends on your product's HSN code and current notifications, and rates do change — always verify your slab with your CA or the latest GST rate schedule rather than copying a competitor's invoice. This calculator simply does the arithmetic for whichever rate you select; it is not tax advice.</p>
+<h2>Designing discounts that do not kill your margin</h2>
+<p>A "20% off" banner feels harmless, but 20% off the selling price can be 50% or more off your profit, because your costs do not shrink with the discount. Before announcing a sale, run the discounted price through our <a href="seller-profit-calculator.html">seller profit calculator</a> and check it stays above your break-even. A useful habit: decide the lowest final price you can accept first, then work backwards to the headline discount percentage you can advertise. Round final prices (₹799 rather than ₹803.20) also convert noticeably better in listings and WhatsApp catalogues.</p>
+</div></main>
+<footer class="site"><div class="foot"><div>© 2026 Sahaay — free tools for online sellers.</div>
+<nav><a href="/">Home</a><a href="tools.html">Tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div></footer>
+<script>
+function fmt(n){return '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function calc(){
+ var price=+document.getElementById('price').value||0, mode=document.getElementById('mode').value,
+ val=+document.getElementById('val').value||0, rate=+document.getElementById('rate').value||0,
+ incl=document.getElementById('incl').checked;
+ var discounted = mode==='pct' ? price*(1-val/100) : Math.max(0,price-val);
+ var saved=price-discounted, base, gst, final;
+ if(incl){final=discounted;base=rate?final/(1+rate/100):final;gst=final-base;}
+ else{base=discounted;gst=base*rate/100;final=base+gst;}
+ document.getElementById('final').textContent=fmt(final);
+ document.getElementById('saved').textContent=fmt(saved)+(price?' ('+(saved/price*100).toFixed(1)+'%)':'');
+ document.getElementById('base').textContent=fmt(base);
+ document.getElementById('gst').textContent=fmt(gst)+' @ '+rate+'%';
+ document.getElementById('summary').textContent='You pay '+fmt(final)+' — that is '+fmt(base)+' + '+fmt(gst)+' GST ('+rate+'%), after saving '+fmt(saved)+' on '+fmt(price)+'.';
+}
+['price','mode','val','rate','incl'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});calc();
+</script>
+</body>
+</html>

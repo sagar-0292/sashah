@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Title Checker – Length, Caps & Keyword Score | Sahaay</title>
+<meta name="description" content="Free Amazon product title checker: character count vs 200, ALL-CAPS detection, repeated keywords, banned promotional phrases and a title score with fixes.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sahaay.online/amazon-title-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amazon Title Checker – Length, Caps & Keyword Score | Sahaay">
+<meta property="og:description" content="Free Amazon product title checker: character count vs 200, ALL-CAPS detection, repeated keywords, banned promotional phrases and a title score with fixes.">
+<meta property="og:url" content="https://sahaay.online/amazon-title-checker.html">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3849514229245369" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#F7F1E6;--surface:#fff;--surface2:#FBF6EC;--border:#E9DFCC;--text:#201D1B;--text2:#6E6156;--accent:#C4798A;--accent2:#8B5D67;--accent-bg:#F5E4E7;--green:#5C7A5A;--green-bg:#EAF0E4;--red:#B2483F;--red-bg:#F8E9E5;--amber:#A47417;--amber-bg:#F6EAD2;--shadow:0 2px 10px rgba(60,45,20,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#17140F;--surface:#221E17;--surface2:#2A251C;--border:#3D3527;--text:#F5EEE1;--text2:#C4B8A3;--accent:#E39BAB;--accent2:#F0B8C4;--accent-bg:#3A2A2E;--green:#8FB08A;--green-bg:#22301F;--red:#E08A80;--red-bg:#3A2420;--amber:#D9B25E;--amber-bg:#382E17}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+header.site{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:10}
+.nav{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:var(--text)}
+.brand span{color:var(--accent)}
+nav.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav.links a{color:var(--text2);font-weight:500}
+main{max-width:960px;margin:0 auto;padding:36px 20px 56px}
+.narrow{max-width:760px;margin:0 auto}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin-bottom:12px}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:23px;margin:34px 0 10px}
+h3{font-size:16px;margin:22px 0 8px}
+p,li{color:var(--text2);font-size:15.5px;margin-bottom:12px}
+ul,ol{padding-left:22px;margin-bottom:14px}
+.lede{font-size:17px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:20px 0}
+.grid .card{margin:0}
+.grid h3{margin-top:0}.grid h3 a{color:var(--text)}
+.tag{display:inline-block;background:var(--accent-bg);color:var(--accent2);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px;color:var(--text)}
+input,textarea,select{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button,.btn{display:inline-block;background:var(--accent2);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:18px}
+button:hover,.btn:hover{opacity:.9;text-decoration:none}
+button.secondary{background:var(--surface2);color:var(--accent2);border:1px solid var(--border)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--text2)}
+.check{padding:10px 14px;border-radius:10px;margin-bottom:8px;font-size:14.5px}
+.check.ok{background:var(--green-bg);color:var(--green)}
+.check.warn{background:var(--amber-bg);color:var(--amber)}
+.check.bad{background:var(--red-bg);color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;color:var(--text2)}
+th{background:var(--surface2);color:var(--text)}
+.tablewrap{overflow-x:auto}
+.example{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.example p{margin-bottom:6px}
+.before{color:var(--red)}.after{color:var(--green)}
+output,.output{display:block;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:15px;color:var(--text);margin-top:16px;min-height:60px}
+.note{font-size:13.5px;color:var(--text2)}
+footer.site{border-top:1px solid var(--border);margin-top:20px}
+.foot{max-width:960px;margin:0 auto;padding:28px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--text2)}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--text2);font-weight:500}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a>
+<nav class="links"><a href="/">Home</a><a href="tools.html">Tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main><div class="narrow"><h1>Amazon Title Checker</h1>
+<p class="lede">Paste your product title and get an instant score with specific fixes — length, capitalisation, repeated keywords, promotional phrases and special characters.</p>
+<div class="card">
+<label for="title">Your product title</label>
+<textarea id="title" rows="3" placeholder="e.g. Stainless Steel Water Bottle 1 Litre, Leak-Proof Flask for Gym, Office and Travel – Pack of 1, Silver"></textarea>
+<div class="stats">
+<div class="stat"><b id="chars">0</b><span>characters</span></div>
+<div class="stat"><b id="words">0</b><span>words</span></div>
+<div class="stat"><b id="left">200</b><span>characters left (of 200)</span></div>
+<div class="stat"><b id="score">–</b><span>title score</span></div>
+</div>
+<div id="results"></div>
+</div>
+<h2>Why your Amazon title matters so much</h2>
+<p>On Amazon, the title does three jobs at once. First, it is the single most heavily weighted field in Amazon's search index, so the words in your title decide which searches your product can appear in at all. Second, it is what a shopper reads in the search results — often truncated on mobile to the first 60–80 characters — so the opening words decide whether they tap your listing or a competitor's. Third, it is a compliance surface: Amazon's style guidelines prohibit promotional language, excessive capitalisation and most special characters, and listings that break the rules can be suppressed, meaning they disappear from search entirely until fixed. A title is therefore not decoration; it is simultaneously your SEO, your ad copy and a rules checklist.</p>
+<h2>The 200-character guideline</h2>
+<p>Most Amazon categories cap titles at around 200 characters including spaces, and some categories allow less. Going over does not just look messy — Amazon may truncate the title in search results, reject the listing update in Seller Central, or flag it for correction. Equally, a very short title wastes the most valuable keyword space you own. The sweet spot for most products is roughly 120–190 characters: long enough to include your brand, the core product keyword, the key attribute buyers filter on (size, material, count, compatibility), and one or two use-case phrases, but short enough to stay readable. Remember that shoppers on phones see only the first part, so front-load the words that identify the product and differentiate it, and push secondary details toward the end.</p>
+<h2>What this checker looks for</h2>
+<ul>
+<li><strong>Length</strong> against the 200-character guideline, with a warning when you are close to the limit or leaving space unused.</li>
+<li><strong>ALL-CAPS words.</strong> Amazon requires Title Case; fully capitalised words (other than genuine acronyms like USB or LED) look like shouting and breach style rules.</li>
+<li><strong>Repeated words.</strong> Keyword stuffing — "bottle steel bottle flask bottle" — does not improve ranking. Amazon indexes each word once, so repeats simply burn characters you could spend on a new attribute.</li>
+<li><strong>Promotional phrases</strong> such as "best seller", "free shipping", "limited time offer" or "lowest price". These are prohibited in titles because they are claims Amazon cannot verify and they go stale; put offers in coupons and promotions instead.</li>
+<li><strong>Special characters</strong> like !, $, ? and decorative symbols, which are banned or stripped and can trigger suppression.</li>
+<li><strong>Numbers and specifics.</strong> Sizes, counts and dimensions ("500ml", "Pack of 4", "32-inch") help buyers self-select and reduce returns from wrong-size orders.</li>
+</ul>
+<h2>How to write a title that scores well</h2>
+<p>A reliable structure is: <strong>Brand + Core Product Keyword + Key Attribute + Size/Quantity + Use Case or Audience</strong>. For example: "AquaSteel Stainless Steel Water Bottle 1 Litre, Leak-Proof Insulated Flask for Gym, Office and Travel". Every phrase earns its place, nothing repeats, and a shopper scanning search results knows exactly what it is within two seconds. Write for the buyer first and the algorithm second — but make sure the exact words buyers type ("water bottle 1 litre", not just "hydration flask") appear naturally in the title.</p>
+<p>Run each draft through the checker above, fix anything flagged red, and treat amber warnings as judgement calls. For worked before-and-after examples, read our <a href="guide-amazon-listing-title.html">guide to writing Amazon listing titles</a>. Selling on other platforms too? The same principles, adjusted for each marketplace, are covered in our <a href="guides.html">seller guides</a>, and you can generate a first draft automatically with <a href="/">SnapList</a>.</p>
+</div></main>
+<footer class="site"><div class="foot"><div>© 2026 Sahaay — free tools for online sellers.</div>
+<nav><a href="/">Home</a><a href="tools.html">Tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div></footer>
+<script>
+var promo=["best seller","bestseller","free shipping","free delivery","limited time","sale","discount","offer","cheap","lowest price","best price","no.1","#1","number one","top rated","must buy","buy now","hurry","guaranteed","100% original","premium quality","hot deal","clearance"];
+function check(){
+ var t=document.getElementById('title').value.trim();
+ var chars=t.length;
+ var words=t?t.split(/\s+/):[];
+ document.getElementById('chars').textContent=chars;
+ document.getElementById('words').textContent=words.length;
+ document.getElementById('left').textContent=Math.max(0,200-chars);
+ var checks=[],score=100;
+ if(!t){document.getElementById('results').innerHTML='<div class="check warn">Paste a title above to see your score and checks.</div>';document.getElementById('score').textContent='–';return;}
+ if(chars>200){score-=25;checks.push(['bad','Too long: '+chars+' characters. Amazon truncates or rejects titles over about 200 characters in most categories — cut '+ (chars-200) +' characters, starting with filler words.']);}
+ else if(chars>180){score-=5;checks.push(['warn','Close to the limit at '+chars+'/200 characters. Fine today, but leave headroom if you may add a size or pack variant later.']);}
+ else if(chars<60){score-=15;checks.push(['warn','Quite short at '+chars+' characters. You are leaving searchable space unused — add material, size, use-case or audience keywords buyers actually type.']);}
+ else checks.push(['ok','Length looks good: '+chars+' of 200 characters.']);
+ var caps=words.filter(function(w){var s=w.replace(/[^A-Za-z]/g,'');return s.length>2&&s===s.toUpperCase();});
+ if(caps.length){score-=Math.min(20,caps.length*5);checks.push(['bad','ALL-CAPS words found: '+caps.join(', ')+'. Amazon style rules prohibit shouting in titles; use Title Case instead.']);}
+ else checks.push(['ok','No ALL-CAPS shouting.']);
+ var freq={},dups=[];
+ words.forEach(function(w){var k=w.toLowerCase().replace(/[^a-z0-9]/g,'');if(k.length>2){freq[k]=(freq[k]||0)+1;}});
+ Object.keys(freq).forEach(function(k){if(freq[k]>1)dups.push(k+' ×'+freq[k]);});
+ if(dups.length){score-=Math.min(20,dups.length*6);checks.push(['warn','Repeated words: '+dups.join(', ')+'. Repeating a keyword does not boost ranking and wastes characters — replace repeats with a different attribute or synonym.']);}
+ else checks.push(['ok','No repeated keywords.']);
+ var low=t.toLowerCase(),found=promo.filter(function(p){return low.indexOf(p)>-1;});
+ if(found.length){score-=Math.min(25,found.length*10);checks.push(['bad','Promotional phrases found: "'+found.join('", "')+'". Amazon prohibits promotional claims like "best seller" or "free shipping" in titles and may suppress the listing.']);}
+ else checks.push(['ok','No promotional phrases.']);
+ var specials=t.match(/[!$?_*~^\\@#%+=<>]/g);
+ if(specials){score-=Math.min(15,specials.length*4);checks.push(['warn','Special characters found: '+specials.join(' ')+'. Most symbols are banned or stripped in Amazon titles; keep hyphens, commas and brackets only where they help readability.']);}
+ else checks.push(['ok','No problematic special characters.']);
+ if(/\d/.test(t))checks.push(['ok','Includes a number (size, quantity or dimension) — specific titles convert better.']);
+ else{score-=8;checks.push(['warn','No numbers found. Adding size, count or dimensions (e.g. "500ml", "Pack of 2") helps buyers filter and trust the listing.']);}
+ if(words.length&&/^[A-Z]/.test(words[0]))checks.push(['ok','Starts capitalised — put your brand name first if this is a branded product.']);
+ score=Math.max(0,Math.min(100,score));
+ document.getElementById('score').textContent=score+'/100';
+ document.getElementById('results').innerHTML=checks.map(function(c){return '<div class="check '+c[0]+'">'+c[1]+'</div>';}).join('');
+}
+document.getElementById('title').addEventListener('input',check);check();
+</script>
+</body>
+</html>
