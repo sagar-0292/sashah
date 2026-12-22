@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In-Hand Salary Calculator – CTC to Take-Home | Sahaay</title><meta name="description" content="CTC to in-hand salary calculator for India: estimate monthly take-home after PF, income tax (new regime) and professional tax."><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sahaay.online/salary-calculator.html">
+<meta property="og:type" content="website"><meta property="og:title" content="In-Hand Salary Calculator – CTC to Take-Home | Sahaay"><meta property="og:description" content="CTC to in-hand salary calculator for India: estimate monthly take-home after PF, income tax (new regime) and professional tax."><meta property="og:url" content="https://sahaay.online/salary-calculator.html">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3849514229245369" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#F7F1E6;--surface:#fff;--surface2:#FBF6EC;--border:#E9DFCC;--text:#201D1B;--text2:#6E6156;--accent:#C4798A;--accent2:#8B5D67;--accent-bg:#F5E4E7;--green:#5C7A5A;--green-bg:#EAF0E4;--red:#B2483F;--red-bg:#F8E9E5;--amber:#A47417;--amber-bg:#F6EAD2;--shadow:0 2px 10px rgba(60,45,20,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#17140F;--surface:#221E17;--surface2:#2A251C;--border:#3D3527;--text:#F5EEE1;--text2:#C4B8A3;--accent:#E39BAB;--accent2:#F0B8C4;--accent-bg:#3A2A2E;--green:#8FB08A;--green-bg:#22301F;--red:#E08A80;--red-bg:#3A2420;--amber:#D9B25E;--amber-bg:#382E17}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+header.site{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:10}
+.nav{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:var(--text)}
+.brand span{color:var(--accent)}
+nav.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav.links a{color:var(--text2);font-weight:500}
+main{max-width:960px;margin:0 auto;padding:36px 20px 56px}
+.narrow{max-width:760px;margin:0 auto}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin-bottom:12px}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:23px;margin:34px 0 10px}
+h3{font-size:16px;margin:22px 0 8px}
+p,li{color:var(--text2);font-size:15.5px;margin-bottom:12px}
+ul,ol{padding-left:22px;margin-bottom:14px}
+.lede{font-size:17px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:20px 0}
+.grid .card{margin:0}
+.grid h3{margin-top:0}.grid h3 a{color:var(--text)}
+.tag{display:inline-block;background:var(--accent-bg);color:var(--accent2);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px;color:var(--text)}
+input,textarea,select{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button,.btn{display:inline-block;background:var(--accent2);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:18px}
+button:hover,.btn:hover{opacity:.9;text-decoration:none}
+button.secondary{background:var(--surface2);color:var(--accent2);border:1px solid var(--border)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--text2)}
+.check{padding:10px 14px;border-radius:10px;margin-bottom:8px;font-size:14.5px}
+.check.ok{background:var(--green-bg);color:var(--green)}
+.check.warn{background:var(--amber-bg);color:var(--amber)}
+.check.bad{background:var(--red-bg);color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;color:var(--text2)}
+th{background:var(--surface2);color:var(--text)}
+.tablewrap{overflow-x:auto}
+.example{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.example p{margin-bottom:6px}
+.before{color:var(--red)}.after{color:var(--green)}
+output,.output{display:block;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:15px;color:var(--text);margin-top:16px;min-height:60px}
+.note{font-size:13.5px;color:var(--text2)}
+footer.site{border-top:1px solid var(--border);margin-top:20px}
+.foot{max-width:960px;margin:0 auto;padding:28px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--text2)}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--text2);font-weight:500}
+.hidden{display:none}
+</style></head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
+<h1>In-Hand Salary Calculator</h1><p class="lede">Convert your CTC offer into the amount that actually lands in your bank account each month, after provident fund, income tax and professional tax.</p>
+<div class="card"><label for="ctc">Annual CTC (₹)</label><input id="ctc" type="number" step="any" value="1200000"><label for="basic">Basic salary (% of CTC)</label><input id="basic" type="number" step="any" value="50"><label for="pt">Professional tax (₹/month)</label><input id="pt" type="number" step="any" value="200"><div class="stats" id="out"></div><p id="note" style="font-size:13.5px"></p></div>
+<h2>Why CTC is not your salary</h2><p>CTC — cost to company — is everything your employer spends on you, not what you receive. Inside a typical Indian CTC sit basic salary, house rent allowance, special allowance, the employer's provident fund contribution, gratuity provision, insurance premiums and sometimes a variable bonus that may or may not be paid in full. From the cash part, your employer then deducts your own PF contribution (12% of basic, often capped at ₹1,800 a month), income tax as TDS, and professional tax where your state levies it. That is why two offers with the same CTC can produce noticeably different monthly bank credits.</p>
+<h2>How this estimate works</h2><p>Enter your CTC and the basic-salary percentage from your offer letter — 40–50% is common. The calculator estimates employee PF, applies the new-regime tax slabs for FY 2025-26 with the ₹75,000 standard deduction and the rebate up to ₹12 lakh taxable income, subtracts professional tax, and divides what remains by twelve. It assumes employer PF is already inside CTC, which is standard. If your CTC includes a large variable component, run the numbers once with full CTC and once without the variable part to see your guaranteed floor.</p>
+<h2>A worked example</h2><p>On a ₹12,00,000 CTC with 50% basic, PF is capped at ₹21,600 a year and taxable income falls below the ₹12 lakh rebate threshold, so income tax is nil. After PF and ₹200 a month professional tax, in-hand pay is roughly ₹96,000 a month — noticeably less than the ₹1,00,000 a month the CTC headline suggests, but with no tax deducted. At higher CTCs, tax becomes the biggest gap between CTC and take-home.</p>
+<h2>Frequently asked questions</h2><h3>Why is my first month's salary lower?</h3><p>Joining mid-month, PF account setup and TDS spread across remaining months can all shrink early payslips. Compare a full normal month instead.</p><h3>Does HRA reduce tax here?</h3><p>HRA exemption belongs to the old regime. This calculator uses the new regime, where HRA is fully taxable but rates and the rebate are more generous.</p><h3>What about gratuity?</h3><p>Gratuity is paid after five years of service and is often shown inside CTC. It is not monthly income, so treat that slice as deferred, not spendable.</p><div class="card"><p><strong>Disclaimer:</strong> This calculator gives an estimate for planning only and is not financial, tax or investment advice. Actual amounts depend on your bank, employer, lender and current law — please verify before making decisions.</p></div>
+<h2>More free tools</h2><p>Try the <a href="emi-calculator.html">EMI calculator</a>, <a href="sip-calculator.html">SIP calculator</a>, <a href="income-tax-calculator.html">income tax calculator</a>, <a href="salary-calculator.html">in-hand salary calculator</a>, <a href="gst-calculator.html">GST calculator</a> and <a href="calculators.html">all Sahaay calculators</a>. Selling online? See our <a href="tools.html">seller tools</a> and <a href="/">SnapList AI listing generator</a>.</p>
+</div></main><footer style="border-top:1px solid var(--border);padding:26px 20px;text-align:center;font-size:13.5px;color:var(--text2)"><a href="/">Sahaay home</a> · <a href="calculators.html">Calculators</a> · <a href="tools.html">Seller tools</a> · <a href="guides.html">Guides</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a><br>Free everyday tools for India. Estimates only — not financial advice.</footer><script>
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const num=id=>parseFloat(document.getElementById(id).value)||0;
+function show(items,note){document.getElementById('out').innerHTML=items.map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');document.getElementById('note').textContent=note||'';}
+function tax(t){let slabs=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]],prev=0,x=0;for(let [cap,rate] of slabs){if(t>prev)x+=(Math.min(t,cap)-prev)*rate;prev=cap;}let reb=t<=1200000?Math.min(x,60000):0;x-=reb;if(t>1200000)x=Math.min(x,t-1200000);return Math.round(x*1.04/10)*10;}
+function calc(){let ctc=num('ctc'),basic=ctc*num('basic')/100,pf=Math.min(basic*.12,21600),taxable=Math.max(0,ctc-pf-75000),t=tax(taxable),pt=num('pt')*12,inhand=ctc-pf-t-pt;show([['Monthly in-hand',fmt(inhand/12)],['Annual in-hand',fmt(inhand)],['Tax + PF + PT /yr',fmt(t+pf+pt)]],'Assumes employer PF is inside CTC and employee PF is 12% of basic capped at ₹1,800/month. Gratuity, variable pay and other deductions vary by employer.');}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
+</script></body></html>
