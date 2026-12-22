@@ -17,14 +17,14 @@
 
 <!-- Open Graph / social sharing -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="SnapList by Sahaay">
-<meta property="og:title" content="SnapList by Sahaay – Free AI Product Description Generator">
-<meta property="og:description" content="Turn a product photo into a ready-to-publish listing in seconds. Free AI-written titles, descriptions, bullet points and tags for Amazon, Etsy, Shopify, eBay and Instagram sellers.">
+<meta property="og:site_name" content="Sahaay">
+<meta property="og:title" content="Sahaay – Free Calculators & Everyday Tools for India">
+<meta property="og:description" content="Free EMI, SIP, income tax, in-hand salary, FD/RD and GST calculators for India, plus seller tools and SnapList AI listings. No signup.">
 <meta property="og:url" content="https://sahaay.online/">
 <meta property="og:image" content="https://sahaay.online/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SnapList by Sahaay – Free AI Product Description Generator">
-<meta name="twitter:description" content="Turn a product photo into a ready-to-publish listing in seconds — free, no signup.">
+<meta name="twitter:title" content="Sahaay – Free Calculators & Everyday Tools for India">
+<meta name="twitter:description" content="Free EMI, SIP, tax, salary and GST calculators for India — no signup.">
 <meta name="twitter:image" content="https://sahaay.online/icons/icon-512.png">
 
 <link rel="manifest" href="manifest.json">
@@ -79,6 +79,17 @@
 <script>
   window.FREE_API_BASE = ''; // leave blank to use this site's own /api/free-generate
 </script>
+<style>
+.hero{grid-column:1/-1;background:var(--surface,#fff);border:1px solid var(--border2,#E9DFCC);border-radius:20px;padding:28px 24px;box-shadow:0 2px 10px rgba(60,45,20,.07)}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,5vw,42px);line-height:1.18;margin:0 0 10px}
+.hero p{color:var(--text2,#6E6156);font-size:16px;margin:0 0 18px;max-width:720px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tool-grid a{display:block;background:var(--surface2,#FBF6EC);border:1px solid var(--border2,#E9DFCC);border-radius:14px;padding:16px 14px;text-decoration:none;color:inherit}
+.tool-grid a:hover{border-color:var(--accent,#C4798A)}
+.tool-grid strong{display:block;font-size:15.5px;margin-bottom:4px}
+.tool-grid span{font-size:13px;color:var(--text2,#6E6156);line-height:1.45;display:block}
+.hero-links{margin-top:16px;font-size:14.5px}
+</style>
 </head>
 <body>
 
@@ -101,11 +112,30 @@
 
   <main class="content" id="content">
 
-    <div class="col-input-group">
+    <section class="hero">
+<h1>Free calculators &amp; everyday tools for India</h1>
+<p>Sahaay means help. Work out your loan EMI, SIP growth, income tax and real in-hand salary in seconds — free, no signup, and your numbers never leave your device.</p>
+<div class="tool-grid">
+<a href="emi-calculator.html"><strong>EMI Calculator</strong><span>Home, car &amp; personal loan instalments</span></a>
+<a href="sip-calculator.html"><strong>SIP Calculator</strong><span>What a monthly SIP could grow to</span></a>
+<a href="income-tax-calculator.html"><strong>Income Tax</strong><span>New regime FY 2025-26, ₹12L rebate</span></a>
+<a href="salary-calculator.html"><strong>In-Hand Salary</strong><span>CTC to real monthly take-home</span></a>
+<a href="fd-rd-calculator.html"><strong>FD &amp; RD</strong><span>Deposit maturity &amp; interest</span></a>
+<a href="gst-calculator.html"><strong>GST Calculator</strong><span>Add or extract GST, CGST/SGST split</span></a>
+<a href="percentage-calculator.html"><strong>Percentage</strong><span>Discounts, marks &amp; change</span></a>
+<a href="fuel-cost-calculator.html"><strong>Fuel Cost</strong><span>Trip petrol/diesel cost per km</span></a>
+</div>
+<p class="hero-links"><a href="calculators.html"><strong>See all calculators →</strong></a> &nbsp;·&nbsp; Popular: <a href="in-hand-salary-for-12-lpa.html">In-hand for 12 LPA</a> · <a href="emi-for-20-lakh-home-loan.html">EMI for 20 lakh home loan</a> · <a href="sip-for-1-crore.html">SIP for ₹1 crore</a></p>
+</section>
+
+<section class="card" style="grid-column:1/-1"><div class="card-head"><h2>Featured seller tool: SnapList AI listings</h2></div>
+<p>Selling online? Turn a product photo into a ready-to-publish listing — AI-written title, description, bullet points and tags for Amazon, Etsy, Shopify, eBay and Instagram. Free below, plus more <a href="tools.html">seller tools</a> and <a href="guides.html">seller guides</a>.</p></section>
+
+<div class="col-input-group" id="snaplist">
 
     <!-- ===== First-run intro ===== -->
     <section class="intro-card" id="introCard">
-      <h1>Turn a photo into a <em class="script-accent">ready-to-sell</em> listing</h1>
+      <h2>Turn a photo into a <em class="script-accent">ready-to-sell</em> listing</h2>
       <p>Snap or upload a photo, tell it a little about the item, and get an AI-written <strong>title, description, bullet points and tags</strong> you can paste straight into Amazon, Etsy, Shopify, eBay, Instagram or anywhere else you sell.</p>
       <p class="intro-free" id="introFreeLine">Try it instantly — <strong>no signup, no API key needed.</strong></p>
       <button class="btn btn-primary btn-block" id="introDismiss">Get started →</button>
@@ -307,9 +337,8 @@
 
     </div><!-- /.col-output-group -->
 
-    <section class="card" style="margin-top:18px"><div class="card-head"><h2>Free calculators for everyday India</h2></div>
-<p>Sahaay means help. Alongside SnapList above, use our free calculators — no signup, everything runs in your browser:</p>
-<p><a href="emi-calculator.html">EMI Calculator</a> · <a href="sip-calculator.html">SIP Calculator</a> · <a href="income-tax-calculator.html">Income Tax Calculator</a> · <a href="salary-calculator.html">In-Hand Salary</a> · <a href="fd-rd-calculator.html">FD &amp; RD</a> · <a href="gst-calculator.html">GST Calculator</a> · <a href="percentage-calculator.html">Percentage</a> · <a href="age-calculator.html">Age</a> · <a href="bmi-calculator.html">BMI</a> · <a href="fuel-cost-calculator.html">Fuel Cost</a></p>
+    <section class="card" style="margin-top:18px;grid-column:1/-1"><div class="card-head"><h2>Popular calculations</h2></div>
+<p><a href="emi-for-10-lakh-home-loan.html">EMI for 10 lakh home loan</a> · <a href="emi-for-30-lakh-home-loan.html">EMI for 30 lakh home loan</a> · <a href="in-hand-salary-for-10-lpa.html">In-hand salary for 10 LPA</a> · <a href="in-hand-salary-for-15-lpa.html">In-hand salary for 15 LPA</a> · <a href="tax-on-15-lakh-salary.html">Tax on 15 lakh salary</a> · <a href="sip-10000-per-month.html">₹10,000 SIP per month</a> · <a href="sip-for-1-crore.html">SIP for ₹1 crore</a> · <a href="fd-returns-on-5-lakh.html">FD returns on 5 lakh</a></p>
 <p><a href="calculators.html"><strong>See all calculators →</strong></a> &nbsp; <a href="tools.html">Seller tools</a> &nbsp; <a href="guides.html">Guides</a></p></section>
 <footer class="app-footer">
       <a href="calculators.html">Calculators</a>
