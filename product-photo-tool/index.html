@@ -172,12 +172,12 @@ footer{padding:44px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <section id="free-check"><div class="wrap reveal"><div class="capture">
 <p class="eyebrow">Free check</p><h2>Request your real AI visibility check</h2>
 <p class="lede">Tell us your brand and category. We run a real prompt panel and reply with a mini-report — no card, no obligation.</p>
-<form name="free-ai-visibility-check" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<form id="freeCheckForm" name="free-ai-visibility-check" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="free-ai-visibility-check"><p style="display:none"><label>Don't fill this out <input name="bot-field"></label></p>
 <label>Work email<input type="email" name="email" required placeholder="you@company.com"></label>
 <label>Brand + category<input name="brand_category" required placeholder="Acme — HR onboarding software"></label>
 <button class="btn amber" type="submit">Request free check</button>
-</form><p class="small">We reply from Sahaay. No spam, no selling your details. See <a href="privacy.html">Privacy</a>.</p>
+</form><p id="freeCheckSuccess" class="small" role="status" hidden style="background:#e6efe7;border:1px solid #0b6b4f;color:#0b3d2e;padding:14px 16px;border-radius:12px;font-weight:700">Thank you — your free AI visibility check is requested. We will reply to your work email with your mini-report.</p><p class="small">We reply from Sahaay. No spam, no selling your details. See <a href="privacy.html">Privacy</a>.</p>
 </div></div></section>
 
 <section id="faq"><div class="wrap reveal">
@@ -242,5 +242,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 document.querySelectorAll('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.style.transform=`perspective(950px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});el.addEventListener('pointerleave',()=>el.style.transform='')});}
 document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+<script>
+(function(){var f=document.getElementById('freeCheckForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var btn=f.querySelector('button[type=submit]');if(btn){btn.disabled=true;btn.textContent='Sending…';}var data=new URLSearchParams(new FormData(f)).toString();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data}).then(function(r){if(!r.ok)throw new Error(r.status);f.hidden=true;var ok=document.getElementById('freeCheckSuccess');if(ok){ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'});}}).catch(function(){f.submit();});});})();
 </script>
 </body></html>
