@@ -73,7 +73,7 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
 </style>
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a>
@@ -124,5 +124,5 @@ function calc(){
 }
 ['price','mode','val','rate','incl'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});calc();
 </script>
-</body>
+<script src="enhance.js" defer></script></body>
 </html>

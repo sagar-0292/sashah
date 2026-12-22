@@ -63,7 +63,7 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style><link rel="stylesheet" href="theme.css?v=1">
+</style><link rel="stylesheet" href="theme.css?v=2">
 </head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>Percentage Calculator</h1><p class="lede">The three percentage questions everyone actually asks — percent of a number, percentage change, and what percent one number is of another — answered instantly.</p>
 <div class="card"><label for="a">First number</label><input id="a" type="number" step="any" value="250"><label for="b">Second number / percent</label><input id="b" type="number" step="any" value="20"><label for="mode">Calculation</label><select id="mode"><option value="of">What is B% of A?</option><option value="change">Percentage change from A to B</option><option value="what">A is what percent of B?</option></select><div class="stats" id="out"></div><p id="note" style="font-size:13.5px"></p></div>
@@ -77,4 +77,4 @@ const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const num=id=>parseFloa
 function show(items,note){document.getElementById('out').innerHTML=items.map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');document.getElementById('note').textContent=note||'';}
 function calc(){let a=num('a'),b=num('b'),m=document.getElementById('mode').value,res,lab;if(m=='of'){res=a*b/100;lab=b+'% of '+a;}else if(m=='change'){res=a?((b-a)/Math.abs(a)*100):0;lab='Change from '+a+' to '+b;}else{res=b?(a/b*100):0;lab=a+' as % of '+b;}show([[lab,(Math.round(res*100)/100).toLocaleString('en-IN')+(m=='of'?'':'%')]]);}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
-</script></body></html>
+</script><script src="enhance.js" defer></script></body></html>

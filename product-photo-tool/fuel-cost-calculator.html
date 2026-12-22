@@ -63,7 +63,7 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style><link rel="stylesheet" href="theme.css?v=1">
+</style><link rel="stylesheet" href="theme.css?v=2">
 </head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>Fuel Cost Calculator</h1><p class="lede">Work out exactly what a road trip will cost in petrol or diesel — total fuel, total rupees and cost per kilometre — before you start the engine.</p>
 <div class="card"><label for="d">Distance (km, one way)</label><input id="d" type="number" step="any" value="300"><label for="m">Mileage (km per litre)</label><input id="m" type="number" step="any" value="15"><label for="p">Fuel price (₹ per litre)</label><input id="p" type="number" step="any" value="105"><label for="rt">Trip type</label><select id="rt"><option value="1">One way</option><option value="2">Round trip</option></select><div class="stats" id="out"></div><p id="note" style="font-size:13.5px"></p></div>
@@ -77,4 +77,4 @@ const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const num=id=>parseFloa
 function show(items,note){document.getElementById('out').innerHTML=items.map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');document.getElementById('note').textContent=note||'';}
 function calc(){let dist=num('d')*num('rt'),m=num('m'),p=num('p');if(m<=0){show([]);return}let litres=dist/m;show([['Fuel needed',litres.toFixed(1)+' litres'],['Total fuel cost',fmt(litres*p)],['Cost per km','₹'+(p/m).toFixed(2)]]);}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
-</script></body></html>
+</script><script src="enhance.js" defer></script></body></html>

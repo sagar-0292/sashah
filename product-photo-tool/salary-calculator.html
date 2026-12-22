@@ -63,7 +63,7 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style><link rel="stylesheet" href="theme.css?v=1">
+</style><link rel="stylesheet" href="theme.css?v=2">
 </head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>In-Hand Salary Calculator</h1><p class="lede">Convert your CTC offer into the amount that actually lands in your bank account each month, after provident fund, income tax and professional tax.</p>
 <div class="card"><label for="ctc">Annual CTC (₹)</label><input id="ctc" type="number" step="any" value="1200000"><label for="basic">Basic salary (% of CTC)</label><input id="basic" type="number" step="any" value="50"><label for="pt">Professional tax (₹/month)</label><input id="pt" type="number" step="any" value="200"><div class="stats" id="out"></div><p id="note" style="font-size:13.5px"></p></div>
@@ -79,4 +79,4 @@ function show(items,note){document.getElementById('out').innerHTML=items.map(x=>
 function tax(t){let slabs=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]],prev=0,x=0;for(let [cap,rate] of slabs){if(t>prev)x+=(Math.min(t,cap)-prev)*rate;prev=cap;}let reb=t<=1200000?Math.min(x,60000):0;x-=reb;if(t>1200000)x=Math.min(x,t-1200000);return Math.round(x*1.04/10)*10;}
 function calc(){let ctc=num('ctc'),basic=ctc*num('basic')/100,pf=Math.min(basic*.12,21600),taxable=Math.max(0,ctc-pf-75000),t=tax(taxable),pt=num('pt')*12,inhand=ctc-pf-t-pt;show([['Monthly in-hand',fmt(inhand/12)],['Annual in-hand',fmt(inhand)],['Tax + PF + PT /yr',fmt(t+pf+pt)]],'Assumes employer PF is inside CTC and employee PF is 12% of basic capped at ₹1,800/month. Gratuity, variable pay and other deductions vary by employer.');}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
-</script></body></html>
+</script><script src="enhance.js" defer></script></body></html>
