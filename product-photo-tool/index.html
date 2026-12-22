@@ -7,9 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="SnapList">
+<meta name="apple-mobile-web-app-title" content="Sahaay">
 <meta name="theme-color" content="#0B2440">
-<meta name="description" content="Free everyday tools for India: EMI, SIP, income tax, in-hand salary, FD/RD, GST, BMI, age and fuel calculators, plus seller tools and SnapList AI listings. No signup.">
+<meta name="description" content="Free everyday tools for India: EMI, SIP, income tax, in-hand salary, FD/RD, GST, BMI, age and fuel calculators, plus free seller tools. No signup.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sahaay.online/">
 
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sahaay">
 <meta property="og:title" content="Sahaay – Free Calculators & Everyday Tools for India">
-<meta property="og:description" content="Free EMI, SIP, income tax, in-hand salary, FD/RD and GST calculators for India, plus seller tools and SnapList AI listings. No signup.">
+<meta property="og:description" content="Free EMI, SIP, income tax, in-hand salary, FD/RD and GST calculators for India, plus free seller tools. No signup.">
 <meta property="og:url" content="https://sahaay.online/">
 <meta property="og:image" content="https://sahaay.online/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -43,18 +43,10 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "SnapList by Sahaay",
-  "alternateName": "SnapList",
+  "@type": "WebSite",
+  "name": "Sahaay",
   "url": "https://sahaay.online/",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Any (Progressive Web App)",
-  "description": "Turn a product photo into a ready-to-publish listing — AI-written title, description, bullet points and tags for Amazon, Etsy, Shopify, eBay and Instagram sellers.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
+  "description": "Free calculators and everyday tools for India: EMI, SIP, income tax, in-hand salary, FD/RD, GST and more. No signup.",
   "publisher": {
     "@type": "Organization",
     "name": "Sahaay"
@@ -62,23 +54,6 @@
 }
 </script>
 
-<!-- Google AdSense — see README.md "Enabling ads" for setup. Left
-     unconfigured (placeholder IDs) until you've been approved; app.js only
-     loads AdSense's script and shows the ad slot once real IDs are set here. -->
-<script>
-  window.ADSENSE_CLIENT_ID = 'ca-pub-REPLACE_ME';
-  window.ADSENSE_SLOT_ID = 'REPLACE_ME';
-</script>
-
-<!-- Free-tier AI proxy — see README.md "No-key free tier" for setup.
-     By default the app calls /api/free-generate on this SAME site (the
-     Netlify Function in netlify/functions/free-generate.js, which holds
-     the operator's AI key server-side and is never shipped to this page).
-     Only set FREE_API_BASE if that proxy lives on a different domain than
-     this page (e.g. the older sahaay/Vercel deployment). -->
-<script>
-  window.FREE_API_BASE = ''; // leave blank to use this site's own /api/free-generate
-</script>
 <style>
 .hero{grid-column:1/-1;background:var(--surface,#fff);border:1px solid var(--border2,#E9DFCC);border-radius:20px;padding:28px 24px;box-shadow:0 2px 10px rgba(60,45,20,.07)}
 .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,5vw,42px);line-height:1.18;margin:0 0 10px}
@@ -106,8 +81,9 @@
       </div>
     </div>
     <nav class="topbar-actions">
-      <button class="nav-link-btn" id="historyBtn" title="Recent listings" aria-label="Recent listings">History</button>
-      <button class="nav-link-btn" id="settingsBtn" title="Settings" aria-label="Settings">Settings</button>
+      <a class="nav-link-btn" href="calculators.html">Calculators</a>
+      <a class="nav-link-btn" href="tools.html">Seller tools</a>
+      <a class="nav-link-btn" href="guides.html">Guides</a>
     </nav>
   </header>
 
@@ -158,217 +134,28 @@
 <section class="section"><div class="section-head"><div><h2>Frequently asked questions</h2></div></div>
 <details><summary>Are Sahaay calculators really free?</summary><p>Yes — every calculator, guide and seller tool is free with no signup. The site is supported by ads.</p></details>
 <details><summary>How accurate are the results?</summary><p>They use standard Indian formulas (reducing-balance EMI, new-regime tax slabs for FY 2025-26, quarterly FD compounding) and match bank/tax figures to rounding. They are estimates for planning, not financial advice — your lender or employer may apply fees and structures that differ.</p></details>
-<details><summary>Is my data stored anywhere?</summary><p>Calculations happen on your device. SnapList listings and history are saved only in your browser's local storage.</p></details>
+<details><summary>Is my data stored anywhere?</summary><p>Calculations happen on your device — your salary, loan and tax numbers are never sent to a server.</p></details>
 </section>
 
-<section class="card" style="grid-column:1/-1"><div class="card-head"><h2>Featured seller tool: SnapList AI listings</h2></div>
-<p>Selling online? Turn a product photo into a ready-to-publish listing — AI-written title, description, bullet points and tags for Amazon, Etsy, Shopify, eBay and Instagram. Free below, plus more <a href="tools.html">seller tools</a> and <a href="guides.html">seller guides</a>.</p></section>
+<section class="section"><div class="section-head"><div><h2>More answers people look up</h2><p>Specific numbers, worked out in full.</p></div><a href="calculators.html"><strong>All calculators →</strong></a></div>
+<div class="pop-grid">
+<a class="pop-card" href="emi-for-50-lakh-home-loan.html"><span class="k">Home loan EMI · 50 lakh</span><span class="d">Monthly EMI and total interest for every tenure, 10–30 years</span></a>
+<a class="pop-card" href="in-hand-salary-for-20-lpa.html"><span class="k">In-hand salary · 20 LPA</span><span class="d">Real monthly take-home with PF and new-regime tax breakup</span></a>
+<a class="pop-card" href="sip-20000-per-month.html"><span class="k">SIP · ₹20,000/month</span><span class="d">Growth table for 10–25 years at 12% expected return</span></a>
+<a class="pop-card" href="fd-returns-on-10-lakh.html"><span class="k">FD returns · 10 lakh</span><span class="d">Maturity value at 6–7.5% for 1, 3 and 5 years</span></a>
+<a class="pop-card" href="tax-on-25-lakh-salary.html"><span class="k">Tax · 25 lakh salary</span><span class="d">New-regime tax, slab by slab, with cess</span></a>
+<a class="pop-card" href="emi-for-8-lakh-car-loan.html"><span class="k">Car loan EMI · 8 lakh</span><span class="d">EMI for 3, 5 and 7 year tenures compared</span></a>
+<a class="pop-card" href="in-hand-salary-for-6-lpa.html"><span class="k">In-hand salary · 6 LPA</span><span class="d">Monthly take-home and why tax is zero</span></a>
+<a class="pop-card" href="sip-for-1-crore.html"><span class="k">SIP for ₹1 crore</span><span class="d">Monthly SIP needed for a ₹1 crore goal, by years left</span></a>
+</div></section>
 
-<div class="col-input-group" id="snaplist">
-
-    <!-- ===== First-run intro ===== -->
-    <section class="intro-card" id="introCard">
-      <h2>Turn a photo into a <em class="script-accent">ready-to-sell</em> listing</h2>
-      <p>Snap or upload a photo, tell it a little about the item, and get an AI-written <strong>title, description, bullet points and tags</strong> you can paste straight into Amazon, Etsy, Shopify, eBay, Instagram or anywhere else you sell.</p>
-      <p class="intro-free" id="introFreeLine">Try it instantly — <strong>no signup, no API key needed.</strong></p>
-      <button class="btn btn-primary btn-block" id="introDismiss">Get started →</button>
-      <button class="btn-link" id="introSetupBtn">Want unlimited use? Add your own free AI key</button>
-    </section>
-
-    <!-- ===== Optional own-key upsell banner (only ever shown if the shared
-         free tier itself is unavailable) ===== -->
-    <div class="banner banner-warn hidden" id="noKeyBanner">
-      <span>The free shared AI is temporarily unavailable. Add your own free key to keep going.</span>
-      <button class="btn btn-sm" id="noKeyBannerBtn">Add key</button>
-    </div>
-
-    <!-- ===== Step 1: Photos ===== -->
-    <section class="card" id="photoCard">
-      <div class="card-head">
-        <h2><span class="step-num">1</span> Add product photos</h2>
-        <span class="card-head-actions">
-          <span class="hint">Up to 4 · clear background helps most</span>
-          <button class="btn-link btn-link-sm" id="clearAllBtn" type="button">Clear all</button>
-        </span>
-      </div>
-
-      <div class="photo-grid" id="photoGrid">
-        <label class="photo-add" id="photoAddTile">
-          <input type="file" id="cameraInput" accept="image/*" multiple class="visually-hidden">
-          <span class="photo-add-icon">＋</span>
-          <span class="photo-add-label">Add photo</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- ===== Step 2: Details ===== -->
-    <section class="card" id="detailsCard">
-      <div class="card-head collapsible" id="detailsToggle">
-        <h2><span class="step-num">2</span> Tell it about the product <span class="optional-tag">optional</span></h2>
-        <span class="chevron" id="detailsChevron">▾</span>
-      </div>
-
-      <div class="card-body" id="detailsBody">
-        <div class="field">
-          <label for="productName">Product name / brand (if known)</label>
-          <input type="text" id="productName" placeholder="e.g. Kanpur Leather Co. Messenger Bag">
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="category">Category</label>
-            <select id="category">
-              <option value="">Let AI decide</option>
-              <option>Fashion & Apparel</option>
-              <option>Footwear</option>
-              <option>Jewelry & Accessories</option>
-              <option>Home & Kitchen</option>
-              <option>Furniture</option>
-              <option>Beauty & Personal Care</option>
-              <option>Electronics</option>
-              <option>Toys & Games</option>
-              <option>Sports & Outdoors</option>
-              <option>Arts, Crafts & Handmade</option>
-              <option>Grocery & Food</option>
-              <option>Pet Supplies</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="platform">Where you're selling</label>
-            <select id="platform">
-              <option value="a general online store">General / My website</option>
-              <option value="Amazon">Amazon</option>
-              <option value="Etsy">Etsy</option>
-              <option value="Shopify">Shopify</option>
-              <option value="eBay">eBay</option>
-              <option value="Instagram / WhatsApp catalog">Instagram / WhatsApp</option>
-              <option value="Flipkart">Flipkart</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="features">Key details, materials, size, price range… (anything the photo can't show)</label>
-          <textarea id="features" rows="3" placeholder="e.g. Genuine buffalo leather, hand-stitched, fits a 14&quot; laptop, available in tan &amp; black, ₹2,499"></textarea>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="tone">Tone of voice</label>
-            <select id="tone">
-              <option>Friendly & persuasive</option>
-              <option>Professional</option>
-              <option>Luxury & premium</option>
-              <option>Playful & fun</option>
-              <option>Minimal & to the point</option>
-              <option>Warm & handmade</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="length">Description length</label>
-            <select id="length">
-              <option>Standard</option>
-              <option>Short & punchy</option>
-              <option>Detailed</option>
-            </select>
-          </div>
-        </div>
-
-        <label class="switch-row">
-          <span>Use emojis in the listing</span>
-          <input type="checkbox" id="useEmojis">
-          <span class="switch"></span>
-        </label>
-      </div>
-    </section>
-
-    <!-- ===== Generate ===== -->
-    <div class="generate-bar">
-      <button class="btn btn-primary btn-block btn-lg" id="generateBtn" disabled>
-        <span id="generateBtnLabel">Write my listing</span>
-      </button>
-      <p class="generate-sub" id="generateSub">Add at least one photo to continue</p>
-    </div>
-
-    </div><!-- /.col-input-group -->
-
-    <div class="col-output-group">
-
-    <!-- ===== Output placeholder (desktop only — see .output-placeholder in
-         style.css) ===== -->
-    <div class="card output-placeholder" id="outputPlaceholder">
-      <span class="output-placeholder-icon">✦</span>
-      <p>Your listing will appear here once you add a photo and generate.</p>
-    </div>
-
-    <!-- ===== Loading ===== -->
-    <section class="card loading-card hidden" id="loadingCard">
-      <div class="spinner"></div>
-      <p id="loadingText">Looking closely at your photos…</p>
-    </section>
-
-    <!-- ===== Results ===== -->
-    <section class="results hidden" id="resultsSection">
-
-      <div class="card result-card">
-        <div class="card-head">
-          <h2>Listing title</h2>
-          <button class="chip-btn copy-btn" data-copy="#resTitle">Copy</button>
-        </div>
-        <input type="text" id="resTitle" class="result-title-input">
-      </div>
-
-      <div class="card result-card">
-        <div class="card-head">
-          <h2>Short description</h2>
-          <button class="chip-btn copy-btn" data-copy="#resShort">Copy</button>
-        </div>
-        <textarea id="resShort" rows="2" class="result-textarea"></textarea>
-      </div>
-
-      <div class="card result-card">
-        <div class="card-head">
-          <h2>Full description</h2>
-          <button class="chip-btn copy-btn" data-copy="#resLong">Copy</button>
-        </div>
-        <textarea id="resLong" rows="8" class="result-textarea"></textarea>
-      </div>
-
-      <div class="card result-card">
-        <div class="card-head">
-          <h2>Highlights</h2>
-          <button class="chip-btn copy-btn" data-copy-list="#resBullets">Copy</button>
-        </div>
-        <ul class="bullet-list" id="resBullets"></ul>
-      </div>
-
-      <div class="card result-card">
-        <div class="card-head">
-          <h2>Tags &amp; keywords</h2>
-          <button class="chip-btn copy-btn" data-copy-tags="#resTags">Copy</button>
-        </div>
-        <div class="tag-list" id="resTags"></div>
-        <p class="hint" id="resCategoryHint"></p>
-      </div>
-
-      <div class="result-actions">
-        <button class="btn btn-secondary" id="copyAllBtn">Copy everything</button>
-        <button class="btn btn-secondary" id="downloadBtn">Download .txt</button>
-        <button class="btn btn-secondary" id="regenerateBtn">Regenerate</button>
-        <button class="btn-link" id="startOverBtn">Start a new listing</button>
-      </div>
-
-      <!-- Ad slot: only shown once a listing is generated (not on the core
-           upload/generate flow), and only if a real AdSense id is configured
-           above — see initAds() in app.js. -->
-      <div class="ad-slot hidden" id="adSlotWrap">
-        <span class="ad-slot-label">Advertisement</span>
-        <ins class="adsbygoogle" id="adSlot" style="display:block" data-ad-format="auto" data-full-width-responsive="true"></ins>
-      </div>
-    </section>
-
-    </div><!-- /.col-output-group -->
+<section class="section"><div class="section-head"><div><h2>Free tools for online sellers</h2><p>Price, title and catalogue helpers for Amazon, Etsy, Instagram and WhatsApp sellers.</p></div><a href="tools.html"><strong>All seller tools →</strong></a></div>
+<div class="cat-grid">
+<div class="cat-card"><h3>Seller profit calculator</h3><p>Fees, shipping and margin — know your real profit per order.</p><div class="links"><a href="seller-profit-calculator.html">Calculate profit</a></div></div>
+<div class="cat-card"><h3>Amazon title checker</h3><p>Check title length and keyword stuffing before you publish.</p><div class="links"><a href="amazon-title-checker.html">Check a title</a></div></div>
+<div class="cat-card"><h3>WhatsApp catalogue messages</h3><p>Ready-to-send catalogue and offer messages for customers.</p><div class="links"><a href="whatsapp-catalogue-message.html">Write a message</a></div></div>
+<div class="cat-card"><h3>Seller guides</h3><p>Listing titles, Etsy SEO, Instagram selling and where to sell in India.</p><div class="links"><a href="guides.html">Read the guides</a></div></div>
+</div></section>
 
     
 <footer class="rich-footer">
@@ -380,114 +167,7 @@
 
   </main>
 
-  <!-- ===== Toast ===== -->
-  <div class="toast hidden" id="toast"></div>
-
-  <!-- ===== Settings Sheet ===== -->
-  <div class="sheet-overlay hidden" id="settingsOverlay">
-    <div class="sheet" id="settingsSheet">
-      <div class="sheet-handle"></div>
-      <h2>AI provider settings</h2>
-      <p class="sheet-desc" id="settingsIntroLine">By default SnapList works instantly with no key — a shared free connection with a small daily limit per visitor. Add your own free key below for <strong>unlimited, fully private use</strong>: your photos then go directly from your phone or browser to the provider you choose, and the key is saved only in this device's local storage.</p>
-
-      <div class="field">
-        <label for="provider">AI provider</label>
-        <select id="provider">
-          <option value="gemini">Google Gemini (recommended — free, generous limit)</option>
-          <option value="openrouter">OpenRouter (free vision models)</option>
-        </select>
-      </div>
-
-      <div class="field" id="geminiModelField">
-        <label for="geminiModel">Gemini model</label>
-        <select id="geminiModel">
-          <option value="gemini-3.6-flash">gemini-3.6-flash (recommended)</option>
-          <option value="gemini-3.8-flash">gemini-3.8-flash (newest, most capable)</option>
-          <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (higher free quota)</option>
-        </select>
-      </div>
-
-      <div class="field hidden" id="openrouterModelField">
-        <label for="openrouterModel">OpenRouter free model</label>
-        <select id="openrouterModel">
-          <option value="openrouter/free">openrouter/free (auto-picks a free vision model — recommended)</option>
-          <option value="google/gemma-4-31b-it:free">google/gemma-4-31b-it:free</option>
-          <option value="google/gemma-4-26b-a4b-it:free">google/gemma-4-26b-a4b-it:free</option>
-          <option value="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free">nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="apiKey">API key</label>
-        <div class="key-input-row">
-          <input type="password" id="apiKey" placeholder="Paste your free API key here" autocomplete="off" autocapitalize="off" spellcheck="false">
-          <button class="icon-btn" id="toggleKeyVisibility" type="button" title="Show/hide key">👁️</button>
-        </div>
-      </div>
-
-      <div class="get-key-box" id="getKeyBox">
-        <!-- filled by JS depending on provider -->
-      </div>
-
-      <div class="sheet-actions">
-        <button class="btn btn-secondary" id="testKeyBtn">Test connection</button>
-        <button class="btn btn-primary" id="saveKeyBtn">Save</button>
-      </div>
-      <button class="btn-link btn-link-danger" id="clearKeyBtn">Remove saved key from this device</button>
-
-      <div class="field pin-lock-field">
-        <label>App lock (this device)</label>
-        <div id="pinSetupBlock">
-          <p class="hint">Add a PIN so Settings and your saved key aren't visible to anyone who picks up this device. This only protects casual access on this device — it can't stop someone inspecting network traffic while using your key.</p>
-          <div class="key-input-row">
-            <input type="password" id="newPinInput" inputmode="numeric" pattern="[0-9]*" placeholder="Choose a 4–6 digit PIN" autocomplete="off">
-            <button class="btn btn-secondary" id="setPinBtn" type="button">Set PIN</button>
-          </div>
-        </div>
-        <div class="hidden" id="pinActiveBlock">
-          <p class="hint">🔒 PIN lock is on for this device.</p>
-          <div class="sheet-actions">
-            <button class="btn btn-secondary" id="changePinBtn" type="button">Change PIN</button>
-            <button class="btn btn-secondary" id="removePinBtn" type="button">Remove PIN</button>
-          </div>
-        </div>
-      </div>
-
-      <button class="btn-link" id="closeSettingsBtn">Close</button>
-    </div>
-  </div>
-
-  <!-- ===== PIN Lock Overlay ===== -->
-  <div class="sheet-overlay hidden" id="pinLockOverlay">
-    <div class="sheet" id="pinLockSheet">
-      <div class="sheet-handle"></div>
-      <h2>Enter PIN</h2>
-      <p class="sheet-desc">This device has a PIN set to protect Settings and your saved API key.</p>
-      <div class="field">
-        <label for="pinInput">PIN</label>
-        <input type="password" id="pinInput" inputmode="numeric" pattern="[0-9]*" placeholder="4–6 digit PIN" autocomplete="off">
-      </div>
-      <p class="pin-error" id="pinError"></p>
-      <button class="btn btn-primary btn-block btn-lg" id="pinUnlockBtn">Unlock</button>
-      <button class="btn-link" id="pinCancelBtn">Cancel</button>
-      <button class="btn-link btn-link-danger" id="pinForgotBtn">Forgot PIN? Reset (clears saved key too)</button>
-    </div>
-  </div>
-
-  <!-- ===== History Sheet ===== -->
-  <div class="sheet-overlay hidden" id="historyOverlay">
-    <div class="sheet" id="historySheet">
-      <div class="sheet-handle"></div>
-      <h2>Recent listings</h2>
-      <p class="sheet-desc">Saved on this device only. Tap one to reopen it.</p>
-      <div id="historyList" class="history-list"></div>
-      <button class="btn-link btn-link-danger" id="clearHistoryBtn">Clear all history</button>
-      <button class="btn-link" id="closeHistoryBtn">Close</button>
-    </div>
-  </div>
-
 </div>
 
-<script src="app.js"></script>
 <script src="enhance.js" defer></script></body>
 </html>
