@@ -63,7 +63,7 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style><link rel="stylesheet" href="theme.css?v=4">
+</style><link rel="stylesheet" href="theme.css?v=5">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>Income Tax Calculator (New Regime)</h1><p class="lede">Estimate your tax under the new regime for FY 2025-26 (AY 2026-27) — with the ₹75,000 standard deduction, the rebate that makes income up to ₹12 lakh tax-free, marginal relief and 4% cess built in.</p>
@@ -80,4 +80,4 @@ function show(items,note){document.getElementById('out').innerHTML=items.map(x=>
 function tax(t){let slabs=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]],prev=0,tax=0;for(let [cap,rate] of slabs){if(t>prev)tax+=(Math.min(t,cap)-prev)*rate;prev=cap;}return tax;}
 function calc(){let gross=num('inc'),sd=document.getElementById('sal').value=='1'?Math.min(75000,gross):0;let t=Math.max(0,gross-sd),base=tax(t),rebate=t<=1200000?Math.min(base,60000):0;let after=base-rebate;if(t>1200000)after=Math.min(after,t-1200000);let total=Math.round(after*1.04/10)*10;show([['Taxable income',fmt(t)],['Tax after rebate',fmt(after)],['Total incl. 4% cess',fmt(total)]],t<=1200000?'Section 87A rebate applies: tax is nil up to ₹12 lakh taxable income.':'Includes marginal relief just above ₹12 lakh where applicable.');}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
-</script><script src="enhance.js" defer></script></body></html>
+</script><script src="enhance.js?v=2" defer></script></body></html>

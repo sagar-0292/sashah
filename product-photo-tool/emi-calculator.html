@@ -63,7 +63,7 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style><link rel="stylesheet" href="theme.css?v=4">
+</style><link rel="stylesheet" href="theme.css?v=5">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>EMI Calculator</h1><p class="lede">Work out the monthly instalment on any loan in seconds — home, car, bike or personal — and see exactly how much interest you will pay over the full term.</p>
@@ -79,4 +79,4 @@ const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const num=id=>parseFloa
 function show(items,note){document.getElementById('out').innerHTML=items.map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');document.getElementById('note').textContent=note||'';}
 function calc(){let P=num('p'),r=num('r')/1200,n=num('y')*12;if(P<=0||n<=0){show([]);return}let emi=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;show([['Monthly EMI',fmt(emi)],['Total interest',fmt(emi*n-P)],['Total payment',fmt(emi*n)]],'Reducing-balance method, as used by Indian banks and NBFCs.');}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
-</script><script src="enhance.js" defer></script></body></html>
+</script><script src="enhance.js?v=2" defer></script></body></html>

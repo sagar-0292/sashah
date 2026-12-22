@@ -165,4 +165,25 @@ if(amt&&rate&&yrs){
   [amt,rate,yrs].forEach(function(s){s.addEventListener('input',calc);});
   calc();
 }
+
+/* 3D tilt on cards (pointer devices only, reduced-motion respected) */
+if(matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches){
+  document.querySelectorAll('.tool-grid a, .grid .card').forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='perspective(800px) rotateX('+(-y*7).toFixed(2)+'deg) rotateY('+(x*9).toFixed(2)+'deg) translateY(-4px)';
+    });
+    card.addEventListener('pointerleave',function(){card.style.transform='';});
+  });
+  /* Parallax-lite: hero mini-calculator drifts a few px on scroll */
+  var mc=document.querySelector('.mini-calc'), ticking=false;
+  if(mc){addEventListener('scroll',function(){
+    if(ticking)return; ticking=true;
+    requestAnimationFrame(function(){
+      var y=Math.min(18,scrollY*0.04);
+      mc.style.translate='0 '+y.toFixed(1)+'px'; ticking=false;
+    });
+  },{passive:true});}
+}
 })();

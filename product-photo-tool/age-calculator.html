@@ -63,7 +63,7 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style><link rel="stylesheet" href="theme.css?v=4">
+</style><link rel="stylesheet" href="theme.css?v=5">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>Age Calculator</h1><p class="lede">Enter a date of birth and get the exact age in years, months and days — the way government forms, school admissions and exam eligibility actually count it.</p>
@@ -79,4 +79,4 @@ function show(items,note){document.getElementById('out').innerHTML=items.map(x=>
 document.getElementById('on').value=new Date().toISOString().slice(0,10);
 function calc(){let d=new Date(document.getElementById('dob').value),o=new Date(document.getElementById('on').value);if(isNaN(d)||isNaN(o)||o<d){show([]);return}let y=o.getFullYear()-d.getFullYear(),m=o.getMonth()-d.getMonth(),days=o.getDate()-d.getDate();if(days<0){m--;days+=new Date(o.getFullYear(),o.getMonth(),0).getDate();}if(m<0){y--;m+=12;}let totalDays=Math.floor((o-d)/86400000);let next=new Date(o.getFullYear(),d.getMonth(),d.getDate());if(next<o)next=new Date(o.getFullYear()+1,d.getMonth(),d.getDate());let toNext=Math.ceil((next-o)/86400000);show([['Exact age',y+' yrs '+m+' mo '+days+' days'],['Total days lived',totalDays.toLocaleString('en-IN')],['Days to next birthday',toNext]]);}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
-</script><script src="enhance.js" defer></script></body></html>
+</script><script src="enhance.js?v=2" defer></script></body></html>

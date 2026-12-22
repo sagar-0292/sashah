@@ -63,7 +63,7 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style><link rel="stylesheet" href="theme.css?v=4">
+</style><link rel="stylesheet" href="theme.css?v=5">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>FD & RD Calculator</h1><p class="lede">Estimate maturity value for a fixed deposit or a monthly recurring deposit, with the quarterly compounding Indian banks actually use.</p>
@@ -79,4 +79,4 @@ const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const num=id=>parseFloa
 function show(items,note){document.getElementById('out').innerHTML=items.map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');document.getElementById('note').textContent=note||'';}
 function calc(){let a=num('amt'),r=num('r')/100,y=num('y'),mode=document.getElementById('mode').value,mat,inv;if(mode=='fd'){mat=a*Math.pow(1+r/4,4*y);inv=a;}else{let i=r/4,n=Math.round(y*12),q=Math.floor(n/3);mat=0;for(let k=1;k<=n;k++){let monthsLeft=n-k+1;mat+=a*Math.pow(1+i,monthsLeft/3);}inv=a*n;}show([['You deposit',fmt(inv)],['Interest earned',fmt(mat-inv)],['Maturity value',fmt(mat)]],'Quarterly compounding. RD assumes deposits at the start of each month. TDS may apply on interest.');}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
-</script><script src="enhance.js" defer></script></body></html>
+</script><script src="enhance.js?v=2" defer></script></body></html>

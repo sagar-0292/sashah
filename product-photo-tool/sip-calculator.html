@@ -63,7 +63,7 @@ footer.site{border-top:1px solid var(--border);margin-top:20px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--text2);font-weight:500}
 .hidden{display:none}
-</style><link rel="stylesheet" href="theme.css?v=4">
+</style><link rel="stylesheet" href="theme.css?v=5">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head><body><header class="site"><div class="nav"><a class="brand" href="/">Sahaay<span>.</span></a><nav class="links"><a href="calculators.html">Calculators</a><a href="tools.html">Seller tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main><div class="narrow">
 <h1>SIP Calculator</h1><p class="lede">See what a monthly mutual fund SIP could grow to. Enter your monthly amount, expected return and years — compounding does the heavy lifting.</p>
@@ -79,4 +79,4 @@ const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const num=id=>parseFloa
 function show(items,note){document.getElementById('out').innerHTML=items.map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');document.getElementById('note').textContent=note||'';}
 function calc(){let m=num('m'),i=num('r')/1200,n=num('y')*12;let fv=i>0?m*((Math.pow(1+i,n)-1)/i)*(1+i):m*n;show([['Invested',fmt(m*n)],['Est. gains',fmt(fv-m*n)],['Maturity value',fmt(fv)]],'Assumes investment at the start of each month and a constant return. Market returns vary.');}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
-</script><script src="enhance.js" defer></script></body></html>
+</script><script src="enhance.js?v=2" defer></script></body></html>
