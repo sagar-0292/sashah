@@ -16,5 +16,7 @@ run_worker_first = ["/api/*", "/og-image.png", "/"]
 [observability]
 enabled = true
 
-# Secret (dashboard > Settings > Variables and secrets, never commit):
-#   WEB3FORMS_ACCESS_KEY
+# Preferred: secret WEB3FORMS_ACCESS_KEY (dashboard > Settings >
+# Variables and secrets). Fallback if dashboard blocks secrets:
+# public key in form-config.js (Web3Forms keys are public by design;
+# restrict allowed domains in the Web3Forms dashboard).
