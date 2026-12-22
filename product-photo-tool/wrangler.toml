@@ -1,0 +1,6 @@
+# Cloudflare Pages project config (Netlify ignores this file).
+# Dashboard build settings must match: root directory product-photo-tool,
+# no build command, build output directory . (this folder).
+name = "sahaay"
+compatibility_date = "2026-12-22"
+pages_build_output_dir = "."

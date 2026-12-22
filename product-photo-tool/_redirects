@@ -1,0 +1,4 @@
+# No path redirects needed yet. www -> apex is handled in the Cloudflare
+# dashboard (custom domain + redirect rule), not here: Cloudflare Pages
+# _redirects cannot do domain-level rules. Note: Pages serves clean URLs,
+# so /listing-fixer.html 308-redirects to /listing-fixer automatically.
