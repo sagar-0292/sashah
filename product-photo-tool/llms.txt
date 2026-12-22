@@ -1,11 +1,12 @@
 # Sahaay AI Visibility
 
-> Sahaay measures how often AI engines (ChatGPT, Perplexity, Gemini, Google AI, Claude and AI shopping surfaces) name B2B SaaS and ecommerce brands versus competitors, and provides done-for-you GEO to close the gap. Founder: Sagar Shah, 10+ years in financial and market research. Worldwide service with localised pricing in USD, GBP, EUR, INR, AED, AUD, SGD, CAD, JPY and BRL.
+> Sahaay measures how often AI engines (ChatGPT, Perplexity, Gemini, Google AI, Claude and AI shopping surfaces) name B2B SaaS and ecommerce brands versus competitors, provides done-for-you GEO, and fixes Amazon/Shopify listings that AI shopping engines skip (Listing Fixer: free check, $149 founding hero fix, $499 batch of 5, $399 Shopify AI-Ready, $299/mo Watch+Fix; founding pricing for first 20 fixes). Founder: Sagar Shah, 10+ years in financial and market research. Worldwide service with localised pricing in USD, GBP, EUR, INR, AED, AUD, SGD, CAD, JPY and BRL.
 
 Method: fixed buyer-prompt panel, repeated runs per engine, raw dated answers, mention rate and share of voice with sample sizes. No guaranteed rankings. Demo data on the site is labelled sample data. Free calculators remain at /calculators.html.
 
 ## Key pages
 - [AI Visibility Checker](https://sahaay.online/): Demo checker (B2B SaaS and ecommerce modes), evidence, pricing and free-check request.
+- [Listing Fixer](https://sahaay.online/listing-fixer.html): Ecommerce listing fixer for AI shopping visibility — free check, 48h fixes, before/after measurement, no passwords, payment via Paddle.
 - [About](https://sahaay.online/about.html): Founder and method.
 - [Contact](https://sahaay.online/contact.html): Free check and audit enquiries.
 - [Terms](https://sahaay.online/terms.html): Audit, subscription and refund terms.
