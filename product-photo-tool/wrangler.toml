@@ -1,6 +1,17 @@
-# Cloudflare Pages project config (Netlify ignores this file).
-# Dashboard build settings must match: root directory product-photo-tool,
-# no build command, build output directory . (this folder).
+# Cloudflare Workers (static assets) config. Netlify ignores this file.
+# Dashboard: Workers project, root directory product-photo-tool,
+# build command: none, deploy command: npx wrangler deploy
 name = "sahaay"
+main = "worker.js"
 compatibility_date = "2026-12-22"
-pages_build_output_dir = "."
+workers_dev = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/og-image.png", "/"]
+
+# Secret (dashboard > Settings > Variables and secrets, never commit):
+#   WEB3FORMS_ACCESS_KEY
