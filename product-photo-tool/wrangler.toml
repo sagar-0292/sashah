@@ -1,7 +1,7 @@
 # Cloudflare Workers (static assets) config. Netlify ignores this file.
 # Dashboard: Workers project, root directory product-photo-tool,
 # build command: none, deploy command: npx wrangler deploy
-name = "sahaay"
+name = "sashah"
 main = "worker.js"
 compatibility_date = "2026-12-22"
 workers_dev = true
@@ -11,7 +11,7 @@ directory = "."
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
-run_worker_first = ["/api/*", "/og-image.png", "/"]
+run_worker_first = ["/*"]
 
 [observability]
 enabled = true
