@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Upload from your phone, share a link, get WhatsApp enquiries. Founding pilot ₹4,999, then ₹2,999–3,999/mo.">
 <meta name="theme-color" content="#0A1F44">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Sahaay","url":"https://sahaay.online/","founder":{"@type":"Person","name":"Sagar Shah"},"areaServed":"IN"},{"@type":"WebSite","name":"Sahaay","url":"https://sahaay.online/"},{"@type":"Service","name":"Website creation for real estate agents, developers and local businesses","provider":{"@type":"Organization","name":"Sahaay"},"areaServed":"IN","offers":[{"@type":"Offer","name":"Founding 30-day pilot","price":"4999","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly plan (billed quarterly)","priceSpecification":{"@type":"PriceSpecification","minPrice":"2999","maxPrice":"3999","priceCurrency":"INR"}},{"@type":"Offer","name":"Developer project launch website","price":"24999","priceCurrency":"INR"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a website cost?","acceptedAnswer":{"@type":"Answer","text":"The founding 30-day pilot is ₹4,999. After that, ₹2,999–3,999 per month billed quarterly, depending on listings and updates. Developer project launch websites start at ₹24,999."}},{"@type":"Question","name":"Can I add listings from my mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap Add home, upload photos or a video from your camera or gallery, fill 8 simple fields, and publish. Every listing gets its own shareable link and QR code."}},{"@type":"Question","name":"How do enquiries reach me?","acceptedAnswer":{"@type":"Answer","text":"Every listing page has a WhatsApp button with the property already named in the message, plus a call button. Enquiries come straight to your number."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Sahaay","url":"https://sahaay.online/","founder":{"@type":"Person","name":"Sagar Shah"},"areaServed":"IN"},{"@type":"WebSite","name":"Sahaay","url":"https://sahaay.online/"},{"@type":"Service","name":"Website creation for real estate agents, developers and local businesses","provider":{"@type":"Organization","name":"Sahaay"},"areaServed":"IN","offers":[{"@type":"Offer","name":"Founding 30-day pilot","price":"4999","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly plan (billed quarterly)","priceSpecification":{"@type":"PriceSpecification","minPrice":"2999","maxPrice":"3999","priceCurrency":"INR"}},{"@type":"Offer","name":"Developer project launch website","price":"24999","priceCurrency":"INR"},{"@type":"Offer","name":"AI chatbot add-on","price":"999","priceCurrency":"INR"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a website cost?","acceptedAnswer":{"@type":"Answer","text":"The founding 30-day pilot is ₹4,999. After that, ₹2,999–3,999 per month billed quarterly, depending on listings and updates. Developer project launch websites start at ₹24,999. Domain registration is separate, approx. ₹800–1,500/year, and the domain is owned by the client. Hosting is included in the monthly plan. An AI chatbot add-on is ₹999/month."}},{"@type":"Question","name":"Can I add listings from my mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap Add home, upload photos or a video from your camera or gallery, fill 8 simple fields, and publish. Every listing gets its own shareable link and QR code."}},{"@type":"Question","name":"How do enquiries reach me?","acceptedAnswer":{"@type":"Answer","text":"Every listing page has a WhatsApp button with the property already named in the message, plus a call button. Enquiries come straight to your number."}}]}]}</script>
 <style>
 :root{--navy:#0A1F44;--ink:#1c2733;--muted:#55636f;--line:#d8dee6;--paper:#f6f7f9;--gold:#b98a2f;--wa:#128C4B}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
@@ -67,6 +67,17 @@ input,select,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #a
 .full{grid-column:1/-1}
 button.btn{cursor:pointer;font-family:inherit}
 .small{font-size:13px;color:var(--muted)}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ownbox{border:1px solid var(--line);padding:24px;background:#fff}
+.ownbox.yes{border-top:4px solid var(--navy)}
+.ownbox.no{border-top:4px solid #b42318;background:#fdf7f6}
+.ownbox h3{margin-bottom:10px}.ownbox ul{margin:0;padding-left:20px;color:var(--muted)}
+.ownbox li{margin:6px 0}
+.chatdemo{background:var(--navy);color:#fff;padding:24px}
+.chatdemo h3{color:#fff}.chatdemo p{color:#cdd9ec}
+.bubble{background:#fff;color:var(--ink);padding:12px 14px;margin:10px 0;max-width:88%;font-size:15px}
+.bubble.me{margin-left:auto;background:#dcf2e3}
+@media(max-width:640px){.own{grid-template-columns:1fr}}
 details{border:1px solid var(--line);background:#fff;padding:16px 20px;margin-bottom:10px}
 summary{font-weight:700;color:var(--navy);cursor:pointer}
 details p{margin:10px 0 0;color:var(--muted)}
@@ -81,14 +92,14 @@ footer .quiet a{color:#8fa3c2;font-size:13px}
 <header>
 <div class="wrap top">
 <a class="logo" href="/">SAHAAY<small>WEBSITES FOR BUSINESS</small></a>
-<nav><a href="#templates">Templates</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#enquire">Enquire</a></nav>
+<nav><a href="#templates">Templates</a><a href="#chatbot">AI Chatbot</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#enquire">Enquire</a></nav>
 </div>
 <div class="wrap hero">
 <p class="eyebrow">For real estate agents, developers &amp; local businesses</p>
 <h1>Your listings. Your website. Enquiries straight on WhatsApp.</h1>
 <p class="lead">We build your business website and keep it updated every month. Add homes from your mobile with photos and video, share one link or QR code per listing, and buyers message you directly — no waiting on a web designer.</p>
 <a class="btn" href="#enquire">Start with the ₹4,999 pilot</a><a class="btn ghost" href="#templates">See the 6 templates</a>
-<p class="note">Send us 5 of your live listings and see your own version within 48 hours, free. Pay for the pilot only if you like it.</p>
+<p class="note">Send us 5 of your live listings and see your own version within 48 hours, free. Pay for the pilot only if you like it. This is your own website — not a marketplace or portal listing.</p>
 </div>
 </header>
 <section>
@@ -100,10 +111,33 @@ footer .quiet a{color:#8fa3c2;font-size:13px}
 <div class="card"><h3>Shareable links &amp; QR codes</h3><p>One clean link per home, per area and for your whole business — for WhatsApp, Instagram bio, visiting cards and the board outside your office. WhatsApp shows the photo and price, not a bare URL.</p></div>
 <div class="card"><h3>WhatsApp enquiries &amp; catalogue</h3><p>Every listing page has a WhatsApp button with the home already named in the message, plus copy-ready catalogue entries for your WhatsApp Business catalogue.</p></div>
 <div class="card"><h3>Updated every month, for you</h3><p>Sold homes marked or removed, prices corrected, new listings polished and added, stale listings chased. You sell; we keep the site current.</p></div>
+<div class="card"><h3>AI chatbot on your website <span style="color:var(--gold);font-size:13px">ADD-ON</span></h3><p>Answers buyer questions on your listings 24/7 — price, carpet area, floor, visit timing — and sends interested buyers to your WhatsApp with the home named. ₹999/month add-on.</p></div>
 </div>
 </div>
 </section>
-<section class="alt" id="templates">
+<section class="alt" id="own-website">
+<div class="wrap">
+<h2>Your own website, not a portal</h2>
+<p class="sub">Sahaay is not a marketplace. We do not list your homes alongside competitors, and we take no commission on your deals. We build and maintain a website that belongs to your business.</p>
+<div class="own">
+<div class="ownbox yes"><h3>What you get</h3><ul>
+<li><strong>Your brand</strong> — your business name, logo and colours</li>
+<li><strong>Your domain</strong> — e.g. yourbusiness.in, registered in your name</li>
+<li><strong>Your listings only</strong> — no competitor homes on your site</li>
+<li><strong>Your WhatsApp number</strong> — every enquiry comes straight to you</li>
+<li><strong>Your data</strong> — listings, photos and enquiries remain yours</li>
+</ul></div>
+<div class="ownbox no"><h3>What this is not</h3><ul>
+<li>Not a portal like 99acres or MagicBricks</li>
+<li>Not a shared marketplace page</li>
+<li>No commission on sales or rentals</li>
+<li>No leads sold to other agents</li>
+<li>No lock-in — your domain stays yours if you stop</li>
+</ul></div>
+</div>
+</div>
+</section>
+<section id="templates">
 <div class="wrap">
 <h2>Pick a look. We build it with your listings.</h2>
 <p class="sub">Six ready designs for brokerages, developers, rental operators and commercial brokers. Every template includes mobile upload, shareable links, WhatsApp enquiries and monthly updates. Demo names below are samples — your site carries your brand, your domain and your RERA number.</p>
@@ -117,12 +151,31 @@ footer .quiet a{color:#8fa3c2;font-size:13px}
 <div class="grid">
 <div class="card"><span class="num">1</span><h3>Send 5 listings</h3><p>Photos, price and area on WhatsApp — that is enough. Pick a template above.</p></div>
 <div class="card"><span class="num">2</span><h3>See yours in 48 hours</h3><p>We build your version with your name, listings and number. Free to look, no payment yet.</p></div>
-<div class="card"><span class="num">3</span><h3>Go live on the pilot</h3><p>₹4,999 for a 30-day founding pilot on your own domain (or a free sahaay.online address to start). You own the domain and the number.</p></div>
+<div class="card"><span class="num">3</span><h3>Go live on the pilot</h3><p>₹4,999 for a 30-day founding pilot on your own domain (or a free sahaay.online address to start). You own the domain and the number. Domain registration (approx. ₹800–1,500/year) is charged separately at actual cost; hosting is included in the monthly plan.</p></div>
 <div class="card"><span class="num">4</span><h3>We keep it updated</h3><p>Monthly updates, new listings, price changes and a simple enquiry summary. Cancel if it is not earning its keep.</p></div>
 </div>
 </div>
 </section>
-<section class="alt" id="pricing">
+<section class="alt" id="chatbot">
+<div class="wrap">
+<h2>Add an AI chatbot to your website</h2>
+<p class="sub">Buyers ask questions at 11 pm. Your chatbot answers from your own listings, then hands serious buyers to you on WhatsApp.</p>
+<div class="grid">
+<div class="chatdemo"><h3>How a chat looks</h3>
+<div class="bubble">Is the 2 BHK in Lokhandwala still available? What is the carpet area?</div>
+<div class="bubble me">Yes, it is available. 685 sq ft carpet, 9th floor, ₹1.65 Cr. Would you like a visit tomorrow or on Sunday?</div>
+<div class="bubble">Sunday morning works.</div>
+<div class="bubble me">Done — I have sent your details to the agent on WhatsApp. He will confirm the time shortly.</div>
+<p class="small" style="color:#9fb4d4">Sample conversation. The chatbot answers only from your listings and details you approve.</p></div>
+<div>
+<div class="card" style="margin-bottom:20px"><h3>Answers 24/7</h3><p>Price, carpet area, floor, facing, maintenance, availability and visit requests — in plain language, on every listing page.</p></div>
+<div class="card" style="margin-bottom:20px"><h3>Captures leads to WhatsApp</h3><p>Name, number, preferred visit time and the exact home go straight to your WhatsApp, so no enquiry sits unseen in an inbox.</p></div>
+<div class="card"><h3>Simple add-on pricing</h3><p><strong>₹999/month</strong> added to any monthly plan. We set it up from your listings and keep its answers updated as prices change. Remove it any month.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="pricing">
 <div class="wrap">
 <h2>Simple pricing</h2>
 <p class="sub">No large upfront agency bill. Start with a pilot, continue only if it brings enquiries.</p>
@@ -130,9 +183,10 @@ footer .quiet a{color:#8fa3c2;font-size:13px}
 <tr><th>Plan</th><th>Price</th><th>What you get</th></tr>
 <tr><td><strong>Founding pilot</strong><br>30 days, first clients</td><td><span class="amt">₹4,999</span></td><td>Your website live with up to 30 listings, mobile photo/video upload, shareable links + QR, WhatsApp enquiry buttons, catalogue-ready entries, monthly update included.</td></tr>
 <tr><td><strong>Monthly plan</strong><br>billed quarterly</td><td><span class="amt">₹2,999–3,999</span>/mo</td><td>Hosting, monthly listing updates, price corrections, sold/rented handling, new-listing polish and an enquiry summary. Exact price by listings and update volume.</td></tr>
+<tr><td><strong>AI chatbot add-on</strong><br>optional, any plan</td><td><span class="amt">₹999</span>/mo</td><td>24/7 answers on your listings, visit requests, and lead capture straight to your WhatsApp. Set up and kept updated by us.</td></tr>
 <tr><td><strong>Developer launch</strong><br>project websites</td><td><span class="amt">₹24,999</span> pilot</td><td>Project launch site with configurations, floor plans, amenities, location, channel-partner enquiry routing and campaign-ready landing pages.</td></tr>
 </table>
-<p class="small">Your domain (~₹800–1,200/year) is registered in your name and owned by you. We do not guarantee leads or rankings — the site converts the demand you already create on WhatsApp, Instagram, Google and referrals.</p>
+<p class="small"><strong>Domain cost is separate:</strong> your domain (approx. ₹800–1,500/year for .in/.com) is registered in your name and owned by you — you pay the registrar directly, or we register it for you at actual cost. Hosting is included in the monthly plan. We take no commission on your deals. We do not guarantee leads or rankings — the site converts the demand you already create on WhatsApp, Instagram, Google and referrals.</p>
 </div>
 </section>
 <section id="enquire">
@@ -147,6 +201,8 @@ footer .quiet a{color:#8fa3c2;font-size:13px}
 <label>City<input name="city" required placeholder="e.g. Mumbai"></label>
 <label>Business type<select name="business_type"><option>Real estate agent / brokerage</option><option>Developer</option><option>Rental / PG / co-living</option><option>Commercial broker</option><option>Other local business</option></select></label>
 <label>Template you like<select name="template" id="templateSelect"><option>Navy Corporate — ₹4,999 pilot</option><option>Black / White Luxury — ₹9,999 pilot</option><option>Developer Launch — ₹24,999 pilot</option><option>Rental / Co-living — ₹3,999 pilot</option><option>Commercial / Office — ₹7,999 pilot</option><option>NRI-focused — ₹7,999 pilot</option><option>Not sure — suggest one</option></select></label>
+<label>Add AI chatbot? (+₹999/mo)<select name="ai_chatbot"><option>Yes — add the AI chatbot</option><option>No — website only for now</option><option>Not sure — explain it to me</option></select></label>
+<label>Domain<select name="domain"><option>I already have a domain</option><option>Register one for me (approx. ₹800–1,500/year extra)</option><option>Start on a free sahaay.online address</option></select></label>
 <label class="full">Anything we should know? (optional)<textarea name="message" rows="3" placeholder="Areas you cover, number of live listings, current website if any…"></textarea></label>
 <button class="btn navy full" type="submit" id="leadBtn">Request my free preview</button>
 </form>
@@ -158,7 +214,10 @@ footer .quiet a{color:#8fa3c2;font-size:13px}
 <div class="wrap">
 <h2>Questions</h2>
 <details><summary>Do I need technical knowledge?</summary><p>No. If you can send a photo on WhatsApp, you can add a listing: upload, 8 simple fields, publish. And our monthly update service means you can also just send us changes and we do them.</p></details>
+<details><summary>Is Sahaay a marketplace or portal?</summary><p>No. Each client gets their own website with their own brand, domain, listings and WhatsApp number. Your homes are not listed alongside competitors, enquiries come only to you, and we take no commission on your deals.</p></details>
 <details><summary>Who owns the website and domain?</summary><p>You do. The domain is registered in your name, enquiries go to your WhatsApp number, and your listings and photos remain yours.</p></details>
+<details><summary>Is the domain cost included?</summary><p>No — domain registration is separate, approx. ₹800–1,500 per year for .in/.com, paid to the registrar or reimbursed at actual cost if we register it for you. Hosting is included in the monthly plan. You can also start on a free sahaay.online address.</p></details>
+<details><summary>Can I add an AI chatbot?</summary><p>Yes, for ₹999/month on any monthly plan. It answers buyer questions from your listings 24/7 and sends interested buyers, with visit requests, straight to your WhatsApp.</p></details>
 <details><summary>What about RERA?</summary><p>Your live site carries your own MahaRERA (or state RERA) registration number, exactly as it should. Demo names and listings on this page are samples.</p></details>
 <details><summary>Can buyers enquire without calling?</summary><p>Yes — one tap opens WhatsApp with the property already named in the message, so you know which home they mean before you reply.</p></details>
 <details><summary>What if it does not work for me?</summary><p>The pilot is 30 days with no lock-in. If it is not bringing enquiries worth keeping, do not renew — your domain stays yours either way.</p></details>
@@ -167,7 +226,7 @@ footer .quiet a{color:#8fa3c2;font-size:13px}
 <footer>
 <div class="wrap cols">
 <div><strong style="color:#fff;font-family:Georgia,serif;letter-spacing:2px">SAHAAY</strong><br>Websites for real estate agents, developers<br>and local businesses. Mumbai, India.<br><a href="contact.html">Contact</a> · <a href="about.html">About</a></div>
-<div><a href="#templates">Templates</a><br><a href="#pricing">Pricing</a><br><a href="#enquire">Free 48-hour preview</a><br><a href="listing-fixer.html">Listing Fixer for ecommerce sellers</a></div>
+<div><a href="#templates">Templates</a><br><a href="#chatbot">AI Chatbot</a><a href="#pricing">Pricing</a><br><a href="#enquire">Free 48-hour preview</a><br><a href="listing-fixer.html">Listing Fixer for ecommerce sellers</a></div>
 <div class="quiet">Free tools:<br><a href="calculators.html">Calculators</a> · <a href="emi-calculator.html">EMI</a> · <a href="sip-calculator.html">SIP</a> · <a href="income-tax-calculator.html">Income tax</a><br><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
 </div>
 </footer>
