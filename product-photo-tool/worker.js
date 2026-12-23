@@ -21,6 +21,10 @@ export default {
     if (RETIRED.test(url.pathname)) {
       return Response.redirect(new URL("/", url.origin).toString(), 301);
     }
+    // Former region-specific pages -> general page (301).
+    if (/^\/(real-estate-website-(mumbai|bandra|andheri)|bandra|andheri)(\.html)?\/?$/.test(url.pathname)) {
+      return Response.redirect(new URL("/real-estate-websites", url.origin).toString(), 301);
+    }
     if (url.pathname === "/api/form") {
       if (request.method !== "POST")
         return new Response(

@@ -1,6 +1,6 @@
 # Sahaay
 
-> Sahaay is a Mumbai studio that builds and runs websites for real-estate agents, developers and other local businesses in India, and handles their social media. Each client gets their own website under their own brand and domain — not a marketplace or portal, and no commission. Clients upload property photos and videos from their mobile, share a link or QR code for every listing, receive enquiries on WhatsApp (with catalogue-ready entries), and get monthly listing updates done for them. Six design templates are starting points, customised to each client's brand guidelines. Founder: Sagar Shah, Mumbai. Demo names and listings on the site are samples; live client sites carry the client's own RERA number, domain and WhatsApp number. No lead, ranking or sales guarantees.
+> Sahaay is a website studio that builds and runs websites for real-estate agents, developers and other businesses across India and worldwide, and handles their social media. It is not region-specific: sample listings use Mumbai neighbourhoods such as Bandra and Andheri as examples, and each client site is built around their own city and areas. Each client gets their own website under their own brand and domain — not a marketplace or portal, and no commission. Clients upload property photos and videos from their mobile, share a link or QR code for every listing, receive enquiries on WhatsApp (with catalogue-ready entries), and get monthly listing updates done for them. Six design templates are starting points, customised to each client's brand guidelines. Founder: Sagar Shah (based in Mumbai, working remotely worldwide). Demo names and listings on the site are samples; live client sites carry the client's own RERA number, domain and WhatsApp number. No lead, ranking or sales guarantees.
 
 ## Pricing (INR)
 - Free preview: your website with five listings, shown within 48 hours, before paying.
@@ -14,9 +14,7 @@
 ## Key pages
 - [Homepage](https://sahaay.online/): Website-creation service, social media packages, pricing, FAQ and free-preview enquiry form.
 - [Templates](https://sahaay.online/templates): Six starting designs, customised to brand guidelines.
-- [Real-estate websites in Mumbai](https://sahaay.online/real-estate-website-mumbai): How the service works for Mumbai agents, developers and rentals.
-- [Bandra](https://sahaay.online/real-estate-website-bandra): Websites and social media for agents working in Bandra, Mumbai.
-- [Andheri](https://sahaay.online/real-estate-website-andheri): Websites and social media for agents working in Andheri, Mumbai.
+- [Real-estate websites](https://sahaay.online/real-estate-websites): How the service works for agents, developers and rentals anywhere in India or worldwide (Mumbai areas shown as examples).
 - [About](https://sahaay.online/about): Founder and method.
 - [Contact](https://sahaay.online/contact): Enquiries.
 - [Terms](https://sahaay.online/terms): Terms and refunds.
@@ -24,7 +22,7 @@
 - [Listing Fixer](https://sahaay.online/listing-fixer): Ecommerce listing fixer for AI shopping visibility (separate offer).
 
 ## Answers
-- How much does a real-estate website cost in Mumbai? Pilot ₹4,999, then ₹2,999–3,999/month billed quarterly; domain separate (~₹800–1,500/year, client's name); chatbot +₹999/month.
+- How much does a real-estate website cost? Pilot ₹4,999, then ₹2,999–3,999/month billed quarterly; domain separate (~₹800–1,500/year, client's name); chatbot +₹999/month.
 - Do you handle social media? Yes: Essential ₹4,999/month (12 posts), Growth ₹7,999/month (20 posts + 4 reels), Premium ₹9,999/month (30 posts + 8 reels + WhatsApp Status), Canva Pro creatives, monthly content calendar, client approves posts.
 - Website + social bundle? From ₹7,999/month combined, confirmed in writing before starting.
 - Is Sahaay a portal? No. It builds client-owned websites; enquiries go to the client's WhatsApp; no commission; leads never shared.

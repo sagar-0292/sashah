@@ -1,3 +1,19 @@
+# Former region-specific pages -> general page (301)
+/real-estate-website-mumbai /real-estate-websites 301
+/real-estate-website-mumbai.html /real-estate-websites 301
+/real-estate-website-mumbai/ /real-estate-websites 301
+/real-estate-website-bandra /real-estate-websites 301
+/real-estate-website-bandra.html /real-estate-websites 301
+/real-estate-website-bandra/ /real-estate-websites 301
+/real-estate-website-andheri /real-estate-websites 301
+/real-estate-website-andheri.html /real-estate-websites 301
+/real-estate-website-andheri/ /real-estate-websites 301
+/bandra /real-estate-websites 301
+/bandra.html /real-estate-websites 301
+/bandra/ /real-estate-websites 301
+/andheri /real-estate-websites 301
+/andheri.html /real-estate-websites 301
+/andheri/ /real-estate-websites 301
 # Retired calculators -> homepage (301). Worker enforces the same
 # rules before assets; this file keeps Pages/Netlify in parity.
 /calculators / 301

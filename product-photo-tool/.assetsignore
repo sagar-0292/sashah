@@ -57,3 +57,7 @@ sip-for-1-crore.html
 fd-returns-on-1-lakh.html
 fd-returns-on-5-lakh.html
 fd-returns-on-10-lakh.html
+# Former region-specific pages: not deployed (Worker 301s to /real-estate-websites)
+real-estate-website-mumbai.html
+real-estate-website-bandra.html
+real-estate-website-andheri.html
