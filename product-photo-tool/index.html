@@ -239,13 +239,13 @@ var TEMPLATES=[
 {name:"Commercial / Office",best:"Office, retail & industrial brokers",price:"₹7,999",brand:"MERIDIAN COMMERCIAL",tag:"Office and retail space, leased faster.",nav:"#334155",hero:"#334155",fg:"#fff",rows:[["Office, BKC","₹185/sq ft"],["Retail, Lower Parel","₹320/sq ft"]]},
 {name:"NRI-focused",best:"Agents selling to NRIs & remote buyers",price:"₹7,999",brand:"DESAI · NRI DESK",tag:"Buy in Mumbai from Dubai, Singapore or Toronto.",nav:"#7c2d12",hero:"#7c2d12",fg:"#fff",rows:[["3 BHK, Powai","₹4.2 Cr"],["Plot, Alibaug","₹1.35 Cr"]]}
 ];
-document.getElementById('tplGrid').innerHTML=TEMPLATES.map(function(t){
+document.getElementById('tplGrid').innerHTML=TEMPLATES.map(function(t,ti){
 return '<div class="tpl"><div class="mock"><div class="browser"><div class="bar"><i></i><i></i><i></i></div>'
 +'<div class="mnav" style="background:'+t.nav+';color:#fff"><span>'+t.brand+'</span><span style="letter-spacing:0;font-family:inherit;font-size:11px">Listings · About · Contact</span></div>'
 +'<div class="mhero" style="background:'+t.hero+';color:'+t.fg+'"><b>'+t.tag+'</b><span>Photos, video, price &amp; carpet area upfront.</span></div>'
 +'<div class="mrow">'+t.rows.map(function(r){return '<div><b>'+r[0]+'</b>'+r[1]+' · WhatsApp →</div>'}).join('')+'</div>'
 +'</div></div><div class="body"><h3>'+t.name+'</h3><p class="best">Best for: '+t.best+'</p>'
-+'<span class="price">'+t.price+' <small>pilot</small></span><a class="pick" href="#enquire" data-tpl="'+t.name+'">Choose this →</a></div></div>';
++'<span class="price">'+t.price+' <small>pilot</small></span><a class="pick" href="#enquire" data-tpl="'+t.name+'">Choose this →</a><p class="small" style="margin:12px 0 0"><a href="templates.html#tpl-'+(ti+1)+'">See full realistic preview with listings, upload, share &amp; chatbot →</a></p></div></div>';
 }).join('');
 document.querySelectorAll('[data-tpl]').forEach(function(a){a.addEventListener('click',function(){
 var s=document.getElementById('templateSelect');
