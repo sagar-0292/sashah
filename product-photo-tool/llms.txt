@@ -1,14 +1,15 @@
-# Sahaay AI Visibility
+# Sahaay
 
-> Sahaay measures how often AI engines (ChatGPT, Perplexity, Gemini, Google AI, Claude and AI shopping surfaces) name B2B SaaS and ecommerce brands versus competitors, provides done-for-you GEO, and fixes Amazon/Shopify listings that AI shopping engines skip (Listing Fixer: free check, $149 founding hero fix, $499 batch of 5, $399 Shopify AI-Ready, $299/mo Watch+Fix; founding pricing for first 20 fixes). Founder: Sagar Shah, 10+ years in financial and market research. Worldwide service with localised pricing in USD, GBP, EUR, INR, AED, AUD, SGD, CAD, JPY and BRL.
+> Sahaay builds and maintains websites for real estate agents, developers and other local businesses in India. Clients upload property photos and videos from their mobile, share a link or QR code for every listing, receive enquiries on WhatsApp (with catalogue-ready entries), and get monthly listing updates done for them. Pricing: founding 30-day pilot ₹4,999, then ₹2,999–3,999/month billed quarterly; developer project launch websites ₹24,999 pilot. Six templates: Navy Corporate (₹4,999), Black/White Luxury (₹9,999), Developer Launch (₹24,999), Rental/Co-living (₹3,999), Commercial/Office (₹7,999), NRI-focused (₹7,999). Send 5 listings to see a free preview of your own version within 48 hours. Founder: Sagar Shah, Mumbai. Demo names and listings on the site are samples; live client sites carry the client's own RERA number, domain and WhatsApp number. No lead or ranking guarantees.
 
-Method: fixed buyer-prompt panel, repeated runs per engine, raw dated answers, mention rate and share of voice with sample sizes. No guaranteed rankings. Demo data on the site is labelled sample data. Free calculators remain at /calculators.html.
+Sahaay also runs Listing Fixer for ecommerce sellers (free check, $149 founding hero fix, $499 batch of 5, $399 Shopify AI-Ready, $299/mo Watch+Fix). Free calculators remain at /calculators.html.
 
 ## Key pages
-- [AI Visibility Checker](https://sahaay.online/): Demo checker (B2B SaaS and ecommerce modes), evidence, pricing and free-check request.
-- [Listing Fixer](https://sahaay.online/listing-fixer.html): Ecommerce listing fixer for AI shopping visibility — free check, 48h fixes, before/after measurement, no passwords, payment via Paddle.
+- [Homepage](https://sahaay.online/): Website-creation service, templates, pricing and free-preview enquiry form.
+- [Templates](https://sahaay.online/templates.html): Six website templates with pilot prices.
+- [Listing Fixer](https://sahaay.online/listing-fixer.html): Ecommerce listing fixer for AI shopping visibility.
 - [About](https://sahaay.online/about.html): Founder and method.
-- [Contact](https://sahaay.online/contact.html): Free check and audit enquiries.
-- [Terms](https://sahaay.online/terms.html): Audit, subscription and refund terms.
+- [Contact](https://sahaay.online/contact.html): Enquiries.
+- [Terms](https://sahaay.online/terms.html): Terms.
 - [Privacy](https://sahaay.online/privacy.html): Data handling.
 - [Calculators](https://sahaay.online/calculators.html): Legacy free calculators for India.
