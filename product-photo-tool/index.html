@@ -85,6 +85,38 @@ input[type="search"]:focus,select:focus{outline:2px solid var(--accent);outline-
 .legend .sw{display:inline-block;width:26px;height:10px;border:1px solid rgba(23,21,18,.25);vertical-align:-1px}
 .map-note{max-width:560px}
 
+
+/* Risk meters */
+.risk-strip{display:grid;gap:28px;border-top:2px solid var(--rule-dark);margin:36px 0 0;padding-top:20px}
+@media(min-width:900px){.risk-strip{grid-template-columns:340px 1fr}}
+.risk-strip h2{font-size:1.35rem}
+.meter-wrap{text-align:center;padding:6px 0 0}
+.meter-wrap svg{width:100%;max-width:320px;height:auto;overflow:visible}
+.meter-needle{transition:transform 1.1s cubic-bezier(.2,1.6,.35,1);transform-origin:100px 96px}
+.meter-score{font-family:var(--serif);font-size:2.4rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-top:-34px}
+.meter-label{font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-top:5px}
+.meter-note{font-size:.82rem;color:var(--ink2);max-width:330px;margin:10px auto 0}
+.sector-risk h3{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:4px 0 12px}
+.sector-row{display:grid;grid-template-columns:150px 1fr 44px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:.92rem}
+@media(max-width:560px){.sector-row{grid-template-columns:112px 1fr 38px}}
+.sector-row .track{height:9px;background:#e6e1d2;position:relative;overflow:hidden}
+.sector-row .track i{position:absolute;inset:0 auto 0 0;width:0;transition:width .9s cubic-bezier(.2,1.3,.35,1)}
+.sector-row .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.mini-meter{display:inline-flex;gap:2px;vertical-align:middle;margin-left:10px}
+.mini-meter i{width:14px;height:7px;background:#e0dac9;display:block;transform:skewX(-14deg)}
+.mini-meter i.on1{background:#4c956c}.mini-meter i.on2{background:#a3b86b}.mini-meter i.on3{background:#e0a526}.mini-meter i.on4{background:#d96a4a}.mini-meter i.on5{background:#b42318}
+.country-meter{display:flex;gap:26px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0;margin:20px 0 4px}
+.country-meter .meter-wrap{padding:0}
+.country-meter .meter-wrap svg{max-width:230px}
+.country-meter .meter-score{font-size:1.8rem;margin-top:-26px}
+.country-meter .explain{max-width:520px;color:var(--ink2);font-size:.92rem}
+table.board tbody tr{transition:background .15s}
+.figure b{transition:color .3s}
+.map-frame path.country{transition:fill .35s ease,stroke-width .15s}
+.btn{transition:background .18s,color .18s,transform .18s}
+.btn:active{transform:scale(.97)}
+.pills button{transition:background .18s,color .18s}
+
 /* Figures strip */
 .figures{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--rule-dark);border-bottom:1px solid var(--rule);margin:34px 0 0}
 @media(min-width:820px){.figures{grid-template-columns:repeat(4,1fr)}}
@@ -178,7 +210,7 @@ footer nav a:hover{color:var(--accent)}
   </div>
 </div></header>
 <nav class="sections" aria-label="Sections"><div class="in">
-  <a href="#map">World map</a><a href="#latest">Latest</a><a href="#countries">Countries</a>
+  <a href="#map">World map</a><a href="#risk">Threat level</a><a href="#latest">Latest</a><a href="#countries">Countries</a>
   <a href="#companies">Companies</a><a href="#ransomware">Ransomware</a>
   <a href="#vulnerabilities">Exploited flaws</a><a href="#method">Sources &amp; disclaimer</a>
 </div></nav>
@@ -217,6 +249,19 @@ footer nav a:hover{color:var(--accent)}
     <div class="map-foot">
       <div class="legend" id="legend" aria-label="Map legend"></div>
       <div class="map-note">Shading shows <strong>publicly reported</strong> incidents and breaches attributed to each country in the selected window — not every attack that occurs. Pale countries have no attributed records in the window. Small states may be hard to select on the map; use the country search below.</div>
+    </div>
+  </div>
+
+
+  <div class="risk-strip" id="risk">
+    <div>
+      <h2>Global threat level</h2>
+      <div class="meter-wrap" id="global-meter"><p class="meter-note">Calculating from the latest reported activity…</p></div>
+    </div>
+    <div class="sector-risk">
+      <h3>Reported activity by sector · past 30 days</h3>
+      <div id="sector-risk"><div class="empty">Loading sector activity…</div></div>
+      <p class="meter-note" style="margin:14px 0 0;max-width:none;text-align:left">Risk meters are an <strong>index of publicly reported activity</strong>, not a prediction or an official risk rating. Formula and limits are stated under <a href="#method">Sources, method and disclaimer</a>.</p>
     </div>
   </div>
 
@@ -287,6 +332,8 @@ footer nav a:hover{color:var(--accent)}
       <p>News feeds are checked every 15 minutes; the CISA and Have I Been Pwned catalogues are checked hourly, to respect source limits. This page re-checks for new data every minute while open. It is <strong>near-real-time based on when sources publish</strong>, not a live sensor feed of attacks as they happen.</p>
       <h3>How countries and companies are attributed</h3>
       <p>Country attribution follows the country named in source reporting (headline, summary or company domain). Records naming no country sit in “Unknown / global” rather than being guessed. Headlines and short summaries link back to the original publisher; breach records credit Have I Been Pwned under CC BY 4.0; CISA catalogue data is US government public-domain material. Country shapes are Natural Earth 1:110m boundaries (public domain), drawn in a Robinson projection; borders are generalised and are not a statement on disputed territory.</p>
+      <h3>How the risk meters are calculated</h3>
+      <p>The meters summarise <strong>reported</strong> activity only. The global index (0–100) combines report volume over the past 7 days (50 points, logarithmic), breaches added over the past 30 days (30 points, logarithmic) and the ransomware share of recent reports (20 points). Each country index (0–100) combines reported volume over the past 30 days relative to the most-reported country (60 points, logarithmic), activity in the past 24 hours (20 points) and breach weight — breached companies and accounts exposed (20 points, logarithmic). Labels run Low, Moderate, Elevated, High and Severe. A high reading means more was <em>reported</em>, which can reflect better disclosure and media attention as much as more attacks. It is not a forecast, not an official rating, and not a measure of how safe any country or company is.</p>
       <h3>Disclaimer — please read</h3>
       <p><strong>We are not responsible for this data.</strong> Everything on this page is sourced and aggregated from multiple other public sources named above. We do not independently verify every record, and the data may be incomplete, delayed, duplicated or inaccurate. Inclusion of a company or country means a source reported an incident — it is not proof of fault, negligence or current risk, and absence means only that nothing was reported in our sources. We have no affiliation with the companies, countries or sources named. Nothing here is security, legal or financial advice. Verify with the original source before acting, and we accept no responsibility for errors, omissions or decisions taken based on this page.</p>
       <h3>Corrections</h3>
@@ -419,13 +466,84 @@ $("#zoom-reset").addEventListener("click",()=>{view={k:1,x:0,y:0};applyView()});
   svg.addEventListener("wheel",(e)=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY)}},{passive:false});
 })();
 
+
+/* ---------- Risk meters ---------- */
+const RISK_COLORS=["#4c956c","#a3b86b","#e0a526","#d96a4a","#b42318"];
+function riskLabel(score){return score<20?"Low":score<40?"Moderate":score<60?"Elevated":score<80?"High":"Severe"}
+function riskColor(score){return RISK_COLORS[Math.min(4,Math.floor(score/20))]}
+function meterSVG(score){
+  const cx=100,cy=96,r=78;
+  let segs="";
+  for(let i=0;i<5;i++){
+    const a1=Math.PI-(i/5)*Math.PI, a2=Math.PI-((i+1)/5)*Math.PI;
+    const x1=cx+r*Math.cos(a1),y1=cy-r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy-r*Math.sin(a2);
+    segs+=`<path d="M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0 1 ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${RISK_COLORS[i]}" stroke-width="15"/>`;
+  }
+  const angle=-90+(score/100)*180;
+  return `<svg viewBox="0 0 200 112" role="img" aria-label="Risk index ${score} out of 100, ${riskLabel(score)}">${segs}
+    <g class="meter-needle" style="transform:rotate(${angle}deg)">
+      <line x1="100" y1="96" x2="100" y2="34" stroke="#171512" stroke-width="3.5" stroke-linecap="round"/>
+    </g><circle cx="100" cy="96" r="7" fill="#171512"/>
+    <text x="14" y="110" font-size="9" fill="#7a7466" font-family="inherit">LOW</text>
+    <text x="158" y="110" font-size="9" fill="#7a7466" font-family="inherit">SEVERE</text></svg>
+    <div class="meter-score" style="color:${riskColor(score)}">${score}</div>
+    <div class="meter-label" style="color:${riskColor(score)}">${riskLabel(score)}</div>`;
+}
+function globalRisk(){
+  const reports7=DATA.reports.filter(r=>within(r.date,7));
+  const breaches30=DATA.breaches.filter(b=>within(b.addedDate,30)).length;
+  const ransomShare=reports7.length?reports7.filter(r=>r.category==="Ransomware").length/reports7.length:0;
+  const score=Math.round(
+    50*Math.min(1,Math.log1p(reports7.length)/Math.log1p(90))+
+    30*Math.min(1,Math.log1p(breaches30)/Math.log1p(45))+
+    20*Math.min(1,ransomShare*2.5));
+  return {score:Math.max(0,Math.min(100,score)),reports7:reports7.length,breaches30,ransomShare};
+}
+function countryRisk(country){
+  const stats=countryStats(30);
+  const max=stats.reduce((m,x)=>x.country==="Unknown / global"?m:Math.max(m,x.total),1);
+  const s=stats.find(x=>x.country===country)||{total:0,reports:0,breaches:0,hot:0};
+  const accounts=DATA.breaches.filter(b=>b.country===country).reduce((a,b)=>a+(b.accounts||0),0);
+  const volume=60*(Math.log1p(s.total)/Math.log1p(max));
+  const recency=s.total?20*Math.min(1,s.hot/Math.max(1,s.total)*2):0;
+  const breachWeight=20*Math.min(1,(Math.log1p(s.breaches)/Math.log1p(20))*0.6+(Math.log1p(accounts)/Math.log1p(50000000))*0.4);
+  const score=Math.round(Math.max(0,Math.min(100,volume+recency+breachWeight)));
+  return {score,stats:s,accounts};
+}
+function miniMeter(score){
+  const on=Math.max(score>0?1:0,Math.ceil(score/20));
+  return `<span class="mini-meter" title="Reported-activity index ${score}/100 (${riskLabel(score)})" aria-label="Risk index ${score} of 100">${[1,2,3,4,5].map(i=>`<i class="${i<=on?"on"+i:""}"></i>`).join("")}</span>`;
+}
+function renderRisk(){
+  const g=globalRisk();
+  $("#global-meter").innerHTML=meterSVG(g.score)+
+    `<p class="meter-note">Index of publicly reported activity: ${g.reports7} reports in 7 days, ${g.breaches30} breaches added in 30 days, ${Math.round(g.ransomShare*100)}% of recent reports ransomware-related. Not a prediction.</p>`;
+  const sectors=new Map();
+  DATA.reports.filter(r=>within(r.date,30)).forEach(r=>sectors.set(r.sector,(sectors.get(r.sector)||0)+1));
+  DATA.breaches.filter(b=>within(b.addedDate,30)).forEach(b=>sectors.set(b.sector,(sectors.get(b.sector)||0)+1));
+  const rows=[...sectors.entries()].filter(([k])=>k&&k!=="Not stated").sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const max=rows.length?rows[0][1]:1;
+  $("#sector-risk").innerHTML=rows.length?rows.map(([name,count])=>{
+    const pct=Math.round(100*count/max);
+    const col=RISK_COLORS[Math.min(4,Math.floor(pct/22))];
+    return `<div class="sector-row"><span>${esc(name)}</span><span class="track"><i data-w="${pct}" style="background:${col}"></i></span><span class="val">${count}</span></div>`;
+  }).join(""):'<div class="empty">No sector-attributed records in the past 30 days.</div>';
+  requestAnimationFrame(()=>document.querySelectorAll(".sector-row .track i").forEach(el=>{el.style.width=el.dataset.w+"%"}));
+}
+
 /* ---------- Figures, wire, board ---------- */
 function renderFigures(){
   const vals={
     reports7:DATA.reports.filter(r=>within(r.date,7)).length,
     breaches30:DATA.breaches.filter(b=>within(b.addedDate,30)).length,
     kevTotal:DATA.kevTotal, kevRansomware:DATA.kevRansomwareTotal};
-  document.querySelectorAll("[data-count]").forEach(el=>{el.textContent=fmtNum(vals[el.dataset.count]||0)});
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const target=vals[el.dataset.count]||0;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=fmtNum(target);return}
+    const t0=performance.now();
+    const tick=(t)=>{const p=Math.min(1,(t-t0)/900);el.textContent=fmtNum(Math.round(target*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  });
 }
 function byline(parts){return `<div class="byline">${parts.filter(Boolean).join(" &nbsp;·&nbsp; ")}</div>`}
 function reportRecord(r){
@@ -461,13 +579,13 @@ function renderBoard(){
   if(q)stats=stats.filter(s=>s.country.toLowerCase().includes(q));
   const max=stats.length?stats[0].total:1;
   $("#board").innerHTML=stats.length?`<table class="board">
-    <thead><tr><th>Rank</th><th>Country</th><th>Reports</th><th>Breached companies</th><th class="total">Total reported</th></tr></thead>
+    <thead><tr><th>Rank</th><th>Country</th><th>Reports</th><th>Breached companies</th><th class="total">Total reported · risk index</th></tr></thead>
     <tbody>${stats.map((s,i)=>`<tr data-country="${esc(s.country)}" tabindex="0" aria-label="View ${esc(s.country)}">
       <td class="rank">${i+1}</td>
       <td><span class="cname">${esc(s.country)}</span>${s.hot?` <span class="hot">Active in past 24h (${s.hot})</span>`:""}
         <div class="detail">${REGIONS[s.country]||"Global"}</div>
         <div class="bar"><i style="width:${Math.max(3,Math.round(100*s.total/max))}%"></i></div></td>
-      <td class="num">${s.reports}</td><td class="num">${s.breaches}</td><td class="total">${s.total}</td>
+      <td class="num">${s.reports}</td><td class="num">${s.breaches}</td><td class="total">${s.total}${miniMeter(countryRisk(s.country).score)}</td>
     </tr>`).join("")}</tbody></table>`
     :'<div class="empty">No countries match. Try a wider window or a different search.</div>';
   document.querySelectorAll("table.board tbody tr").forEach(row=>{
@@ -489,6 +607,12 @@ function openCountry(country){
       <div><b>${breaches.length}</b><span>Breached companies</span></div>
       <div><b>${reports.length}</b><span>Incident reports</span></div>
       <div><b>${breaches.reduce((a,b)=>a+(b.accounts||0),0).toLocaleString("en-GB")}</b><span>Accounts in those breaches</span></div>
+    </div>
+    <div class="country-meter">
+      <div class="meter-wrap">${meterSVG(countryRisk(country).score)}</div>
+      <div class="explain"><strong>Reported-activity index for ${esc(country)}.</strong>
+      Based on reported volume in the past 30 days relative to the most-reported country, activity in the past 24 hours, and breach weight (companies and accounts exposed).
+      It measures how much has been <em>reported</em>, not how safe ${esc(country)} is, and it is not a prediction or official rating.</div>
     </div>
     <h3 class="subhead">Companies reported breached</h3>
     <div class="records two">${breaches.length?breaches.map(breachRecord).join(""):'<div class="empty">No breached companies attributed to this country in the dataset yet.</div>'}</div>
@@ -528,7 +652,7 @@ function renderCompanies(){
     :'<div class="empty">No company matches that in the breach catalogue dataset. Try another spelling.</div>';
 }
 function renderAll(){
-  renderFigures();shadeMap();renderWire();renderBoard();renderSections();
+  renderFigures();renderRisk();shadeMap();renderWire();renderBoard();renderSections();
   const updated=new Date(DATA.lastUpdatedAt);
   const newCount=firstVisit?0:DATA.reports.filter(r=>isNew(reportId(r))).length+DATA.breaches.filter(b=>isNew(breachId(b))).length;
   $("#live-status").textContent="Updated "+updated.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST · sources checked every 15 minutes"+(newCount?` · ${newCount} new since your last visit`:"");
