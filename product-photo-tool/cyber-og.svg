@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#070b16"/>
+<circle cx="980" cy="110" r="190" fill="#22d3ee" opacity="0.16"/>
+<circle cx="140" cy="540" r="220" fill="#a78bfa" opacity="0.16"/>
+<path d="M120 460 Q600 120 1080 330" fill="none" stroke="#22d3ee" stroke-width="5" stroke-dasharray="14 16"/>
+<path d="M160 180 Q620 520 1060 170" fill="none" stroke="#fb7185" stroke-width="5" stroke-dasharray="14 16"/>
+<circle cx="250" cy="300" r="46" fill="#22d3ee"/><circle cx="560" cy="210" r="60" fill="#a3e635"/>
+<circle cx="850" cy="360" r="52" fill="#fbbf24"/><circle cx="1010" cy="200" r="38" fill="#fb7185"/>
+<text x="80" y="150" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#9db0d0">sahaay.online</text>
+<text x="80" y="250" font-family="Arial, sans-serif" font-size="92" font-weight="900" fill="#eef3ff">Cyber Attack</text>
+<text x="80" y="350" font-family="Arial, sans-serif" font-size="92" font-weight="900" fill="#22d3ee">Tracker</text>
+<text x="80" y="440" font-family="Arial, sans-serif" font-size="38" fill="#c7d4ee">Countries &amp; companies being attacked — updated every 15 minutes</text>
+</svg>

@@ -1,13 +1,13 @@
 {
-  "name": "Sahaay \u2014 Free Calculators & Tools for India",
-  "short_name": "Sahaay",
-  "description": "Free calculators and everyday tools for India: EMI, SIP, income tax, in-hand salary, FD, GST and more.",
-  "start_url": "./index.html",
+  "name": "Sahaay Cyber Attack Tracker",
+  "short_name": "Sahaay Tracker",
+  "description": "Near-real-time tracker of publicly reported cyber attacks, breaches and exploited vulnerabilities by country and company.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B2440",
-  "theme_color": "#0B2440",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
   "icons": [
     {
       "src": "favicon.svg",

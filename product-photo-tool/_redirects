@@ -1,19 +1,34 @@
+# Sahaay is now the Cyber Attack Tracker: old Studio pages -> homepage (301)
+/studio / 301
+/templates / 301
+/templates.html / 301
+/checklist / 301
+/checklist.html / 301
+/real-estate-websites / 301
+/real-estate-websites.html / 301
+/listing-fixer / 301
+/tools / 301
+/guides / 301
+/amazon-title-checker / 301
+/whatsapp-catalogue-message / 301
+/hashtag-generator / 301
+/thank-you / 301
 # Former region-specific pages -> general page (301)
-/real-estate-website-mumbai /real-estate-websites 301
-/real-estate-website-mumbai.html /real-estate-websites 301
-/real-estate-website-mumbai/ /real-estate-websites 301
-/real-estate-website-bandra /real-estate-websites 301
-/real-estate-website-bandra.html /real-estate-websites 301
-/real-estate-website-bandra/ /real-estate-websites 301
-/real-estate-website-andheri /real-estate-websites 301
-/real-estate-website-andheri.html /real-estate-websites 301
-/real-estate-website-andheri/ /real-estate-websites 301
-/bandra /real-estate-websites 301
-/bandra.html /real-estate-websites 301
-/bandra/ /real-estate-websites 301
-/andheri /real-estate-websites 301
-/andheri.html /real-estate-websites 301
-/andheri/ /real-estate-websites 301
+/real-estate-website-mumbai / 301
+/real-estate-website-mumbai.html / 301
+/real-estate-website-mumbai/ / 301
+/real-estate-website-bandra / 301
+/real-estate-website-bandra.html / 301
+/real-estate-website-bandra/ / 301
+/real-estate-website-andheri / 301
+/real-estate-website-andheri.html / 301
+/real-estate-website-andheri/ / 301
+/bandra / 301
+/bandra.html / 301
+/bandra/ / 301
+/andheri / 301
+/andheri.html / 301
+/andheri/ / 301
 # Retired calculators -> homepage (301). Worker enforces the same
 # rules before assets; this file keeps Pages/Netlify in parity.
 /calculators / 301

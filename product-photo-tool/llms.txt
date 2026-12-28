@@ -1,29 +1,19 @@
-# Sahaay
+# Sahaay Cyber Attack Tracker
 
-> Sahaay is a website studio that builds and runs websites for real-estate agents, developers and other businesses across India and worldwide, and handles their social media. It is not region-specific: sample listings use Mumbai neighbourhoods such as Bandra and Andheri as examples, and each client site is built around their own city and areas. Each client gets their own website under their own brand and domain — not a marketplace or portal, and no commission. Clients upload property photos and videos from their mobile, share a link or QR code for every listing, receive enquiries on WhatsApp (with catalogue-ready entries), and get monthly listing updates done for them. Six design templates are starting points, customised to each client's brand guidelines. Founder: Sagar Shah (based in Mumbai, working remotely worldwide). Demo names and listings on the site are samples; live client sites carry the client's own RERA number, domain and WhatsApp number. No lead, ranking or sales guarantees.
+> Sahaay (sahaay.online) is a near-real-time tracker of publicly reported cyber attacks. It ranks countries by reported incidents (24h / 7d / 30d / all), and tapping a country lists the companies reported breached or attacked there with sector, incident type, date, accounts exposed, summary and source link. It also tracks ransomware reporting, CISA's Known Exploited Vulnerabilities, searchable breached companies, and an India spotlight linking official CERT-In advisories. News feeds are checked every 15 minutes and catalogues hourly; it is near-real-time based on source publication, not a live sensor feed.
 
-## Pricing (INR)
-- Free preview: your website with five listings, shown within 48 hours, before paying.
-- Pilot to go live: ₹4,999 (setup by design ₹3,999–24,999; standard pilot ₹4,999).
-- Monthly care: ₹2,999–3,999/month billed quarterly (listing updates, hosting, monthly enquiry report).
-- Domain: separate, approx. ₹800–1,500/year, registered in the client's name.
-- AI chatbot add-on: +₹999/month.
-- Social media handling (Instagram, Facebook, WhatsApp Status listing posts, reels, Canva Pro creatives, monthly content calendar): Essential ₹4,999/month (12 posts), Growth ₹7,999/month (20 posts + 4 reels), Premium ₹9,999/month (30 posts + 8 reels + WhatsApp Status).
-- Website + social bundle: from ₹7,999/month combined.
+## Sources
+- Security news RSS: BleepingComputer, The Hacker News, Krebs on Security, SecurityWeek, The Record, CISA Advisories, UK NCSC, Inc42 (headlines/summaries link to original publishers).
+- CISA Known Exploited Vulnerabilities catalogue (US government public domain).
+- Have I Been Pwned breach catalogue (CC BY 4.0, credited).
+- CERT-In official advisories linked for India.
+
+## Disclaimer
+We are not responsible for this data. It is sourced and aggregated from multiple other public sources, is not independently verified, and may be incomplete, delayed, duplicated or inaccurate. Country attribution follows source reporting; unknown records sit in "Unknown / global". Inclusion is not proof of fault or current risk. Verify with the original source before acting.
 
 ## Key pages
-- [Homepage](https://sahaay.online/): Website-creation service, social media packages, pricing, FAQ and free-preview enquiry form.
-- [Templates](https://sahaay.online/templates): Six starting designs, customised to brand guidelines.
-- [Broker Listing-to-Enquiry Checklist](https://sahaay.online/checklist): Free printable checklist for brokers, agencies and developer sales teams — listing facts, owned-website must-haves, social formats, WhatsApp catalogue hygiene, trust/compliance checks and a 7-day starter plan. No email required.
-- [Real-estate websites](https://sahaay.online/real-estate-websites): How the service works for agents, developers and rentals anywhere in India or worldwide (Mumbai areas shown as examples).
-- [About](https://sahaay.online/about): Founder and method.
-- [Contact](https://sahaay.online/contact): Enquiries.
-- [Terms](https://sahaay.online/terms): Terms and refunds.
+- [Tracker homepage](https://sahaay.online/): Countries being attacked, company search, India spotlight, ransomware watch, exploited vulnerabilities.
+- [About](https://sahaay.online/about): Method, sources and attribution.
+- [Contact](https://sahaay.online/contact): Corrections and removals.
 - [Privacy](https://sahaay.online/privacy): Data handling.
-- [Listing Fixer](https://sahaay.online/listing-fixer): Ecommerce listing fixer for AI shopping visibility (separate offer).
-
-## Answers
-- How much does a real-estate website cost? Pilot ₹4,999, then ₹2,999–3,999/month billed quarterly; domain separate (~₹800–1,500/year, client's name); chatbot +₹999/month.
-- Do you handle social media? Yes: Essential ₹4,999/month (12 posts), Growth ₹7,999/month (20 posts + 4 reels), Premium ₹9,999/month (30 posts + 8 reels + WhatsApp Status), Canva Pro creatives, monthly content calendar, client approves posts.
-- Website + social bundle? From ₹7,999/month combined, confirmed in writing before starting.
-- Is Sahaay a portal? No. It builds client-owned websites; enquiries go to the client's WhatsApp; no commission; leads never shared.
+- [Terms](https://sahaay.online/terms): Terms and full disclaimer.
