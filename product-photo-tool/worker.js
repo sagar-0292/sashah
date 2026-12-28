@@ -3,7 +3,7 @@
 //   cache-based refresh: news feeds every 15 minutes, catalogues hourly.
 // - Old Sahaay Studio / calculator URLs 301 to the tracker homepage.
 // - Everything else is served from static assets.
-const UA = "SahaayCyberTracker/1.0 (+https://sahaay.online; data aggregation with attribution)";
+const UA = "Mozilla/5.0 (compatible; SahaayCyberTracker/1.0; +https://sahaay.online)";
 
 const OLD_PATHS = new RegExp(
   "^/(studio|templates|checklist|real-estate-websites|real-estate-website-[^/]+|" +
@@ -139,12 +139,14 @@ function tag(block, name) {
 }
 function parseRss(xml, source, filterCyber) {
   const items = [];
-  const blocks = String(xml).match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
+  const blocks = String(xml).match(/<item[\s>][\s\S]*?<\/item>/gi) ||
+    String(xml).match(/<entry[\s>][\s\S]*?<\/entry>/gi) || [];
   for (const b of blocks) {
     const title = stripHtml(tag(b, "title"), 200);
-    const link = tag(b, "link").trim();
-    const dateRaw = tag(b, "pubDate") || tag(b, "dc:date") || tag(b, "date");
-    const summary = stripHtml(tag(b, "description"), 240);
+    let link = tag(b, "link").trim();
+    if (!link) { const lm = b.match(/<link[^>]*href="([^"]+)"/i); link = lm ? lm[1] : ""; }
+    const dateRaw = tag(b, "pubDate") || tag(b, "dc:date") || tag(b, "date") || tag(b, "published") || tag(b, "updated");
+    const summary = stripHtml(tag(b, "description") || tag(b, "summary") || tag(b, "content"), 240);
     if (!title || !/^https?:\/\//.test(link)) continue;
     const text = title + " " + summary;
     if (filterCyber && !/cyber|hack|breach|ransomware|malware|phishing|data leak|vulnerabilit|exploit|scam|fraud|ddos|security/i.test(text)) continue;
@@ -156,7 +158,7 @@ function parseRss(xml, source, filterCyber) {
 }
 
 const NEWS_FEEDS = [
-  { id: "bleepingcomputer", name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/" },
+  { id: "bleepingcomputer", name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", fallbackUrl: "https://feeds.feedburner.com/bleepingcomputer" },
   { id: "thehackernews", name: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews" },
   { id: "cisa-advisories", name: "CISA Advisories", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" },
   { id: "inc42", name: "Inc42", url: "https://inc42.com/feed/", filterCyber: true, defaultCountry: "India" },
@@ -210,7 +212,7 @@ async function cyberPayload(ctx) {
   const sources = [];
   const jobs = NEWS_FEEDS.map((feed) =>
     cachedFetch(ctx, "news-" + feed.id, NEWS_TTL, async () =>
-      parseRss(await fetchText(feed.url), feed.name, feed.filterCyber).map((it) => feed.defaultCountry && it.country === "Unknown / global" ? { ...it, country: feed.defaultCountry } : it).slice(0, 60)
+      parseRss(await fetchText(feed.url).catch(() => feed.fallbackUrl ? fetchText(feed.fallbackUrl) : Promise.reject(new Error('feed unavailable'))), feed.name, feed.filterCyber).map((it) => feed.defaultCountry && it.country === "Unknown / global" ? { ...it, country: feed.defaultCountry } : it).slice(0, 60)
     ).then((r) => {
       sources.push({ name: feed.name, ok: true, fetchedAt: new Date(r.fetchedAt).toISOString(), intervalMinutes: 15, stale: !!r.stale });
       return r.data;
