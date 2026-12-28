@@ -240,6 +240,80 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px}
 footer nav a{font-family:var(--mono);color:var(--ink2);text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
 footer nav a:hover{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Map improvement + typography/professional pass (2026-12-28) ===== */
+:root{--space:8px}
+body{line-height:1.55}
+h1{line-height:1.14;padding-bottom:.06em}
+h2{line-height:1.22}
+.masthead{line-height:1.12}
+.lede{line-height:1.6}
+.headline{max-width:900px}
+.figure b{line-height:1.08}
+.figure span{line-height:1.5}
+.wire-item h3,.record h3{line-height:1.38;overflow-wrap:break-word}
+.wire-item p,.record p{line-height:1.58;overflow-wrap:break-word}
+.byline{line-height:1.7;overflow-wrap:break-word}
+table.board td,table.board th{line-height:1.45;vertical-align:top}
+table.board .cname{line-height:1.3}
+.meter-wrap{min-height:0}
+.meter-score{line-height:1.15;margin-top:8px}
+.meter-label{line-height:1.5;margin-top:2px}
+.meter-note{line-height:1.55}
+.country-panel h2{line-height:1.15;overflow-wrap:break-word}
+.country-panel .stats div span{display:block;line-height:1.45;margin-top:5px}
+.hud{max-width:min(72vw,340px);line-height:1.6;overflow-wrap:break-word}
+.hud.bl{max-width:min(78vw,420px)}
+.legend{line-height:1.9;row-gap:2px}
+.legend .bucket{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.map-note{line-height:1.6}
+.map-tip{max-width:min(300px,78vw);line-height:1.55;overflow-wrap:break-word}
+.map-tip .tip-risk{display:flex;align-items:center;gap:8px;margin:5px 0 3px}
+.map-tip .tip-latest{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--rule);color:var(--ink2);font-size:.76rem;line-height:1.5}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.pills button,.btn,.chip{min-height:38px}
+.region-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.region-row .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.chip{background:transparent;border:1px solid var(--rule-dark);font-family:var(--mono);padding:6px 12px;font-size:.78rem;font-weight:600;color:var(--ink2);line-height:1.3}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:#04140a;border-color:var(--accent);font-weight:800}
+.map-frame:fullscreen{background:#08100d}
+.map-frame:fullscreen svg{width:100%;height:100%}
+.map-frame.expanded{position:fixed;inset:0;z-index:60;margin:0}
+.map-frame.expanded svg{width:100%;height:100%}
+.map-loading{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;background:rgba(8,16,13,.82);font-family:var(--mono);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);text-align:center;padding:20px;line-height:1.7}
+.map-loading[hidden]{display:none}
+.map-frame .country-label{font-family:var(--mono);fill:rgba(230,237,232,.88);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(5,8,7,.9);stroke-width:3px;letter-spacing:.04em}
+.map-frame .ocean-label{font-family:var(--mono);fill:rgba(37,199,217,.4);text-anchor:middle;pointer-events:none;letter-spacing:.34em}
+.map-frame .small-marker{cursor:pointer}
+.map-frame .small-marker circle.dot{fill:#ffb224;stroke:#050807;stroke-width:1.2}
+.map-frame .small-marker:hover circle.dot,.map-frame .small-marker:focus circle.dot{fill:#2ee66b}
+.map-frame path.country.highlight{stroke:#ffb224!important;stroke-width:2.2!important;filter:brightness(1.7)}
+.latest-hits{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.latest-hits h3{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px;line-height:1.5}
+.hits-row{display:grid;gap:0}
+@media(min-width:900px){.hits-row{grid-template-columns:1fr 1fr;column-gap:36px}}
+.hit{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:9px 6px;border-bottom:1px solid var(--rule);cursor:pointer;text-align:left;background:transparent;border-top:0;border-left:0;border-right:0;width:100%}
+.hit:hover,.hit:focus-visible{background:#121b16}
+.hit .hc{font-family:var(--mono);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);line-height:1.5;overflow-wrap:break-word}
+.hit .ht{font-size:.9rem;line-height:1.45;color:var(--ink);overflow-wrap:break-word}
+.hit .hd{display:block;font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:2px;line-height:1.5}
+@media(max-width:640px){
+  .wrap{padding:0 16px 56px}
+  .topin{padding:16px 16px 12px}
+  nav.sections .in{padding:0 16px}
+  h1{font-size:2.05rem}
+  .lede{font-size:1.04rem}
+  .figures{grid-template-columns:1fr 1fr}
+  .figure{padding:14px 10px 12px 0;margin-right:10px}
+  .figure b{font-size:1.65rem}
+  table.board th:nth-child(3),table.board td:nth-child(3),table.board th:nth-child(4),table.board td:nth-child(4){display:none}
+  .sector-row{grid-template-columns:104px 1fr 36px;gap:10px}
+  .country-meter .meter-wrap{flex-basis:100%}
+  .hud.bl{left:8px;bottom:8px;font-size:.58rem}
+  .zoom{right:8px;top:8px}
+  .hit{grid-template-columns:74px 1fr;gap:10px}
+}
 </style>
 </head>
 <body>
@@ -276,12 +350,22 @@ footer nav a:hover{color:var(--accent)}
         </div>
       </div>
     </div>
+    <div class="region-row" role="group" aria-label="Zoom to region">
+      <span class="lbl">Region</span>
+      <button class="chip" data-region="world" aria-pressed="true">World</button>
+      <button class="chip" data-region="americas" aria-pressed="false">Americas</button>
+      <button class="chip" data-region="europe" aria-pressed="false">Europe</button>
+      <button class="chip" data-region="asia" aria-pressed="false">Asia-Pacific</button>
+      <button class="chip" data-region="africa" aria-pressed="false">Africa</button>
+      <button class="chip" data-region="mideast" aria-pressed="false">Middle East</button>
+    </div>
     <div class="map-frame" id="map-frame">
       <svg id="world" viewBox="0 0 1000 530" role="group" aria-label="World map. Countries are shaded by the number of publicly reported incidents. Select a country to see its reported companies and incidents.">
         <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb224"/></marker></defs>
-        <g id="world-g"><g class="graticule" id="graticule"></g><g id="countries-g"></g><g id="flows-g"></g><g id="markers-g"></g><g class="sweep" aria-hidden="true"><line x1="500" y1="265" x2="500" y2="18" stroke="rgba(46,230,107,.35)" stroke-width="1.4"/><path d="M500,265 L500,18 A247,247 0 0 1 586,34 Z" fill="rgba(46,230,107,.06)"/></g></g>
+        <g id="world-g"><g class="graticule" id="graticule"></g><g id="countries-g"></g><g id="flows-g"></g><g id="markers-g"></g><g id="small-g"></g><g id="labels-g" aria-hidden="true"></g><g class="sweep" aria-hidden="true"><line x1="500" y1="265" x2="500" y2="18" stroke="rgba(46,230,107,.35)" stroke-width="1.4"/><path d="M500,265 L500,18 A247,247 0 0 1 586,34 Z" fill="rgba(46,230,107,.06)"/></g></g>
       </svg>
       <div class="map-tip" id="map-tip" aria-hidden="true"></div>
+      <div class="map-loading" id="map-loading">Loading reported incidents…</div>
       <div class="hud tl" id="hud-readout">FEED // LOADING</div>
       <div class="hud bl">ILLUSTRATIVE FLOW — NOT TRACED ATTACK PATHS</div>
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -289,7 +373,12 @@ footer nav a:hover{color:var(--accent)}
         <button id="zoom-in" aria-label="Zoom in">+</button>
         <button id="zoom-out" aria-label="Zoom out">−</button>
         <button id="zoom-reset" aria-label="Reset map view">RESET</button>
+        <button id="map-expand" aria-label="Expand map to full screen">FULL</button>
       </div>
+    </div>
+    <div class="latest-hits" id="latest-hits">
+      <h3>Latest hits — hover or tap to locate on the map</h3>
+      <div class="hits-row" id="hits-row"><div class="empty">Loading latest reports…</div></div>
     </div>
     <div class="map-foot">
       <div class="legend" id="legend" aria-label="Map legend"></div>
@@ -422,7 +511,98 @@ function windowLabel(){return windowDays===1?"past 24 hours":windowDays===7?"pas
 const mapG=$("#world-g"), mapTip=$("#map-tip"), mapFrame=$("#map-frame");
 const pathByCountry=new Map();
 let view={k:1,x:0,y:0};
-function applyView(){mapG.setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`)}
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function clampView(){
+  view.k=Math.min(7,Math.max(1,view.k));
+  const mx=90,my=70;
+  view.x=Math.min(mx,Math.max(1000-1000*view.k-mx,view.x));
+  view.y=Math.min(my,Math.max(530-530*view.k-my,view.y));
+  if(view.k===1){view.x=0;view.y=0}
+}
+function applyView(){
+  clampView();
+  mapG.setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`);
+  updateLabels();
+}
+let viewAnim=null;
+function animateView(target,dur){
+  if(REDUCED){view={...target};applyView();return}
+  cancelAnimationFrame(viewAnim);
+  const from={...view},t0=performance.now(),ms=dur||650;
+  const step=(t)=>{
+    const q=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-q,3);
+    view={k:from.k+(target.k-from.k)*e,x:from.x+(target.x-from.x)*e,y:from.y+(target.y-from.y)*e};
+    applyView();
+    if(q<1)viewAnim=requestAnimationFrame(step);
+  };
+  viewAnim=requestAnimationFrame(step);
+}
+function viewFor(cx,cy,k){return {k,x:500-cx*k,y:265-cy*k}}
+const REGION_VIEWS={world:{k:1,x:0,y:0},americas:viewFor(262,252,1.85),europe:viewFor(548,138,3.1),
+  asia:viewFor(762,212,2.15),africa:viewFor(538,318,2.35),mideast:viewFor(622,188,3.5)};
+const centroidByCountry=new Map();
+function centroid(name){
+  if(centroidByCountry.has(name))return centroidByCountry.get(name);
+  const path=pathByCountry.get(name); if(!path)return null;
+  try{const b=path.getBBox();const c={x:b.x+b.width/2,y:b.y+b.height/2,w:b.width,h:b.height};
+    centroidByCountry.set(name,c);return c}catch(e){return null}
+}
+/* Country labels: tier 1 always (desktop), tier 2 at zoom>=1.6 or wide screens,
+   tier 3 at zoom>=2.6. Small screens show fewer to avoid collisions. */
+const LABELS=[
+ ["United States",1],["Canada",1],["Brazil",1],["Russia",1],["China",1],["India",1],
+ ["Australia",1],["France",2],["Germany",2],["United Kingdom",2],["Spain",2],["Italy",2],
+ ["Ukraine",2],["Turkey",2],["Saudi Arabia",2],["Iran",2],["Pakistan",2],["Japan",2],
+ ["Indonesia",2],["Mexico",2],["Argentina",2],["South Africa",2],["Egypt",2],["Nigeria",2],
+ ["Poland",3],["Sweden",3],["Netherlands",3],["South Korea",3],["Thailand",3],["Vietnam",3],
+ ["Philippines",3],["Malaysia",3],["Chile",3],["Colombia",3],["Kenya",3],["Morocco",3],
+ ["Algeria",3],["Kazakhstan",3],["Mongolia",3],["New Zealand",3],["Norway",3],["Finland",3]];
+const OCEANS=[["PACIFIC OCEAN",118,300],["ATLANTIC OCEAN",352,330],["INDIAN OCEAN",688,368],["PACIFIC OCEAN",930,300]];
+let labelEls=[];
+function buildLabels(){
+  const g=$("#labels-g"); if(!g)return;
+  let h=OCEANS.map(([t,x,y])=>`<text class="ocean-label" x="${x}" y="${y}" font-size="11">${t}</text>`).join("");
+  g.innerHTML=h;
+  const LABEL_POS={"France":[512,124],"United States":[228,142],"Russia":[648,82],
+    "United Kingdom":[490,96],"Germany":[530,114],"Egypt":[576,176],"Saudi Arabia":[622,202],
+    "Canada":[292,86],"Argentina":[346,362],"Australia":[848,350],"Indonesia":[822,276],"Japan":[850,152]};
+  labelEls=LABELS.map(([name,tier])=>{
+    const c=centroid(name); if(!c)return null;
+    if(LABEL_POS[name]){c.x=LABEL_POS[name][0];c.y=LABEL_POS[name][1]}
+    const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+    t.setAttribute("class","country-label");t.dataset.tier=tier;
+    t.setAttribute("x",c.x);t.setAttribute("y",c.y);
+    t.textContent=name==="United States"?"USA":name==="United Kingdom"?"UK":name;
+    g.appendChild(t);return t;
+  }).filter(Boolean);
+  updateLabels();
+}
+function updateLabels(){
+  const wide=innerWidth>=820;
+  for(const t of labelEls){
+    const tier=+t.dataset.tier;
+    const show=tier===1?(wide||view.k>=1.25):tier===2?view.k>=1.6:view.k>=2.6;
+    t.style.display=show?"":"none";
+    t.setAttribute("font-size",(tier===1?12.5:10.5)/Math.pow(view.k,0.82));
+  }
+  document.querySelectorAll(".ocean-label").forEach(t=>{
+    t.style.display=view.k<1.7?"":"none";
+    t.setAttribute("font-size",11/Math.pow(view.k,0.8));
+  });
+  document.querySelectorAll(".small-marker").forEach(m=>{
+    const c=m.dataset;const sc=1/Math.pow(view.k,0.75);
+    m.setAttribute("transform",`translate(${c.x},${c.y}) scale(${sc})`);
+  });
+}
+function zoomToCountry(name){
+  const c=centroid(name); if(!c)return;
+  const k=Math.min(4.2,Math.max(2.1,340/Math.max(28,Math.max(c.w,c.h))));
+  animateView(viewFor(c.x,c.y,k),700);
+}
+function highlightCountry(name,on){
+  const path=pathByCountry.get(name);
+  if(path)path.classList.toggle("highlight",!!on);
+}
 function buildMap(){
   const grat=$("#graticule");
   let gl="";
@@ -449,6 +629,7 @@ function buildMap(){
     pathByCountry.set(c.name,p);
   }
   $("#countries-g").appendChild(frag);
+  buildLabels();
 }
 let statsByCountry=new Map();
 function shadeMap(){
@@ -474,10 +655,23 @@ function shadeMap(){
     const st=statsByCountry.get(name);
     p.classList.toggle("has-data",!!(st&&st.total>0));
     if(st&&st.hot>0){
-      try{const b=p.getBBox();markers.push(`<g class="hot-marker"><circle class="ring" cx="${(b.x+b.width/2).toFixed(1)}" cy="${(b.y+b.height/2).toFixed(1)}" r="7"/><circle class="core" cx="${(b.x+b.width/2).toFixed(1)}" cy="${(b.y+b.height/2).toFixed(1)}" r="2.6"/></g>`)}catch(e){}
+      const c=centroid(name); if(c){const r=5+Math.min(7,st.hot*1.6);
+        markers.push(`<g class="hot-marker"><circle class="ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${r.toFixed(1)}"/><circle class="core" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${(2.2+Math.min(2.4,st.hot*0.5)).toFixed(1)}"/></g>`)}
     }
   }
   $("#markers-g").innerHTML=markers.join("");
+  // Tappable callout dots for small states with data
+  const SMALL=["Singapore","UAE","Netherlands","Belgium","Switzerland","Israel","Hong Kong","Qatar","Ireland","Denmark","Austria","Czech Republic","Portugal","Greece","Hungary","Taiwan","Sri Lanka","Nepal"];
+  $("#small-g").innerHTML=SMALL.filter(n=>{const st=statsByCountry.get(n);return st&&st.total>0&&centroid(n)}).map(n=>{
+    const c=centroid(n),st=statsByCountry.get(n);
+    return `<g class="small-marker" data-country="${esc(n)}" data-x="${c.x.toFixed(1)}" data-y="${c.y.toFixed(1)}" tabindex="0" role="button" aria-label="${esc(n)}: ${st.total} reported incidents. Activate to view."><circle class="dot" r="6"/><circle r="11" fill="transparent"/></g>`;
+  }).join("");
+  document.querySelectorAll(".small-marker").forEach(m=>{
+    m.addEventListener("click",(e)=>{e.stopPropagation();openCountry(m.dataset.country)});
+    m.addEventListener("pointermove",(e)=>showTip(e,m.dataset.country));
+    m.addEventListener("pointerleave",()=>{mapTip.style.opacity="0"});
+    m.addEventListener("keydown",(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCountry(m.dataset.country)}});
+  });
   // Illustrative flow arcs: generic ocean hubs -> countries with real reported
   // incidents in the selected window. Origins are NOT attributed attackers.
   const HUBS=[[205,118],[448,58],[618,338],[905,168],[322,448]];
@@ -489,7 +683,8 @@ function shadeMap(){
       const b=path.getBBox(), tx=b.x+b.width/2, ty=b.y+b.height/2;
       const hub=HUBS[i%HUBS.length];
       const mx=(hub[0]+tx)/2, my=Math.min(hub[1],ty)-46-Math.abs(tx-hub[0])*0.12;
-      flows+=`<path class="flow${t.hot>0?" hot":""}" d="M${hub[0]},${hub[1]} Q${mx.toFixed(1)},${my.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}" marker-end="url(#arrowhead)"/>`;
+      const wdt=(1+Math.min(2.2,t.total/14)).toFixed(2),spd=(1.7-Math.min(0.9,t.total/40)).toFixed(2);
+      flows+=`<path class="flow${t.hot>0?" hot":""}" style="stroke-width:${wdt};animation-duration:${spd}s" d="M${hub[0]},${hub[1]} Q${mx.toFixed(1)},${my.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}" marker-end="url(#arrowhead)"/>`;
       flows+=`<circle class="impact" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="8" style="animation-delay:${(i%5)*0.45}s"/>`;
       flows+=`<circle class="hub" cx="${hub[0]}" cy="${hub[1]}" r="2.4"/>`;
     }catch(e){}
@@ -498,22 +693,32 @@ function shadeMap(){
   const totalReported=stats.reduce((a,x)=>a+x.total,0);
   const hud=$("#hud-readout");
   if(hud)hud.innerHTML=`FEED // ${windowLabel().toUpperCase()}<br>COUNTRIES WITH REPORTS: ${stats.filter(x=>x.total>0).length} · RECORDS: ${totalReported}`;
+  const bounds=[0,1,2,3,4].map(i=>max?Math.max(1,Math.round(Math.expm1(Math.log1p(max)*i/5))):0);
   $("#legend").innerHTML="<span>Reported incidents, "+windowLabel()+":</span>"
-    +`<span><span class="sw" style="background:${SCALE[0]}"></span> none</span>`
-    +SCALE.slice(1).map(c=>`<span class="sw" style="background:${c}"></span>`).join("")
-    +`<span>most (${max})</span>`;
+    +`<span class="bucket"><span class="sw" style="background:${SCALE[0]}"></span>0</span>`
+    +SCALE.slice(1).map((c,i)=>`<span class="bucket"><span class="sw" style="background:${c}"></span>${i===4?bounds[4]+"+":bounds[i]+"–"+Math.max(bounds[i],bounds[i+1]-1)}</span>`).join("")
+    +(max?`<span>max ${max}</span>`:`<span>no attributed records in this window</span>`);
+  updateLabels();
 }
 function showTip(e,name,fromFocus){
   const s=statsByCountry.get(name);
+  let extra="";
+  if(s&&s.total>0&&DATA){
+    const risk=countryRisk(name).score;
+    const latest=DATA.reports.find(r=>r.country===name);
+    extra=`<span class="tip-risk">Risk index <b class="n" style="color:${riskColor(risk)}">${risk}/100</b>${miniMeter(risk)} ${riskLabel(risk)}</span>`
+      +(latest?`<span class="tip-latest">Latest: ${esc(latest.title)}<br>${fmtDate(latest.date)} · ${esc(latest.source)}</span>`:"");
+  }
   mapTip.innerHTML=`<b>${esc(name)}</b><br>`+(s&&s.total>0
-    ?`<span class="n">${s.total}</span> reported · ${s.reports} reports · ${s.breaches} breached companies<br>${windowLabel()} — select to view`
+    ?`<span class="n">${s.total}</span> reported · ${s.reports} reports · ${s.breaches} breached companies<br>${windowLabel()} — select to view`+extra
     :`No attributed records, ${windowLabel()}`);
   const fr=mapFrame.getBoundingClientRect();
   let x,y;
   if(fromFocus){const r=e.target.getBoundingClientRect();x=r.left-fr.left+r.width/2;y=r.top-fr.top;}
   else{x=e.clientX-fr.left;y=e.clientY-fr.top;}
-  mapTip.style.left=Math.min(fr.width-250,Math.max(8,x+14))+"px";
-  mapTip.style.top=Math.max(8,y-14)+"px";
+  const tw=Math.min(300,fr.width-16);
+  mapTip.style.left=Math.min(fr.width-tw-8,Math.max(8,x+14))+"px";
+  mapTip.style.top=Math.max(8,Math.min(fr.height-150,y-14))+"px";
   mapTip.style.opacity="1";
 }
 /* Zoom and pan */
@@ -530,18 +735,61 @@ function zoom(factor,cx,cy){
 }
 $("#zoom-in").addEventListener("click",()=>zoom(1.5));
 $("#zoom-out").addEventListener("click",()=>zoom(1/1.5));
-$("#zoom-reset").addEventListener("click",()=>{view={k:1,x:0,y:0};applyView()});
+$("#zoom-reset").addEventListener("click",()=>{setRegion("world")});
+function setRegion(name){
+  document.querySelectorAll("[data-region]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.region===name?"true":"false"));
+  animateView(REGION_VIEWS[name]||REGION_VIEWS.world,750);
+}
+document.querySelectorAll("[data-region]").forEach(c=>c.addEventListener("click",()=>setRegion(c.dataset.region)));
+$("#map-expand").addEventListener("click",async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else if(mapFrame.requestFullscreen)await mapFrame.requestFullscreen();
+    else mapFrame.classList.toggle("expanded");
+  }catch(e){mapFrame.classList.toggle("expanded")}
+  setTimeout(updateLabels,80);
+});
+document.addEventListener("fullscreenchange",()=>setTimeout(updateLabels,80));
+addEventListener("resize",updateLabels);
 (function(){
   const svg=$("#world");let drag=null,moved=false;
-  svg.addEventListener("pointerdown",(e)=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};moved=false});
+  const pointers=new Map();let pinch=null,lastTap=0;
+  svg.addEventListener("pointerdown",(e)=>{
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===2){
+      const pts=[...pointers.values()];
+      pinch={d:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),k:view.k,
+             cx:(pts[0].x+pts[1].x)/2,cy:(pts[0].y+pts[1].y)/2};
+      drag=null;moved=true;
+    }else{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};moved=false}
+  });
   svg.addEventListener("pointermove",(e)=>{
+    if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&pointers.size===2){
+      const pts=[...pointers.values()];
+      const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      const targetK=Math.min(7,Math.max(1,pinch.k*d/Math.max(1,pinch.d)));
+      zoom(targetK/view.k,(pts[0].x+pts[1].x)/2,(pts[0].y+pts[1].y)/2);
+      return;
+    }
     if(!drag||view.k===1)return;
     const r=svg.getBoundingClientRect();
     const dx=(e.clientX-drag.x)/r.width*1000, dy=(e.clientY-drag.y)/r.height*530;
     if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
     view.x=drag.vx+dx;view.y=drag.vy+dy;applyView();
   });
-  svg.addEventListener("pointerup",()=>{drag=null});
+  const endPointer=(e)=>{
+    pointers.delete(e.pointerId);
+    if(pointers.size<2)pinch=null;
+    if(pointers.size===0){
+      const now=Date.now();
+      if(!moved&&now-lastTap<330){zoom(1.8,e.clientX,e.clientY);moved=true}
+      lastTap=now;drag=null;
+    }
+  };
+  svg.addEventListener("pointerup",endPointer);
+  svg.addEventListener("pointercancel",endPointer);
+  svg.addEventListener("dblclick",(e)=>{e.preventDefault();zoom(1.8,e.clientX,e.clientY)});
   svg.addEventListener("click",(e)=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
   svg.addEventListener("wheel",(e)=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY)}},{passive:false});
 })();
@@ -705,7 +953,8 @@ function openCountry(country){
   });
   history.replaceState(null,"","#country="+encodeURIComponent(country));
   shadeMap();
-  panel.scrollIntoView({behavior:"smooth",block:"start"});
+  zoomToCountry(country);
+  setTimeout(()=>panel.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"}),REDUCED?0:520);
 }
 function renderSections(){
   const ransom=DATA.reports.filter(r=>r.category==="Ransomware").slice(0,10);
@@ -731,8 +980,26 @@ function renderCompanies(){
   $("#company-results").innerHTML=list.length?list.slice(0,24).map(breachRecord).join("")
     :'<div class="empty">No company matches that in the breach catalogue dataset. Try another spelling.</div>';
 }
+function renderHits(){
+  const hits=DATA.reports.filter(r=>r.country&&r.country!=="Unknown / global").slice(0,6);
+  $("#hits-row").innerHTML=hits.length?hits.map(r=>`
+    <button class="hit" data-hit-country="${esc(r.country)}">
+      <span class="hc">${esc(r.country)}</span>
+      <span><span class="ht">${esc(r.title)}</span>
+      <span class="hd">${fmtDate(r.date)} · ${esc(r.source)} · ${esc(r.category)}</span></span>
+    </button>`).join("")
+    :'<div class="empty">No country-attributed reports in the current feed window.</div>';
+  document.querySelectorAll("[data-hit-country]").forEach(el=>{
+    const name=el.dataset.hitCountry;
+    el.addEventListener("pointerenter",()=>highlightCountry(name,true));
+    el.addEventListener("pointerleave",()=>highlightCountry(name,false));
+    el.addEventListener("focus",()=>highlightCountry(name,true));
+    el.addEventListener("blur",()=>highlightCountry(name,false));
+    el.addEventListener("click",()=>{highlightCountry(name,false);openCountry(name)});
+  });
+}
 function renderAll(){
-  renderFigures();renderRisk();shadeMap();renderWire();renderBoard();renderSections();
+  renderFigures();renderRisk();shadeMap();renderHits();renderWire();renderBoard();renderSections();
   const updated=new Date(DATA.lastUpdatedAt);
   const newCount=firstVisit?0:DATA.reports.filter(r=>isNew(reportId(r))).length+DATA.breaches.filter(b=>isNew(breachId(b))).length;
   $("#live-status").textContent="Updated "+updated.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST · sources checked every 15 minutes"+(newCount?` · ${newCount} new since your last visit`:"");
@@ -745,13 +1012,15 @@ async function load(){
     if(!j.ok)throw new Error("api");
     const first=!DATA;
     DATA=j;renderAll();
+    const ld=$("#map-loading"); if(ld)ld.hidden=true;
     if(first){
       const m=location.hash.match(/^#country=(.+)$/);
       if(m)openCountry(decodeURIComponent(m[1]));
     }
   }catch(e){
     $("#live-status").textContent="Sources temporarily unavailable — retrying automatically";
-    if(!DATA)$("#board").innerHTML='<div class="empty">Could not load live data just now. This page retries every minute.</div>';
+    if(!DATA){$("#board").innerHTML='<div class="empty">Could not load live data just now. This page retries every minute.</div>';
+      const ld=$("#map-loading"); if(ld)ld.textContent="Sources temporarily unavailable — retrying automatically";}
   }
 }
 buildMap();
@@ -772,6 +1041,9 @@ $("#surprise").addEventListener("click",()=>{
   box.innerHTML=`<p class="byline" style="margin:0 0 4px">Random record from the dataset</p><div class="records">${pool[Math.floor(Math.random()*pool.length)]}</div>`;
 });
 document.addEventListener("visibilitychange",()=>{mapFrame.classList.toggle("paused",document.hidden)});
+if("IntersectionObserver" in window){
+  new IntersectionObserver((es)=>{es.forEach(en=>mapFrame.classList.toggle("paused",!en.isIntersecting||document.hidden))},{threshold:0.05}).observe(mapFrame);
+}
 load();
 setInterval(load,60000);
 </script>
