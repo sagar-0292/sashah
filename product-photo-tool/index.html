@@ -3,224 +3,292 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="google-site-verification" content="6uPntrUpu922dMgAKXPA-fq91PkJ1YT_oDvV02lf-_Y">
-<title>Live Cyber Attack Tracker — Countries & Companies Being Attacked | Sahaay</title>
-<meta name="description" content="Near-real-time global cyber attack tracker: countries being attacked, breached companies by country, ransomware reports and actively exploited vulnerabilities. Sourced from CISA, Have I Been Pwned, CERT-In linked reporting and security news, refreshed every 15 minutes.">
+<title>Cyber Attack Tracker — Reported Attacks and Breaches by Country | Sahaay</title>
+<meta name="description" content="A near-real-time world map of publicly reported cyber attacks and data breaches. Select a country to see the companies reported attacked there. Sourced from CISA, Have I Been Pwned and security news feeds, checked every 15 minutes.">
 <link rel="canonical" href="https://sahaay.online/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sahaay Cyber Attack Tracker">
-<meta property="og:title" content="Live Cyber Attack Tracker — Countries & Companies Being Attacked">
-<meta property="og:description" content="Tap a country to see companies reported attacked there. Ransomware, breaches and exploited vulnerabilities, refreshed every 15 minutes from public sources.">
-<meta property="og:url" content="https://sahaay.online/"><meta property="og:image" content="https://sahaay.online/cyber-og.svg"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Cyber Attack Tracker — Reported Attacks and Breaches by Country">
+<meta property="og:description" content="A world map of publicly reported cyber attacks. Select a country to see the companies reported attacked there, updated near-real-time from public sources.">
+<meta property="og:url" content="https://sahaay.online/"><meta property="og:image" content="https://sahaay.online/cyber-og.svg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Live Cyber Attack Tracker — Sahaay">
-<meta name="twitter:description" content="Countries being cyber attacked and the companies reported hit in each, updated near-real-time from public sources.">
+<meta name="twitter:title" content="Cyber Attack Tracker — Sahaay">
+<meta name="twitter:description" content="Reported cyber attacks and breaches by country and company, updated near-real-time from public sources.">
 <meta name="twitter:image" content="https://sahaay.online/cyber-og.svg">
-<meta name="theme-color" content="#070b16">
+<meta name="theme-color" content="#f7f5ef">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sahaay.online/#website","name":"Sahaay Cyber Attack Tracker","url":"https://sahaay.online/","inLanguage":"en-IN","description":"Near-real-time tracker of publicly reported cyber attacks, data breaches, ransomware reports and actively exploited vulnerabilities by country and company, aggregated from public sources."},{"@type":"WebPage","name":"Live Cyber Attack Tracker — Countries & Companies Being Attacked","url":"https://sahaay.online/","inLanguage":"en-IN","isPartOf":{"@id":"https://sahaay.online/#website"},"about":"Publicly reported cyber attacks, data breaches and exploited vulnerabilities by country"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sahaay.online/#website","name":"Sahaay Cyber Attack Tracker","url":"https://sahaay.online/","description":"Near-real-time tracker of publicly reported cyber attacks, data breaches, ransomware reports and actively exploited vulnerabilities by country and company, aggregated from public sources."},{"@type":"WebPage","name":"Cyber Attack Tracker — Reported Attacks and Breaches by Country","url":"https://sahaay.online/","isPartOf":{"@id":"https://sahaay.online/#website"},"about":"Publicly reported cyber attacks, data breaches and exploited vulnerabilities by country"}]}</script>
 <style>
-:root{--bg:#070b16;--panel:#0e1626;--panel2:#121e33;--line:#223354;--text:#eef3ff;--muted:#9db0d0;--cyan:#22d3ee;--lime:#a3e635;--amber:#fbbf24;--pink:#fb7185;--violet:#a78bfa;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 500px at 85% -5%,rgba(34,211,238,.18),transparent 60%),radial-gradient(700px 420px at -10% 20%,rgba(167,139,250,.16),transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
-a{color:var(--cyan)}button{font:inherit;cursor:pointer}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
-header.top{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topin{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.logo{font-weight:900;letter-spacing:.02em;font-size:1.05rem}.logo span{color:var(--cyan)}
-.livepill{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(163,230,53,.6);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
-nav.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
-nav.chips a{background:var(--panel);border:1px solid var(--line);color:var(--text);text-decoration:none;border-radius:999px;padding:7px 13px;font-size:.86rem;transition:transform .15s,border-color .15s}
-nav.chips a:hover{transform:translateY(-2px);border-color:var(--cyan)}
-.hero{padding:34px 0 8px}
-h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
-h1 .hl{color:var(--cyan);text-decoration:underline wavy var(--pink) 3px;text-underline-offset:8px}
-.lede{color:var(--muted);max-width:720px;font-size:1.05rem;margin:0}
-.disclaimer-short{margin:18px 0 0;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.45);border-radius:14px;padding:12px 14px;font-size:.9rem;color:#fde68a}
-.disclaimer-short strong{color:#fbbf24}
-.stage{position:relative;margin:22px 0 6px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;min-height:300px;overflow:hidden}
-.stage svg.arcs{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.node{position:absolute;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.25);border-radius:50%;color:#04121a;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .18s;animation:bob 4s ease-in-out infinite;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.node:hover,.node:focus-visible{transform:translate(-50%,-50%) scale(1.12);z-index:5}
-.node small{font-size:.62rem;font-weight:700;max-width:90%;text-align:center;line-height:1.1}
-@keyframes bob{50%{margin-top:-7px}}
-.stage-note{position:absolute;left:14px;bottom:10px;font-size:.75rem;color:var(--muted);background:rgba(7,11,22,.72);padding:4px 9px;border-radius:999px}
-.counters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
-@media(min-width:760px){.counters{grid-template-columns:repeat(4,1fr)}}
-.counter{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.counter b{font-size:1.9rem;display:block;line-height:1}
-.counter span{color:var(--muted);font-size:.85rem}
-.ticker{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
-.ticker .kicker{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:800}
-.ticker h3{margin:6px 0;font-size:1.15rem}.ticker p{color:var(--muted);margin:0 0 10px}
-.ticker .controls{display:flex;gap:8px;align-items:center}
-.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;transition:transform .15s,border-color .15s}
-.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
-.btn.primary{background:var(--cyan);color:#04121a;border-color:var(--cyan);font-weight:800}
-.progress{height:5px;background:var(--line);border-radius:99px;overflow:hidden;flex:1}
-.progress i{display:block;height:100%;background:var(--pink);width:0}
-section{margin:38px 0 0}
-h2{font-size:clamp(1.45rem,4vw,2rem);margin:0 0 6px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:0 0 16px;max-width:760px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
-.pills{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
-.pills button{background:transparent;border:0;color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:700}
-.pills button[aria-pressed="true"]{background:var(--cyan);color:#04121a}
-input[type="search"],select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:10px 15px;font:inherit;min-width:0}
-input[type="search"]{flex:1;min-width:190px}
-.board{display:grid;gap:10px}
-@media(min-width:860px){.board{grid-template-columns:1fr 1fr}}
-.country-row{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 15px;color:var(--text);transition:transform .15s,border-color .15s}
-.country-row:hover{transform:translateY(-2px);border-color:var(--cyan)}
-.rank{font-weight:900;color:var(--muted);width:28px;text-align:center}
-.flag{font-size:1.55rem}
-.country-row .meta{flex:1;min-width:0}.country-row .name{font-weight:800}
-.country-row .detail{color:var(--muted);font-size:.83rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:8px;background:var(--line);border-radius:99px;margin-top:7px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .7s cubic-bezier(.2,1.4,.4,1)}
-.count-badge{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:900;text-align:center}
-.count-badge small{display:block;color:var(--muted);font-weight:600;font-size:.68rem}
-.hot{color:var(--amber);font-size:.78rem;font-weight:800}
-.cards{display:grid;gap:12px}
-@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:16px;padding:15px;transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
-.card.ransomware{border-left-color:var(--pink)}.card.breach{border-left-color:var(--amber)}
-.card.vuln{border-left-color:var(--violet)}.card.india{border-left-color:var(--lime)}
-.card h3{margin:0 0 6px;font-size:1.02rem;line-height:1.35}
-.card h3 a{color:var(--text);text-decoration:none}.card h3 a:hover{color:var(--cyan)}
-.card p{color:var(--muted);margin:0 0 10px;font-size:.92rem}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 9px;font-size:.75rem}
-.tag.new{background:var(--lime);color:#132a04;border-color:var(--lime);font-weight:900}
-.adslot{margin:30px 0;border:2px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center;color:var(--muted);background:rgba(255,255,255,.02)}
-.adslot b{display:block;letter-spacing:.16em;font-size:.75rem;text-transform:uppercase}
-.country-panel{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--cyan);border-radius:22px;padding:20px;margin:22px 0}
-.country-panel h2{margin-top:0}
+:root{
+  --paper:#f7f5ef; --paper2:#fffdf8; --ink:#171512; --ink2:#4c473e; --muted:#7a7466;
+  --rule:#d8d2c4; --rule-dark:#171512; --accent:#b42318; --accent-soft:#f3e2dd;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-color:rgba(180,35,24,.4);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--accent)}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 72px}
+.num{font-variant-numeric:tabular-nums}
+
+/* Masthead */
+header.top{border-bottom:3px double var(--rule-dark)}
+.topin{max-width:1180px;margin:0 auto;padding:18px 20px 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.masthead{font-family:var(--serif);font-size:1.9rem;font-weight:700;letter-spacing:-.01em;line-height:1}
+.masthead small{display:block;font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.dateline{text-align:right;font-size:.8rem;color:var(--ink2);line-height:1.45}
+.dateline .live{font-weight:700;color:var(--ink)}
+.dateline .live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+nav.sections{border-bottom:1px solid var(--rule)}
+nav.sections .in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav.sections a{color:var(--ink);text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:11px 0;white-space:nowrap}
+nav.sections a:hover{color:var(--accent)}
+
+/* Headline block */
+.headline{padding:34px 0 0;max-width:860px}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.06;letter-spacing:-.015em;margin:0 0 14px}
+.lede{font-family:var(--serif);font-size:1.16rem;line-height:1.55;color:var(--ink2);margin:0;max-width:740px}
+.disclaimer-short{margin:22px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;font-size:.84rem;color:var(--ink2)}
+.disclaimer-short strong{color:var(--ink)}
+
+/* Map */
+.map-block{margin:26px 0 0;border-top:2px solid var(--rule-dark);padding-top:16px}
+.map-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.map-head h2{margin:0}
+.toolbar{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.pills{display:inline-flex;border:1px solid var(--ink)}
+.pills button{background:transparent;border:0;border-right:1px solid var(--ink);padding:7px 14px;font-size:.82rem;font-weight:600}
+.pills button:last-child{border-right:0}
+.pills button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+input[type="search"],select{background:var(--paper2);border:1px solid var(--rule);border-bottom:2px solid var(--ink);color:var(--ink);padding:8px 10px;font:inherit;font-size:.92rem;border-radius:0;min-width:0}
+input[type="search"]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.map-frame{position:relative;margin-top:14px;background:#efece2;border:1px solid var(--rule)}
+.map-frame svg{display:block;width:100%;height:auto;touch-action:none}
+.map-frame path.country{stroke:#f7f5ef;stroke-width:.55;cursor:pointer;transition:fill .35s ease}
+.map-frame path.country:hover,.map-frame path.country:focus{stroke:var(--ink);stroke-width:1.3;outline:none}
+.map-frame path.country.selected{stroke:var(--ink);stroke-width:1.6}
+.map-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 11px;font-size:.8rem;line-height:1.4;opacity:0;transition:opacity .12s;max-width:240px;z-index:5}
+.map-tip b{font-family:var(--serif);font-size:.95rem}
+.map-tip .n{font-variant-numeric:tabular-nums}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;border:1px solid var(--ink);background:var(--paper2)}
+.zoom button{background:transparent;border:0;border-bottom:1px solid var(--rule);width:36px;height:34px;font-size:1.05rem;line-height:1}
+.zoom button:last-child{border-bottom:0;font-size:.68rem;font-weight:700;letter-spacing:.08em}
+.zoom button:hover{background:var(--accent-soft)}
+.map-foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--ink2)}
+.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.legend .sw{display:inline-block;width:26px;height:10px;border:1px solid rgba(23,21,18,.25);vertical-align:-1px}
+.map-note{max-width:560px}
+
+/* Figures strip */
+.figures{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--rule-dark);border-bottom:1px solid var(--rule);margin:34px 0 0}
+@media(min-width:820px){.figures{grid-template-columns:repeat(4,1fr)}}
+.figure{padding:16px 18px 14px 0;border-right:1px solid var(--rule);margin-right:18px}
+.figure:last-child{border-right:0;margin-right:0}
+.figure b{font-family:var(--serif);font-size:2.1rem;font-weight:700;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.figure span{display:block;margin-top:6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.45}
+
+/* Sections */
+section{margin:44px 0 0}
+.sec-head{border-top:2px solid var(--rule-dark);padding-top:14px;margin-bottom:6px}
+h2{font-family:var(--serif);font-size:1.65rem;font-weight:700;margin:0;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:8px 0 18px;max-width:780px;font-size:.96rem}
+.sec-tools{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.sec-tools input[type="search"]{flex:1;min-width:220px;max-width:460px}
+
+/* Latest wire */
+.wire{border-top:1px solid var(--rule)}
+.wire-item{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:15px 0;border-bottom:1px solid var(--rule)}
+@media(max-width:640px){.wire-item{grid-template-columns:1fr;gap:4px}}
+.wire-item .when{font-size:.78rem;color:var(--muted);letter-spacing:.04em;padding-top:3px;font-variant-numeric:tabular-nums}
+.wire-item h3{font-family:var(--serif);font-size:1.12rem;line-height:1.32;margin:0 0 5px;font-weight:700}
+.wire-item h3 a{color:var(--ink);text-decoration:none}
+.wire-item h3 a:hover{color:var(--accent)}
+.wire-item p{margin:0 0 7px;color:var(--ink2);font-size:.92rem;max-width:820px}
+.byline{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.byline .new{color:var(--accent);font-weight:800}
+.wire-controls{display:flex;gap:10px;align-items:center;margin-top:16px}
+.btn{background:transparent;border:1px solid var(--ink);padding:8px 16px;font-size:.85rem;font-weight:600}
+.btn:hover{background:var(--ink);color:var(--paper)}
+
+/* Leaderboard table */
+table.board{width:100%;border-collapse:collapse;font-size:.95rem}
+table.board th{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700;padding:8px 10px 8px 0;border-bottom:2px solid var(--rule-dark)}
+table.board td{padding:11px 10px 11px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+table.board tbody tr{cursor:pointer}
+table.board tbody tr:hover td{background:#f1eee3}
+table.board .rank{color:var(--muted);font-variant-numeric:tabular-nums;width:44px}
+table.board .cname{font-family:var(--serif);font-size:1.06rem;font-weight:700}
+table.board .detail{color:var(--muted);font-size:.84rem}
+table.board .total{font-family:var(--serif);font-size:1.25rem;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;padding-right:0}
+table.board th.total{text-align:right;padding-right:0}
+.bar{height:5px;background:#e6e1d2;margin-top:6px;max-width:340px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .6s ease}
+.hot{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+
+/* Records (companies / incidents / vulns) */
+.records{border-top:1px solid var(--rule)}
+.record{padding:16px 0;border-bottom:1px solid var(--rule)}
+.record h3{font-family:var(--serif);font-size:1.1rem;margin:0 0 5px;line-height:1.32}
+.record h3 a{color:var(--ink);text-decoration:none}
+.record h3 a:hover{color:var(--accent)}
+.record h3 .domain{font-family:var(--sans);font-size:.82rem;color:var(--muted);font-weight:400}
+.record p{margin:0 0 8px;color:var(--ink2);font-size:.93rem;max-width:860px}
+@media(min-width:920px){.records.two{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}}
+
+/* Country panel */
+.country-panel{border-top:3px double var(--rule-dark);margin-top:44px;padding-top:20px}
+.country-panel h2{font-size:2.2rem}
+.country-panel .stats{display:flex;gap:36px;flex-wrap:wrap;margin:14px 0 6px}
+.country-panel .stats div b{font-family:var(--serif);font-size:1.7rem;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.country-panel .stats div span{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.country-panel h3.subhead{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin:30px 0 4px;color:var(--accent)}
 .hidden{display:none!important}
-.empty{border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--muted)}
-.method{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
-.method h3{margin:18px 0 6px}.method p,.method li{color:var(--muted)}
-footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 8px;color:var(--muted);font-size:.9rem}
-footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-.surprise-result{margin-top:14px}
+.empty{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:26px 0;text-align:left;color:var(--ink2);font-family:var(--serif);font-size:1.02rem}
+
+/* Ad placeholder */
+.adslot{margin:40px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:22px 0;text-align:center;color:var(--muted)}
+.adslot b{display:block;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.adslot span{font-size:.85rem}
+
+/* Method */
+.method{max-width:860px}
+.method h3{font-family:var(--serif);font-size:1.2rem;margin:28px 0 8px}
+.method p,.method li{color:var(--ink2)}
+.method ul{padding-left:20px}
+.method li{margin:5px 0}
+footer{border-top:3px double var(--rule-dark);margin-top:56px;padding:22px 0 8px;color:var(--ink2);font-size:.88rem}
+footer nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px}
+footer nav a{color:var(--ink);text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+footer nav a:hover{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="topin">
-  <div class="logo">🛡️ sahaay <span>cyber attack tracker</span></div>
-  <div class="livepill"><span class="dot" aria-hidden="true"></span><span id="live-status">Auto-updating · loading sources…</span></div>
+  <div class="masthead"><small>Sahaay</small>Cyber Attack Tracker</div>
+  <div class="dateline">
+    <div class="live" id="live-status">Loading sources…</div>
+    <div>Publicly reported incidents, by country and company</div>
+  </div>
 </div></header>
+<nav class="sections" aria-label="Sections"><div class="in">
+  <a href="#map">World map</a><a href="#latest">Latest</a><a href="#countries">Countries</a>
+  <a href="#companies">Companies</a><a href="#ransomware">Ransomware</a>
+  <a href="#vulnerabilities">Exploited flaws</a><a href="#method">Sources &amp; disclaimer</a>
+</div></nav>
 
 <main class="wrap">
-  <nav class="chips" aria-label="Sections">
-    <a href="#countries">🌍 Countries</a><a href="#companies">🏢 Companies</a><a href="#india">🇮🇳 India</a>
-    <a href="#ransomware">🔒 Ransomware</a><a href="#vulnerabilities">🐛 Exploited flaws</a><a href="#method">📚 Sources &amp; disclaimer</a>
-  </nav>
-
-  <div class="hero">
-    <h1>Which countries are being <span class="hl">cyber attacked</span> right now?</h1>
-    <p class="lede">Tap a country to see the companies reported attacked there — data breaches, ransomware and security incidents from public sources, checked every 15 minutes. India spotlight included.</p>
-    <div class="disclaimer-short" role="note"><strong>Disclaimer:</strong> We are not responsible for this data. It is sourced and aggregated from multiple other public sources (named below), is not independently verified by us, and may be incomplete, delayed or inaccurate. Always check the original source before acting. <a href="#method">Full disclaimer</a></div>
+  <div class="headline">
+    <p class="kicker">Reported cyber attacks, worldwide</p>
+    <h1>Which countries are being cyber attacked?</h1>
+    <p class="lede">Select a country on the map to see the companies reported attacked or breached there. The record is built from public sources — security news, CISA and the Have I Been Pwned breach catalogue — and checked every 15 minutes.</p>
+    <div class="disclaimer-short" role="note"><strong>Disclaimer:</strong> We are not responsible for this data. It is sourced and aggregated from multiple other public sources, named below, is not independently verified by us, and may be incomplete, delayed or inaccurate. Always check the original source before acting. <a href="#method">Full disclaimer</a></div>
   </div>
 
-  <div class="stage" id="stage" aria-label="Most reported countries — tap a bubble to open that country">
-    <svg class="arcs" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M120,240 Q420,20 760,150" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" from="140" to="0" dur="6s" repeatCount="indefinite"/></path>
-      <path d="M220,90 Q520,300 880,90" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" from="0" to="140" dur="7s" repeatCount="indefinite"/></path>
-      <path d="M80,150 Q500,40 930,230" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" from="140" to="0" dur="8s" repeatCount="indefinite"/></path>
-    </svg>
-    <div id="nodes"></div>
-    <div class="stage-note">Bubbles = countries by reported incidents (30 days). Arcs are illustrative, not a live sensor feed.</div>
-  </div>
-
-  <div class="counters" id="counters">
-    <div class="counter"><b data-count="reports7">–</b><span>attack &amp; security reports (7 days)</span></div>
-    <div class="counter"><b data-count="breaches30">–</b><span>company breaches added (30 days)</span></div>
-    <div class="counter"><b data-count="kevTotal">–</b><span>actively exploited flaws (CISA KEV)</span></div>
-    <div class="counter"><b data-count="kevRansomware">–</b><span>flaws linked to ransomware campaigns</span></div>
-  </div>
-
-  <div class="ticker" aria-live="polite">
-    <div class="kicker">⚡ Latest reported incident</div>
-    <div id="ticker-body"><h3>Loading the latest reports…</h3><p>Checking BleepingComputer, The Hacker News, CISA, Inc42 and more.</p></div>
-    <div class="controls">
-      <button class="btn" id="ticker-prev" aria-label="Previous incident">←</button>
-      <button class="btn" id="ticker-pause">Pause</button>
-      <button class="btn" id="ticker-next" aria-label="Next incident">→</button>
-      <div class="progress" aria-hidden="true"><i id="ticker-progress"></i></div>
-      <button class="btn primary" id="surprise">🎲 Surprise me</button>
+  <div class="map-block" id="map">
+    <div class="map-head">
+      <h2>Reported incidents by country</h2>
+      <div class="toolbar">
+        <div class="pills" role="group" aria-label="Time window">
+          <button data-window="1" aria-pressed="false">24 hours</button>
+          <button data-window="7" aria-pressed="false">7 days</button>
+          <button data-window="30" aria-pressed="true">30 days</button>
+          <button data-window="0" aria-pressed="false">All</button>
+        </div>
+      </div>
     </div>
-    <div class="surprise-result hidden" id="surprise-result"></div>
+    <div class="map-frame" id="map-frame">
+      <svg id="world" viewBox="0 0 1000 530" role="group" aria-label="World map. Countries are shaded by the number of publicly reported incidents. Select a country to see its reported companies and incidents.">
+        <g id="world-g"></g>
+      </svg>
+      <div class="map-tip" id="map-tip" aria-hidden="true"></div>
+      <div class="zoom" aria-label="Map zoom controls">
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <button id="zoom-reset" aria-label="Reset map view">RESET</button>
+      </div>
+    </div>
+    <div class="map-foot">
+      <div class="legend" id="legend" aria-label="Map legend"></div>
+      <div class="map-note">Shading shows <strong>publicly reported</strong> incidents and breaches attributed to each country in the selected window — not every attack that occurs. Pale countries have no attributed records in the window. Small states may be hard to select on the map; use the country search below.</div>
+    </div>
   </div>
 
-  <div class="adslot" aria-label="Advertisement placeholder"><b>Advertisement</b>Ad space — ads will appear here once approved.</div>
+  <div class="figures" id="figures">
+    <div class="figure"><b data-count="reports7">–</b><span>Attack and security reports, past 7 days</span></div>
+    <div class="figure"><b data-count="breaches30">–</b><span>Company breaches added, past 30 days</span></div>
+    <div class="figure"><b data-count="kevTotal">–</b><span>Actively exploited flaws in the CISA catalogue</span></div>
+    <div class="figure"><b data-count="kevRansomware">–</b><span>Of those, linked to ransomware campaigns</span></div>
+  </div>
+
+  <section id="latest">
+    <div class="sec-head"><h2>Latest reports</h2></div>
+    <p class="sub">The most recent incident reporting across all sources, newest first.</p>
+    <div class="wire" id="wire"><div class="empty">Loading the latest reports…</div></div>
+    <div class="wire-controls">
+      <button class="btn" id="wire-more">Show more</button>
+      <button class="btn" id="surprise">Random record</button>
+    </div>
+    <div id="surprise-result" class="hidden" style="margin-top:18px"></div>
+  </section>
+
+  <div class="adslot" aria-label="Advertisement placeholder"><b>Advertisement</b><span>Ad space — ads will appear here once approved.</span></div>
 
   <section id="countries">
-    <h2>🌍 Countries being attacked</h2>
-    <p class="sub">Ranked by publicly reported incidents in the window you pick. Tap any country to see every company and incident in our dataset reported there. This is reported activity, not every attack that happens.</p>
-    <div class="toolbar">
-      <div class="pills" role="group" aria-label="Time window">
-        <button data-window="1" aria-pressed="false">24h</button>
-        <button data-window="7" aria-pressed="false">7 days</button>
-        <button data-window="30" aria-pressed="true">30 days</button>
-        <button data-window="0" aria-pressed="false">All</button>
-      </div>
+    <div class="sec-head"><h2>Countries, ranked</h2></div>
+    <p class="sub">Ranked by publicly reported incidents in the window selected above the map. Select any country — here or on the map — to see every company and incident in the dataset attributed to it.</p>
+    <div class="sec-tools">
       <select id="region" aria-label="Filter by region">
         <option value="">All regions</option><option>Asia</option><option>Europe</option>
         <option>North America</option><option>South America</option><option>Africa</option><option>Oceania</option><option>Global</option>
       </select>
-      <input type="search" id="country-search" placeholder="Search a country… e.g. India" aria-label="Search countries">
+      <input type="search" id="country-search" placeholder="Search a country" aria-label="Search countries">
     </div>
-    <div class="board" id="board"><div class="empty">Loading countries…</div></div>
+    <div id="board"><div class="empty">Loading countries…</div></div>
   </section>
 
   <section id="country-panel" class="country-panel hidden" aria-live="polite"></section>
 
   <section id="companies">
-    <h2>🏢 Search companies</h2>
+    <div class="sec-head"><h2>Companies</h2></div>
     <p class="sub">Search breached companies across all countries. Breach catalogue data: <a href="https://haveibeenpwned.com" rel="noopener">Have I Been Pwned</a> (CC BY 4.0).</p>
-    <div class="toolbar"><input type="search" id="company-search" placeholder="Search a company… e.g. Decathlon" aria-label="Search companies"></div>
-    <div class="cards" id="company-results"><div class="empty">Start typing, or browse the latest breaches below.</div></div>
+    <div class="sec-tools"><input type="search" id="company-search" placeholder="Search a company" aria-label="Search companies"></div>
+    <div class="records two" id="company-results"><div class="empty">Loading companies…</div></div>
   </section>
 
-  <div class="adslot" aria-label="Advertisement placeholder"><b>Advertisement</b>Ad space — ads will appear here once approved.</div>
-
-  <section id="india">
-    <h2>🇮🇳 India spotlight</h2>
-    <p class="sub">India-linked reports and breached companies in the dataset, plus official advisories from <a href="https://www.cert-in.org.in" rel="noopener">CERT-In</a> (Indian Computer Emergency Response Team).</p>
-    <div class="cards" id="india-cards"><div class="empty">Loading India reports…</div></div>
-  </section>
+  <div class="adslot" aria-label="Advertisement placeholder"><b>Advertisement</b><span>Ad space — ads will appear here once approved.</span></div>
 
   <section id="ransomware">
-    <h2>🔒 Ransomware watch</h2>
+    <div class="sec-head"><h2>Ransomware watch</h2></div>
     <p class="sub">Recent ransomware and extortion reporting from security news sources. Claims by criminal groups are reported as claims — verify with the original source.</p>
-    <div class="cards" id="ransomware-cards"><div class="empty">Loading ransomware reports…</div></div>
+    <div class="records two" id="ransomware-cards"><div class="empty">Loading ransomware reports…</div></div>
   </section>
 
   <section id="vulnerabilities">
-    <h2>🐛 Actively exploited vulnerabilities</h2>
-    <p class="sub">Latest additions to CISA's Known Exploited Vulnerabilities catalogue — flaws confirmed to be exploited in the wild. Patch these first.</p>
-    <div class="toolbar"><input type="search" id="vuln-search" placeholder="Search CVE, vendor or product…" aria-label="Search vulnerabilities"></div>
-    <div class="cards" id="vuln-cards"><div class="empty">Loading vulnerabilities…</div></div>
+    <div class="sec-head"><h2>Actively exploited vulnerabilities</h2></div>
+    <p class="sub">Latest additions to CISA's Known Exploited Vulnerabilities catalogue — flaws confirmed to be exploited in the wild.</p>
+    <div class="sec-tools"><input type="search" id="vuln-search" placeholder="Search CVE, vendor or product" aria-label="Search vulnerabilities"></div>
+    <div class="records two" id="vuln-cards"><div class="empty">Loading vulnerabilities…</div></div>
   </section>
 
-  <div class="adslot" aria-label="Advertisement placeholder"><b>Advertisement</b>Ad space — ads will appear here once approved.</div>
+  <div class="adslot" aria-label="Advertisement placeholder"><b>Advertisement</b><span>Ad space — ads will appear here once approved.</span></div>
 
   <section id="method">
-    <h2>📚 Sources, method &amp; full disclaimer</h2>
+    <div class="sec-head"><h2>Sources, method and disclaimer</h2></div>
     <div class="method">
       <h3>Where the data comes from</h3>
       <ul id="source-list"><li>Loading source status…</li></ul>
       <p>News feeds are checked every 15 minutes; the CISA and Have I Been Pwned catalogues are checked hourly, to respect source limits. This page re-checks for new data every minute while open. It is <strong>near-real-time based on when sources publish</strong>, not a live sensor feed of attacks as they happen.</p>
       <h3>How countries and companies are attributed</h3>
-      <p>Country attribution follows the country named in source reporting (headline, summary or company domain). Records naming no country sit in “Unknown / global” rather than being guessed. Headlines and short summaries link back to the original publisher; breach records credit Have I Been Pwned under CC BY 4.0; CISA catalogue data is US government public-domain material.</p>
+      <p>Country attribution follows the country named in source reporting (headline, summary or company domain). Records naming no country sit in “Unknown / global” rather than being guessed. Headlines and short summaries link back to the original publisher; breach records credit Have I Been Pwned under CC BY 4.0; CISA catalogue data is US government public-domain material. Country shapes are Natural Earth 1:110m boundaries (public domain), drawn in a Robinson projection; borders are generalised and are not a statement on disputed territory.</p>
       <h3>Disclaimer — please read</h3>
-      <p><strong>We are not responsible for this data.</strong> Everything on this page is sourced and aggregated from multiple other public sources named above. We do not independently verify every record, and the data may be incomplete, delayed, duplicated or inaccurate. Inclusion of a company or country means a source reported an incident — it is not proof of fault, negligence or current risk, and absence means only that nothing was reported in our sources. The animated arcs are illustrative. We have no affiliation with the companies, countries or sources named. Nothing here is security, legal or financial advice. Verify with the original source before acting, and we accept no responsibility for errors, omissions or decisions taken based on this page.</p>
+      <p><strong>We are not responsible for this data.</strong> Everything on this page is sourced and aggregated from multiple other public sources named above. We do not independently verify every record, and the data may be incomplete, delayed, duplicated or inaccurate. Inclusion of a company or country means a source reported an incident — it is not proof of fault, negligence or current risk, and absence means only that nothing was reported in our sources. We have no affiliation with the companies, countries or sources named. Nothing here is security, legal or financial advice. Verify with the original source before acting, and we accept no responsibility for errors, omissions or decisions taken based on this page.</p>
       <h3>Corrections</h3>
       <p>If your company is listed incorrectly, contact the site owner via the <a href="/contact">contact page</a> with evidence and we will review and correct or remove the record. Source publishers' own corrections always prevail over this aggregation.</p>
     </div>
@@ -228,24 +296,23 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 
   <footer>
     <nav><a href="/">Tracker</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
-    <p>Sahaay Cyber Attack Tracker — publicly reported incidents only, aggregated from the sources named above. Not responsible for third-party data; verify at the original source.</p>
+    <p>Sahaay Cyber Attack Tracker — publicly reported incidents only, aggregated from the sources named above. Not responsible for third-party data; verify at the original source. Map: Natural Earth (public domain).</p>
   </footer>
 </main>
 
+<script src="world-map.js"></script>
 <script>
 "use strict";
 const $=(s)=>document.querySelector(s);
-const FLAGS={"India":"🇮🇳","United States":"🇺🇸","United Kingdom":"🇬🇧","China":"🇨🇳","Russia":"🇷🇺","France":"🇫🇷","Germany":"🇩🇪","Japan":"🇯🇵","South Korea":"🇰🇷","North Korea":"🇰🇵","Australia":"🇦🇺","Canada":"🇨🇦","Brazil":"🇧🇷","Israel":"🇮🇱","Iran":"🇮🇷","Ukraine":"🇺🇦","Spain":"🇪🇸","Italy":"🇮🇹","Netherlands":"🇳🇱","Singapore":"🇸🇬","Indonesia":"🇮🇩","Malaysia":"🇲🇾","Thailand":"🇹🇭","Vietnam":"🇻🇳","Philippines":"🇵🇭","Pakistan":"🇵🇰","Bangladesh":"🇧🇩","Sri Lanka":"🇱🇰","Nepal":"🇳🇵","UAE":"🇦🇪","Saudi Arabia":"🇸🇦","Qatar":"🇶🇦","Turkey":"🇹🇷","Poland":"🇵🇱","Sweden":"🇸🇸","Norway":"🇳🇴","Denmark":"🇩🇰","Finland":"🇫🇮","Ireland":"🇮🇪","Switzerland":"🇨🇭","Austria":"🇦🇹","Belgium":"🇧🇪","Portugal":"🇵🇹","Greece":"🇬🇷","Romania":"🇷🇴","Czech Republic":"🇨🇿","Hungary":"🇭🇺","Mexico":"🇲🇽","Argentina":"🇦🇷","Chile":"🇨🇱","Colombia":"🇨🇴","South Africa":"🇿🇦","Nigeria":"🇳🇬","Kenya":"🇰🇪","Egypt":"🇪🇬","Taiwan":"🇹🇼","Hong Kong":"🇭🇰","New Zealand":"🇳🇿","Unknown / global":"🌐"};
 const REGIONS={"India":"Asia","China":"Asia","Japan":"Asia","South Korea":"Asia","North Korea":"Asia","Singapore":"Asia","Indonesia":"Asia","Malaysia":"Asia","Thailand":"Asia","Vietnam":"Asia","Philippines":"Asia","Pakistan":"Asia","Bangladesh":"Asia","Sri Lanka":"Asia","Nepal":"Asia","UAE":"Asia","Saudi Arabia":"Asia","Qatar":"Asia","Israel":"Asia","Iran":"Asia","Turkey":"Asia","Taiwan":"Asia","Hong Kong":"Asia","France":"Europe","Germany":"Europe","United Kingdom":"Europe","Russia":"Europe","Ukraine":"Europe","Spain":"Europe","Italy":"Europe","Netherlands":"Europe","Poland":"Europe","Sweden":"Europe","Norway":"Europe","Denmark":"Europe","Finland":"Europe","Ireland":"Europe","Switzerland":"Europe","Austria":"Europe","Belgium":"Europe","Portugal":"Europe","Greece":"Europe","Romania":"Europe","Czech Republic":"Europe","Hungary":"Europe","United States":"North America","Canada":"North America","Mexico":"North America","Brazil":"South America","Argentina":"South America","Chile":"South America","Colombia":"South America","South Africa":"Africa","Nigeria":"Africa","Kenya":"Africa","Egypt":"Africa","Australia":"Oceania","New Zealand":"Oceania","Unknown / global":"Global"};
-const NODE_COLORS=["#22d3ee","#a3e635","#fbbf24","#fb7185","#a78bfa","#34d399","#f472b6","#60a5fa"];
-const NODE_POS=[[16,34],[38,62],[58,30],[76,58],[90,32],[28,82],[66,84],[48,14]];
-let DATA=null, windowDays=30, tickerIdx=0, tickerTimer=null, tickerPaused=false;
+const SCALE=["#e8e2d2","#f0c9b8","#e79a7e","#d96a4a","#c13a22","#8f1d10"];
+let DATA=null, windowDays=30, wireShown=6, selectedCountry=null;
 const seenKey="sahaay-cyber-seen-v1";
 let seen=new Set(); try{seen=new Set(JSON.parse(localStorage.getItem(seenKey)||"[]"))}catch(e){}
 const firstVisit=seen.size===0;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function fmtDate(iso){if(!iso)return "Date not stated";const d=new Date(iso);return isNaN(d)?esc(iso):d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
-function fmtNum(n){return Number(n||0).toLocaleString("en-IN")}
+function fmtDate(iso){if(!iso)return "Date not stated";const d=new Date(iso);return isNaN(d)?esc(iso):d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function fmtNum(n){return Number(n||0).toLocaleString("en-GB")}
 function within(iso,days){if(!days)return true;if(!iso)return false;return Date.now()-new Date(iso).getTime()<=days*864e5}
 function isNew(id){return !firstVisit&&!seen.has(id)}
 function reportId(r){return "r:"+r.link} function breachId(b){return "b:"+b.company+"|"+b.addedDate}
@@ -257,29 +324,134 @@ function countryStats(days){
   DATA.breaches.forEach(b=>{if(within(b.addedDate,days))add(b.country,"breaches")});
   return [...map.values()].sort((a,b)=>b.total-a.total||a.country.localeCompare(b.country));
 }
-function countUp(el,target){
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced||!target){el.textContent=fmtNum(target);return}
-  const start=performance.now(),dur=900;
-  const tick=(t)=>{const p=Math.min(1,(t-start)/dur);el.textContent=fmtNum(Math.round(target*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick)};
-  requestAnimationFrame(tick);
+function windowLabel(){return windowDays===1?"past 24 hours":windowDays===7?"past 7 days":windowDays===30?"past 30 days":"all records in the dataset"}
+
+/* ---------- World map ---------- */
+const mapG=$("#world-g"), mapTip=$("#map-tip"), mapFrame=$("#map-frame");
+const pathByCountry=new Map();
+let view={k:1,x:0,y:0};
+function applyView(){mapG.setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`)}
+function buildMap(){
+  const frag=document.createDocumentFragment();
+  for(const c of (window.WORLD_MAP||[])){
+    const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d",c.d);
+    p.setAttribute("class","country");
+    p.dataset.country=c.name;
+    p.setAttribute("fill",SCALE[0]);
+    const t=document.createElementNS("http://www.w3.org/2000/svg","title");
+    t.textContent=c.name; p.appendChild(t);
+    p.addEventListener("click",()=>openCountry(c.name));
+    p.addEventListener("pointermove",(e)=>showTip(e,c.name));
+    p.addEventListener("pointerleave",()=>{mapTip.style.opacity="0"});
+    p.addEventListener("focus",(e)=>showTip(e,c.name,true));
+    p.addEventListener("blur",()=>{mapTip.style.opacity="0"});
+    p.addEventListener("keydown",(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCountry(c.name)}});
+    frag.appendChild(p);
+    pathByCountry.set(c.name,p);
+  }
+  mapG.appendChild(frag);
 }
-function renderCounters(){
+let statsByCountry=new Map();
+function shadeMap(){
+  const stats=countryStats(windowDays);
+  statsByCountry=new Map(stats.map(s=>[s.country,s]));
+  const max=stats.reduce((m,s)=>s.country==="Unknown / global"?m:Math.max(m,s.total),0);
+  for(const [name,p] of pathByCountry){
+    const s=statsByCountry.get(name);
+    let fill=SCALE[0];
+    if(s&&s.total>0&&max>0){
+      const t=Math.log1p(s.total)/Math.log1p(max);
+      fill=SCALE[1+Math.min(SCALE.length-2,Math.floor(t*(SCALE.length-1)))];
+    }
+    p.setAttribute("fill",fill);
+    p.classList.toggle("selected",name===selectedCountry);
+    if(s&&s.total>0){p.setAttribute("tabindex","0");p.setAttribute("role","button");
+      p.setAttribute("aria-label",`${name}: ${s.total} reported incidents, ${windowLabel()}. Activate to view.`);}
+    else{p.removeAttribute("tabindex");p.removeAttribute("role");
+      p.setAttribute("aria-label",`${name}: no attributed records, ${windowLabel()}.`);}
+  }
+  $("#legend").innerHTML="<span>Reported incidents, "+windowLabel()+":</span>"
+    +`<span><span class="sw" style="background:${SCALE[0]}"></span> none</span>`
+    +SCALE.slice(1).map(c=>`<span class="sw" style="background:${c}"></span>`).join("")
+    +`<span>most (${max})</span>`;
+}
+function showTip(e,name,fromFocus){
+  const s=statsByCountry.get(name);
+  mapTip.innerHTML=`<b>${esc(name)}</b><br>`+(s&&s.total>0
+    ?`<span class="n">${s.total}</span> reported · ${s.reports} reports · ${s.breaches} breached companies<br>${windowLabel()} — select to view`
+    :`No attributed records, ${windowLabel()}`);
+  const fr=mapFrame.getBoundingClientRect();
+  let x,y;
+  if(fromFocus){const r=e.target.getBoundingClientRect();x=r.left-fr.left+r.width/2;y=r.top-fr.top;}
+  else{x=e.clientX-fr.left;y=e.clientY-fr.top;}
+  mapTip.style.left=Math.min(fr.width-250,Math.max(8,x+14))+"px";
+  mapTip.style.top=Math.max(8,y-14)+"px";
+  mapTip.style.opacity="1";
+}
+/* Zoom and pan */
+function zoom(factor,cx,cy){
+  const k2=Math.min(6,Math.max(1,view.k*factor));
+  const svg=$("#world"), r=svg.getBoundingClientRect();
+  const px=cx==null?500:(cx-r.left)/r.width*1000;
+  const py=cy==null?265:(cy-r.top)/r.height*530;
+  view.x=px-(px-view.x)*(k2/view.k);
+  view.y=py-(py-view.y)*(k2/view.k);
+  view.k=k2;
+  if(view.k===1){view.x=0;view.y=0}
+  applyView();
+}
+$("#zoom-in").addEventListener("click",()=>zoom(1.5));
+$("#zoom-out").addEventListener("click",()=>zoom(1/1.5));
+$("#zoom-reset").addEventListener("click",()=>{view={k:1,x:0,y:0};applyView()});
+(function(){
+  const svg=$("#world");let drag=null,moved=false;
+  svg.addEventListener("pointerdown",(e)=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};moved=false});
+  svg.addEventListener("pointermove",(e)=>{
+    if(!drag||view.k===1)return;
+    const r=svg.getBoundingClientRect();
+    const dx=(e.clientX-drag.x)/r.width*1000, dy=(e.clientY-drag.y)/r.height*530;
+    if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+    view.x=drag.vx+dx;view.y=drag.vy+dy;applyView();
+  });
+  svg.addEventListener("pointerup",()=>{drag=null});
+  svg.addEventListener("click",(e)=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  svg.addEventListener("wheel",(e)=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY)}},{passive:false});
+})();
+
+/* ---------- Figures, wire, board ---------- */
+function renderFigures(){
   const vals={
     reports7:DATA.reports.filter(r=>within(r.date,7)).length,
     breaches30:DATA.breaches.filter(b=>within(b.addedDate,30)).length,
     kevTotal:DATA.kevTotal, kevRansomware:DATA.kevRansomwareTotal};
-  document.querySelectorAll("[data-count]").forEach(el=>countUp(el,vals[el.dataset.count]||0));
+  document.querySelectorAll("[data-count]").forEach(el=>{el.textContent=fmtNum(vals[el.dataset.count]||0)});
 }
-function renderNodes(){
-  const top=countryStats(30).filter(s=>s.country!=="Unknown / global").slice(0,8);
-  const max=top.length?top[0].total:1;
-  $("#nodes").innerHTML=top.map((s,i)=>{
-    const size=64+Math.round(56*(s.total/max));
-    const [x,y]=NODE_POS[i%NODE_POS.length];
-    return `<button class="node" data-country="${esc(s.country)}" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;background:${NODE_COLORS[i%NODE_COLORS.length]};animation-delay:${i*0.35}s" aria-label="Open ${esc(s.country)}: ${s.total} reported incidents in 30 days"><span>${FLAGS[s.country]||"🌐"} ${s.total}</span><small>${esc(s.country)}</small></button>`;
-  }).join("");
-  document.querySelectorAll(".node").forEach(n=>n.addEventListener("click",()=>openCountry(n.dataset.country)));
+function byline(parts){return `<div class="byline">${parts.filter(Boolean).join(" &nbsp;·&nbsp; ")}</div>`}
+function reportRecord(r){
+  return `<article class="record">
+    <h3><a href="${esc(r.link)}" rel="noopener" target="_blank">${esc(r.title)}</a></h3>
+    <p>${esc(r.summary||"")}</p>
+    ${byline([isNew(reportId(r))?'<span class="new">New</span>':"",esc(r.country),esc(r.category),esc(r.sector),fmtDate(r.date),"Source: "+esc(r.source)])}
+  </article>`;
+}
+function breachRecord(b){
+  return `<article class="record">
+    <h3><a href="${esc(b.link)}" rel="noopener" target="_blank">${esc(b.company)}</a>${b.domain?` <span class="domain">${esc(b.domain)}</span>`:""}</h3>
+    <p>${esc(b.summary||"")}</p>
+    ${byline([isNew(breachId(b))?'<span class="new">New</span>':"",esc(b.country),"Data breach",esc(b.sector),"Breached "+fmtDate(b.breachDate),fmtNum(b.accounts)+" accounts",
+      b.dataClasses&&b.dataClasses.length?esc(b.dataClasses.join(", ")):"","Source: Have I Been Pwned"])}
+  </article>`;
+}
+function renderWire(){
+  const list=DATA.reports.slice(0,wireShown);
+  $("#wire").innerHTML=list.length?list.map(r=>`
+    <div class="wire-item"><div class="when">${fmtDate(r.date)}<br>${esc(r.source)}</div>
+    <div><h3><a href="${esc(r.link)}" rel="noopener" target="_blank">${esc(r.title)}</a></h3>
+    <p>${esc(r.summary||"")}</p>
+    ${byline([isNew(reportId(r))?'<span class="new">New</span>':"",esc(r.country),esc(r.category),esc(r.sector)])}</div></div>`).join("")
+    :'<div class="empty">No reports in the current feed window.</div>';
+  $("#wire-more").style.display=wireShown>=DATA.reports.length?"none":"";
 }
 function renderBoard(){
   const q=$("#country-search").value.trim().toLowerCase();
@@ -288,98 +460,78 @@ function renderBoard(){
   if(region)stats=stats.filter(s=>(REGIONS[s.country]||"Global")===region);
   if(q)stats=stats.filter(s=>s.country.toLowerCase().includes(q));
   const max=stats.length?stats[0].total:1;
-  $("#board").innerHTML=stats.length?stats.map((s,i)=>`
-    <button class="country-row" data-country="${esc(s.country)}">
-      <span class="rank">#${i+1}</span><span class="flag">${FLAGS[s.country]||"🌐"}</span>
-      <span class="meta"><span class="name">${esc(s.country)}</span>${s.hot?` <span class="hot">🔥 Hot · 24h (${s.hot})</span>`:""}
-      <span class="detail" style="display:block">${s.reports} reports · ${s.breaches} breached companies · ${REGIONS[s.country]||"Global"}</span>
-      <span class="bar"><i style="width:${Math.max(4,Math.round(100*s.total/max))}%"></i></span></span>
-      <span class="count-badge">${s.total}<small>reported</small></span>
-    </button>`).join("")
-    :`<div class="empty">No countries match that yet — try a wider window. 🕊️</div>`;
-  document.querySelectorAll(".country-row").forEach(r=>r.addEventListener("click",()=>openCountry(r.dataset.country)));
-}
-function reportCard(r,cls){
-  return `<article class="card ${cls||(r.category==="Ransomware"?"ransomware":"")}">
-    <h3><a href="${esc(r.link)}" rel="noopener" target="_blank">${esc(r.title)}</a></h3>
-    <p>${esc(r.summary||"")}</p>
-    <div class="tags">${isNew(reportId(r))?'<span class="tag new">NEW</span>':""}
-    <span class="tag">${FLAGS[r.country]||"🌐"} ${esc(r.country)}</span><span class="tag">${esc(r.category)}</span>
-    <span class="tag">${esc(r.sector)}</span><span class="tag">${fmtDate(r.date)}</span><span class="tag">Source: ${esc(r.source)}</span></div></article>`;
-}
-function breachCard(b){
-  return `<article class="card breach">
-    <h3><a href="${esc(b.link)}" rel="noopener" target="_blank">${esc(b.company)}</a>${b.domain?` <span style="color:var(--muted);font-weight:600;font-size:.85rem">${esc(b.domain)}</span>`:""}</h3>
-    <p>${esc(b.summary||"")}</p>
-    <div class="tags">${isNew(breachId(b))?'<span class="tag new">NEW</span>':""}
-    <span class="tag">${FLAGS[b.country]||"🌐"} ${esc(b.country)}</span><span class="tag">Data breach</span>
-    <span class="tag">${esc(b.sector)}</span><span class="tag">Breached ${fmtDate(b.breachDate)}</span>
-    <span class="tag">${fmtNum(b.accounts)} accounts</span>
-    ${b.dataClasses&&b.dataClasses.length?`<span class="tag">${esc(b.dataClasses.join(", "))}</span>`:""}
-    <span class="tag">Source: Have I Been Pwned</span></div></article>`;
+  $("#board").innerHTML=stats.length?`<table class="board">
+    <thead><tr><th>Rank</th><th>Country</th><th>Reports</th><th>Breached companies</th><th class="total">Total reported</th></tr></thead>
+    <tbody>${stats.map((s,i)=>`<tr data-country="${esc(s.country)}" tabindex="0" aria-label="View ${esc(s.country)}">
+      <td class="rank">${i+1}</td>
+      <td><span class="cname">${esc(s.country)}</span>${s.hot?` <span class="hot">Active in past 24h (${s.hot})</span>`:""}
+        <div class="detail">${REGIONS[s.country]||"Global"}</div>
+        <div class="bar"><i style="width:${Math.max(3,Math.round(100*s.total/max))}%"></i></div></td>
+      <td class="num">${s.reports}</td><td class="num">${s.breaches}</td><td class="total">${s.total}</td>
+    </tr>`).join("")}</tbody></table>`
+    :'<div class="empty">No countries match. Try a wider window or a different search.</div>';
+  document.querySelectorAll("table.board tbody tr").forEach(row=>{
+    row.addEventListener("click",()=>openCountry(row.dataset.country));
+    row.addEventListener("keydown",(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCountry(row.dataset.country)}});
+  });
 }
 function openCountry(country){
-  const reports=DATA.reports.filter(r=>r.country===country);
-  const breaches=DATA.breaches.filter(b=>b.country===country);
+  selectedCountry=country;
+  const reports=DATA?DATA.reports.filter(r=>r.country===country):[];
+  const breaches=DATA?DATA.breaches.filter(b=>b.country===country):[];
   const panel=$("#country-panel");
   panel.classList.remove("hidden");
   panel.innerHTML=`
     <button class="btn" id="country-back">← All countries</button>
-    <h2 style="margin-top:14px">${FLAGS[country]||"🌐"} ${esc(country)}</h2>
-    <p class="sub">${breaches.length} breached ${breaches.length===1?"company":"companies"} and ${reports.length} reported ${reports.length===1?"incident":"incidents"} in the current dataset. Publicly reported only — not every attack in ${esc(country)}.</p>
-    <h3>🏢 Companies reported breached</h3>
-    <div class="cards">${breaches.length?breaches.map(breachCard).join(""):'<div class="empty">No breached companies attributed to this country in the dataset yet.</div>'}</div>
-    <h3 style="margin-top:26px">⚡ Reported incidents</h3>
-    <div class="cards">${reports.length?reports.map(r=>reportCard(r)).join(""):'<div class="empty">No recent incident reports attributed to this country in the dataset yet.</div>'}</div>`;
-  $("#country-back").addEventListener("click",()=>{panel.classList.add("hidden");history.replaceState(null,"","#countries");$("#countries").scrollIntoView({behavior:"smooth"})});
+    <h2 style="margin-top:16px">${esc(country)}</h2>
+    <p class="sub">Publicly reported incidents attributed to ${esc(country)} in the current dataset. This is reported activity only — not every attack in ${esc(country)}, and not proof of fault or current risk.</p>
+    <div class="stats">
+      <div><b>${breaches.length}</b><span>Breached companies</span></div>
+      <div><b>${reports.length}</b><span>Incident reports</span></div>
+      <div><b>${breaches.reduce((a,b)=>a+(b.accounts||0),0).toLocaleString("en-GB")}</b><span>Accounts in those breaches</span></div>
+    </div>
+    <h3 class="subhead">Companies reported breached</h3>
+    <div class="records two">${breaches.length?breaches.map(breachRecord).join(""):'<div class="empty">No breached companies attributed to this country in the dataset yet.</div>'}</div>
+    <h3 class="subhead">Reported incidents</h3>
+    <div class="records two">${reports.length?reports.map(reportRecord).join(""):'<div class="empty">No recent incident reports attributed to this country in the dataset yet.</div>'}</div>`;
+  $("#country-back").addEventListener("click",()=>{
+    panel.classList.add("hidden");selectedCountry=null;shadeMap();
+    history.replaceState(null,"","#countries");
+    $("#countries").scrollIntoView({behavior:"smooth"});
+  });
   history.replaceState(null,"","#country="+encodeURIComponent(country));
+  shadeMap();
   panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function renderTicker(){
-  if(!DATA||!DATA.reports.length)return;
-  const r=DATA.reports[tickerIdx%DATA.reports.length];
-  $("#ticker-body").innerHTML=`<h3><a href="${esc(r.link)}" rel="noopener" target="_blank" style="color:var(--text);text-decoration:none">${esc(r.title)}</a></h3>
-    <p>${esc(r.summary||"")}</p>
-    <div class="tags"><span class="tag">${FLAGS[r.country]||"🌐"} ${esc(r.country)}</span><span class="tag">${esc(r.category)}</span><span class="tag">${fmtDate(r.date)}</span><span class="tag">Source: ${esc(r.source)}</span></div>`;
-  const bar=$("#ticker-progress");bar.style.transition="none";bar.style.width="0";
-  requestAnimationFrame(()=>{bar.style.transition="width 7s linear";bar.style.width=tickerPaused?"0":"100%"});
-}
-function tickerStep(d){tickerIdx=(tickerIdx+d+DATA.reports.length)%DATA.reports.length;renderTicker();restartTicker()}
-function restartTicker(){clearInterval(tickerTimer);if(!tickerPaused)tickerTimer=setInterval(()=>{tickerIdx++;renderTicker()},7000)}
 function renderSections(){
-  const indiaReports=DATA.reports.filter(r=>r.country==="India").slice(0,6);
-  const indiaBreaches=DATA.breaches.filter(b=>b.country==="India").slice(0,4);
-  const indiaHtml=[...indiaReports.map(r=>reportCard(r,"india")),...indiaBreaches.map(breachCard)].join("");
-  $("#india-cards").innerHTML=indiaHtml||'<div class="empty">No India-linked records in the current dataset. Official advisories: <a href="https://www.cert-in.org.in" rel="noopener">CERT-In</a>.</div>';
-  const ransom=DATA.reports.filter(r=>r.category==="Ransomware").slice(0,8);
-  $("#ransomware-cards").innerHTML=ransom.length?ransom.map(r=>reportCard(r,"ransomware")).join(""):'<div class="empty">No ransomware reports in the current feed window.</div>';
+  const ransom=DATA.reports.filter(r=>r.category==="Ransomware").slice(0,10);
+  $("#ransomware-cards").innerHTML=ransom.length?ransom.map(reportRecord).join("")
+    :'<div class="empty">No ransomware reports in the current feed window.</div>';
   renderVulns();renderCompanies();
-  $("#source-list").innerHTML=DATA.sources.map(s=>`<li><strong>${esc(s.name)}</strong> — ${s.ok?"checked "+fmtDate(s.fetchedAt)+" "+new Date(s.fetchedAt).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+" IST":"temporarily unavailable"} · every ${s.intervalMinutes} min${s.stale?" · showing last good copy":""}</li>`).join("")
-    +`<li><strong>CERT-In</strong> — official Indian advisories linked from the India spotlight (no public feed; we link rather than copy).</li>`;
+  $("#source-list").innerHTML=DATA.sources.map(s=>`<li><strong>${esc(s.name)}</strong> — ${s.ok?"checked "+fmtDate(s.fetchedAt)+", "+new Date(s.fetchedAt).toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST":"temporarily unavailable"}; every ${s.intervalMinutes} minutes${s.stale?"; showing last good copy":""}.</li>`).join("");
 }
 function renderVulns(){
   const q=$("#vuln-search").value.trim().toLowerCase();
   let list=DATA.vulnerabilities;
   if(q)list=list.filter(v=>(v.cve+" "+v.vendor+" "+v.product+" "+v.name).toLowerCase().includes(q));
-  $("#vuln-cards").innerHTML=list.length?list.slice(0,20).map(v=>`<article class="card vuln">
+  $("#vuln-cards").innerHTML=list.length?list.slice(0,20).map(v=>`<article class="record">
     <h3><a href="${esc(v.link)}" rel="noopener" target="_blank">${esc(v.cve)}</a> — ${esc(v.vendor)} ${esc(v.product)}</h3>
     <p>${esc(v.summary||v.name||"")}</p>
-    <div class="tags"><span class="tag">Added ${fmtDate(v.dateAdded)}</span><span class="tag">Fix by ${fmtDate(v.dueDate)}</span>
-    ${v.ransomware?'<span class="tag" style="color:var(--pink);border-color:var(--pink)">🔒 Ransomware-linked</span>':""}
-    <span class="tag">Source: CISA KEV</span></div></article>`).join("")
+    ${byline(["Added "+fmtDate(v.dateAdded),"Fix by "+fmtDate(v.dueDate),v.ransomware?"Ransomware-linked":"","Source: CISA KEV"])}
+  </article>`).join("")
     :'<div class="empty">No matching vulnerabilities in the latest catalogue additions.</div>';
 }
 function renderCompanies(){
   const q=$("#company-search").value.trim().toLowerCase();
-  let list=q?DATA.breaches.filter(b=>(b.company+" "+b.domain+" "+b.country).toLowerCase().includes(q)):DATA.breaches.slice(0,8);
-  $("#company-results").innerHTML=list.length?list.slice(0,24).map(breachCard).join("")
+  let list=q?DATA.breaches.filter(b=>(b.company+" "+b.domain+" "+b.country).toLowerCase().includes(q)):DATA.breaches.slice(0,10);
+  $("#company-results").innerHTML=list.length?list.slice(0,24).map(breachRecord).join("")
     :'<div class="empty">No company matches that in the breach catalogue dataset. Try another spelling.</div>';
 }
 function renderAll(){
-  renderCounters();renderNodes();renderBoard();renderSections();renderTicker();restartTicker();
+  renderFigures();shadeMap();renderWire();renderBoard();renderSections();
   const updated=new Date(DATA.lastUpdatedAt);
   const newCount=firstVisit?0:DATA.reports.filter(r=>isNew(reportId(r))).length+DATA.breaches.filter(b=>isNew(breachId(b))).length;
-  $("#live-status").textContent="Auto-updating · Last updated "+updated.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST · news every 15 min · catalogues hourly"+(newCount?` · ${newCount} new since your last visit`:"");
+  $("#live-status").textContent="Updated "+updated.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST · sources checked every 15 minutes"+(newCount?` · ${newCount} new since your last visit`:"");
   markSeen();
 }
 async function load(){
@@ -387,32 +539,33 @@ async function load(){
     const r=await fetch("/api/cyber",{headers:{Accept:"application/json"}});
     const j=await r.json();
     if(!j.ok)throw new Error("api");
+    const first=!DATA;
     DATA=j;renderAll();
-    const m=location.hash.match(/^#country=(.+)$/);
-    if(m)openCountry(decodeURIComponent(m[1]));
+    if(first){
+      const m=location.hash.match(/^#country=(.+)$/);
+      if(m)openCountry(decodeURIComponent(m[1]));
+    }
   }catch(e){
     $("#live-status").textContent="Sources temporarily unavailable — retrying automatically";
-    if(!DATA)$("#board").innerHTML='<div class="empty">Could not load live data just now. This page retries every minute. 🙏</div>';
+    if(!DATA)$("#board").innerHTML='<div class="empty">Could not load live data just now. This page retries every minute.</div>';
   }
 }
+buildMap();
 document.querySelectorAll("[data-window]").forEach(b=>b.addEventListener("click",()=>{
   windowDays=+b.dataset.window;
   document.querySelectorAll("[data-window]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-  if(DATA)renderBoard();
+  if(DATA){shadeMap();renderBoard()}
 }));
 $("#region").addEventListener("change",()=>DATA&&renderBoard());
 $("#country-search").addEventListener("input",()=>DATA&&renderBoard());
 $("#company-search").addEventListener("input",()=>DATA&&renderCompanies());
 $("#vuln-search").addEventListener("input",()=>DATA&&renderVulns());
-$("#ticker-prev").addEventListener("click",()=>DATA&&tickerStep(-1));
-$("#ticker-next").addEventListener("click",()=>DATA&&tickerStep(1));
-$("#ticker-pause").addEventListener("click",(e)=>{tickerPaused=!tickerPaused;e.target.textContent=tickerPaused?"Play":"Pause";restartTicker();renderTicker()});
+$("#wire-more").addEventListener("click",()=>{wireShown+=10;if(DATA)renderWire()});
 $("#surprise").addEventListener("click",()=>{
   if(!DATA)return;
-  const pool=[...DATA.reports.map(r=>({html:reportCard(r)})),...DATA.breaches.slice(0,60).map(b=>({html:breachCard(b)}))];
-  const pick=pool[Math.floor(Math.random()*pool.length)];
+  const pool=[...DATA.reports.map(r=>reportRecord(r)),...DATA.breaches.slice(0,60).map(b=>breachRecord(b))];
   const box=$("#surprise-result");box.classList.remove("hidden");
-  box.innerHTML=`<p style="color:var(--muted);margin:0 0 8px">🎲 Random real record from the dataset:</p><div class="cards" style="grid-template-columns:1fr">${pick.html}</div>`;
+  box.innerHTML=`<p class="byline" style="margin:0 0 4px">Random record from the dataset</p><div class="records">${pool[Math.floor(Math.random()*pool.length)]}</div>`;
 });
 load();
 setInterval(load,60000);

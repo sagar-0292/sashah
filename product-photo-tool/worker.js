@@ -161,7 +161,7 @@ const NEWS_FEEDS = [
   { id: "bleepingcomputer", name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", fallbackUrl: "https://feeds.feedburner.com/bleepingcomputer" },
   { id: "thehackernews", name: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews" },
   { id: "cisa-advisories", name: "CISA Advisories", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" },
-  { id: "inc42", name: "Inc42", url: "https://inc42.com/feed/", filterCyber: true, defaultCountry: "India" },
+  { id: "inc42", name: "Inc42", url: "https://inc42.com/feed/", filterCyber: true },
   { id: "krebs", name: "Krebs on Security", url: "https://krebsonsecurity.com/feed/" },
   { id: "securityweek", name: "SecurityWeek", url: "https://www.securityweek.com/feed/" },
   { id: "therecord", name: "The Record", url: "https://therecord.media/feed" },

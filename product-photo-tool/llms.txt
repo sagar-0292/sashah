@@ -1,18 +1,18 @@
 # Sahaay Cyber Attack Tracker
 
-> Sahaay (sahaay.online) is a near-real-time tracker of publicly reported cyber attacks. It ranks countries by reported incidents (24h / 7d / 30d / all), and tapping a country lists the companies reported breached or attacked there with sector, incident type, date, accounts exposed, summary and source link. It also tracks ransomware reporting, CISA's Known Exploited Vulnerabilities, searchable breached companies, and an India spotlight linking official CERT-In advisories. News feeds are checked every 15 minutes and catalogues hourly; it is near-real-time based on source publication, not a live sensor feed.
+> Sahaay (sahaay.online) is a near-real-time tracker of publicly reported cyber attacks worldwide. A world map shades each country by reported incidents (24h / 7d / 30d / all), and selecting a country lists the companies reported breached or attacked there with sector, incident type, date, accounts exposed, summary and source link. It also tracks ransomware reporting, CISA's Known Exploited Vulnerabilities and searchable breached companies. No country is featured over any other. News feeds are checked every 15 minutes and catalogues hourly; it is near-real-time based on source publication, not a live sensor feed.
 
 ## Sources
 - Security news RSS: BleepingComputer, The Hacker News, Krebs on Security, SecurityWeek, The Record, CISA Advisories, UK NCSC, Inc42 (headlines/summaries link to original publishers).
 - CISA Known Exploited Vulnerabilities catalogue (US government public domain).
 - Have I Been Pwned breach catalogue (CC BY 4.0, credited).
-- CERT-In official advisories linked for India.
+- Country shapes: Natural Earth 1:110m boundaries (public domain).
 
 ## Disclaimer
 We are not responsible for this data. It is sourced and aggregated from multiple other public sources, is not independently verified, and may be incomplete, delayed, duplicated or inaccurate. Country attribution follows source reporting; unknown records sit in "Unknown / global". Inclusion is not proof of fault or current risk. Verify with the original source before acting.
 
 ## Key pages
-- [Tracker homepage](https://sahaay.online/): Countries being attacked, company search, India spotlight, ransomware watch, exploited vulnerabilities.
+- [Tracker homepage](https://sahaay.online/): World map of reported attacks by country, country rankings, company search, ransomware watch, exploited vulnerabilities.
 - [About](https://sahaay.online/about): Method, sources and attribution.
 - [Contact](https://sahaay.online/contact): Corrections and removals.
 - [Privacy](https://sahaay.online/privacy): Data handling.
