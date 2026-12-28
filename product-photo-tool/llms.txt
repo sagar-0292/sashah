@@ -12,7 +12,10 @@
 We are not responsible for this data. It is sourced and aggregated from multiple other public sources, is not independently verified, and may be incomplete, delayed, duplicated or inaccurate. Country attribution follows source reporting; unknown records sit in "Unknown / global". Inclusion is not proof of fault or current risk. Verify with the original source before acting.
 
 ## Key pages
-- [Tracker homepage](https://sahaay.online/): World map of reported attacks by country, country rankings, company search, ransomware watch, exploited vulnerabilities.
+- [Tracker homepage](https://sahaay.online/): World map of reported attacks by country, country rankings, company search, ransomware watch, exploited vulnerabilities. Every aggregate (sector bars, counters, categories, sources, vendors) is clickable and opens the exact records behind the number.
+- Country pages: https://sahaay.online/cyber-attacks/<country> (e.g. /cyber-attacks/united-states, /cyber-attacks/france, /cyber-attacks/india) — breached companies and incident reports per country.
+- Sector pages: https://sahaay.online/cyber-attacks/sector/<sector> (e.g. /cyber-attacks/sector/technology) — reported incidents by sector, past 30 days.
+- [Latest breaches](https://sahaay.online/latest-breaches), [Ransomware tracker](https://sahaay.online/ransomware-tracker), [Exploited vulnerabilities](https://sahaay.online/exploited-vulnerabilities), [Embed widget](https://sahaay.online/embed).
 - [About](https://sahaay.online/about): Method, sources and attribution.
 - [Contact](https://sahaay.online/contact): Corrections and removals.
 - [Privacy](https://sahaay.online/privacy): Data handling.

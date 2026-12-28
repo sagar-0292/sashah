@@ -349,6 +349,32 @@ table.board{display:table}
   .pills button{padding:7px 9px;font-size:.78rem}
   table.board{font-size:.9rem}
 }
+
+/* ===== Dynamic drill-downs (2026-12-28) ===== */
+button.sector-row{width:100%;background:transparent;border:0;border-bottom:1px solid var(--rule);color:inherit;text-align:left;cursor:pointer;font:inherit}
+button.sector-row:hover,button.sector-row:focus-visible{background:#121b16}
+button.sector-row:hover .sector-name{color:var(--accent)}
+.sector-name::after{content:" \2192";color:var(--muted);font-family:var(--mono);font-size:.8em}
+.figure button{display:block;width:100%;background:transparent;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.figure button:hover b{color:var(--cyan)}
+.figure button:hover span{color:var(--ink2)}
+.tag-btn{background:transparent;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-transform:inherit;letter-spacing:inherit}
+.tag-btn:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.drill{border:1px solid var(--rule-dark);background:var(--panel);margin:34px 0 0;padding:22px}
+.drill h2{font-size:1.9rem;overflow-wrap:break-word}
+.drill .drill-count{font-family:var(--mono);color:var(--accent);font-size:1rem;font-weight:700}
+.drill-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.drill-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 6px}
+.filter-chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px}
+.filter-chip button{background:transparent;border:0;color:inherit;font-weight:800;padding:0 2px;cursor:pointer}
+.count-chip{background:transparent;border:1px solid var(--rule-dark);font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--cyan);padding:5px 10px;cursor:pointer;vertical-align:middle;margin-left:10px}
+.count-chip:hover{border-color:var(--accent);color:var(--accent)}
+.vendor-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.browse-links{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:10px}
+.browse-links a{font-size:.92rem}
+.country-panel .stats button{background:transparent;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.country-panel .stats button:hover b{color:var(--accent)}
+@media(max-width:640px){.drill{padding:16px}.drill h2{font-size:1.5rem}}
 </style>
 </head>
 <body>
@@ -426,18 +452,20 @@ table.board{display:table}
       <div class="meter-wrap" id="global-meter"><p class="meter-note">Calculating from the latest reported activity…</p></div>
     </div>
     <div class="sector-risk">
-      <h3>Reported activity by sector · past 30 days</h3>
+      <h3>Reported activity by sector · past 30 days — select a sector to view its records</h3>
       <div id="sector-risk"><div class="empty">Loading sector activity…</div></div>
       <p class="meter-note" style="margin:14px 0 0;max-width:none;text-align:left">Risk meters are an <strong>index of publicly reported activity</strong>, not a prediction or an official risk rating. Formula and limits are stated under <a href="#method">Sources, method and disclaimer</a>.</p>
     </div>
   </div>
 
   <div class="figures" id="figures">
-    <div class="figure"><b data-count="reports7">–</b><span>Attack and security reports, past 7 days</span></div>
-    <div class="figure"><b data-count="breaches30">–</b><span>Company breaches added, past 30 days</span></div>
-    <div class="figure"><b data-count="kevTotal">–</b><span>Actively exploited flaws in the CISA catalogue</span></div>
-    <div class="figure"><b data-count="kevRansomware">–</b><span>Of those, linked to ransomware campaigns</span></div>
+    <div class="figure"><button type="button" data-drill-figure="reports7" aria-label="View the records behind this number"><b data-count="reports7">–</b><span>Attack and security reports, past 7 days — view records</span></button></div>
+    <div class="figure"><button type="button" data-drill-figure="breaches30" aria-label="View the records behind this number"><b data-count="breaches30">–</b><span>Company breaches added, past 30 days — view records</span></button></div>
+    <div class="figure"><button type="button" data-drill-figure="kevTotal" aria-label="View the records behind this number"><b data-count="kevTotal">–</b><span>Actively exploited flaws in the CISA catalogue — view records</span></button></div>
+    <div class="figure"><button type="button" data-drill-figure="kevRansomware" aria-label="View the records behind this number"><b data-count="kevRansomware">–</b><span>Of those, linked to ransomware campaigns</span></button></div>
   </div>
+
+  <section id="drilldown" class="drill hidden" aria-live="polite"></section>
 
   <section id="latest">
     <div class="sec-head"><h2>Latest reports</h2></div>
@@ -490,6 +518,26 @@ table.board{display:table}
   </section>
 
   <div class="adslot" aria-label="Advertisement placeholder"><b>Advertisement</b><span>Ad space — ads will appear here once approved.</span></div>
+
+  <section id="browse">
+    <div class="sec-head"><h2>Browse by country and sector</h2></div>
+    <p class="sub">Dedicated pages with the full record for each country and sector, updated from the same sources.</p>
+    <div class="browse-links">
+      <a href="/latest-breaches">Latest company breaches</a>
+      <a href="/ransomware-tracker">Ransomware tracker</a>
+      <a href="/exploited-vulnerabilities">Exploited vulnerabilities</a>
+      <a href="/cyber-attacks/united-states">Cyber attacks in the United States</a>
+      <a href="/cyber-attacks/united-kingdom">Cyber attacks in the United Kingdom</a>
+      <a href="/cyber-attacks/france">Cyber attacks in France</a>
+      <a href="/cyber-attacks/india">Cyber attacks in India</a>
+      <a href="/cyber-attacks/germany">Cyber attacks in Germany</a>
+      <a href="/cyber-attacks/russia">Cyber attacks in Russia</a>
+      <a href="/cyber-attacks/sector/technology">Technology sector attacks</a>
+      <a href="/cyber-attacks/sector/finance">Finance sector attacks</a>
+      <a href="/cyber-attacks/sector/government">Government sector attacks</a>
+      <a href="/embed">Embed the tracker</a>
+    </div>
+  </section>
 
   <section id="method">
     <div class="sec-head"><h2>Sources, method and disclaimer</h2></div>
@@ -855,7 +903,7 @@ function miniMeter(score){
 function renderRisk(){
   const g=globalRisk();
   $("#global-meter").innerHTML=meterSVG(g.score)+
-    `<p class="meter-note">Index of publicly reported activity: ${g.reports7} reports in 7 days, ${g.breaches30} breaches added in 30 days, ${Math.round(g.ransomShare*100)}% of recent reports ransomware-related. Not a prediction.</p>`;
+    `<p class="meter-note">Index of publicly reported activity: <button type="button" class="tag-btn" data-drill-figure="reports7"><strong>${g.reports7} reports in 7 days</strong></button>, <button type="button" class="tag-btn" data-drill-figure="breaches30"><strong>${g.breaches30} breaches added in 30 days</strong></button>, <button type="button" class="tag-btn" data-drill-kind="category" data-drill-key="Ransomware" data-drill-days="7"><strong>${Math.round(g.ransomShare*100)}% of recent reports ransomware-related</strong></button>. Select any figure to view its records. Not a prediction.</p>`;
   const sectors=new Map();
   DATA.reports.filter(r=>within(r.date,30)).forEach(r=>sectors.set(r.sector,(sectors.get(r.sector)||0)+1));
   DATA.breaches.filter(b=>within(b.addedDate,30)).forEach(b=>sectors.set(b.sector,(sectors.get(b.sector)||0)+1));
@@ -864,9 +912,137 @@ function renderRisk(){
   $("#sector-risk").innerHTML=rows.length?rows.map(([name,count])=>{
     const pct=Math.round(100*count/max);
     const col=RISK_COLORS[Math.min(4,Math.floor(pct/22))];
-    return `<div class="sector-row"><span>${esc(name)}</span><span class="track"><i data-w="${pct}" style="background:${col}"></i></span><span class="val">${count}</span></div>`;
+    return `<button type="button" class="sector-row" data-drill-sector="${esc(name)}" aria-label="View the ${count} ${esc(name)} records from the past 30 days"><span class="sector-name">${esc(name)}</span><span class="track"><i data-w="${pct}" style="background:${col}"></i></span><span class="val">${count}</span></button>`;
   }).join(""):'<div class="empty">No sector-attributed records in the past 30 days.</div>';
   requestAnimationFrame(()=>document.querySelectorAll(".sector-row .track i").forEach(el=>{el.style.width=el.dataset.w+"%"}));
+  document.querySelectorAll("[data-drill-sector]").forEach(el=>el.addEventListener("click",()=>openDrill({kind:"sector",key:el.dataset.drillSector,days:30,from:"risk"})));
+}
+
+
+/* ---------- Dynamic drill-downs: every count opens its records ---------- */
+function vulnRecord(v){
+  return `<article class="record">
+    <h3><a href="${esc(v.link)}" rel="noopener" target="_blank">${esc(v.cve)}</a> — ${esc(v.vendor)} ${esc(v.product)}</h3>
+    <p>${esc(v.summary||v.name||"")}</p>
+    ${byline(["Added "+fmtDate(v.dateAdded),"Fix by "+fmtDate(v.dueDate),v.ransomware?"Ransomware-linked":"","Source: CISA KEV"])}
+  </article>`;
+}
+let activeDrill=null, drillReturnTo=null;
+function drillRecords(d){
+  const days=d.days||0;
+  const R=DATA.reports.filter(r=>within(r.date,days));
+  const B=DATA.breaches.filter(b=>within(b.addedDate,days));
+  const wrap=(items)=>items.sort((a,b)=>String(b._date||"").localeCompare(String(a._date||"")));
+  const rep=(list)=>wrap(list.map(r=>({html:reportRecord(r),_date:r.date})));
+  const bre=(list)=>wrap(list.map(b=>({html:breachRecord(b),_date:b.addedDate})));
+  const vul=(list)=>wrap(list.map(v=>({html:vulnRecord(v),_date:v.dateAdded})));
+  switch(d.kind){
+    case "sector": return wrap([...rep(R.filter(r=>r.sector===d.key)),...bre(B.filter(b=>b.sector===d.key))]);
+    case "category": return rep(R.filter(r=>r.category===d.key));
+    case "source": return rep(R.filter(r=>r.source===d.key));
+    case "country-reports": return rep(DATA.reports.filter(r=>r.country===d.key));
+    case "country-breaches": return bre(DATA.breaches.filter(b=>b.country===d.key));
+    case "reports": return rep(R);
+    case "breaches": return bre(B);
+    case "companies": return bre(DATA.breaches);
+    case "ransomware": return rep(DATA.reports.filter(r=>r.category==="Ransomware"));
+    case "vendor": return vul(DATA.vulnerabilities.filter(v=>v.vendor===d.key));
+    case "kev": return vul(DATA.vulnerabilities);
+    case "kev-ransomware": return vul(DATA.vulnerabilities.filter(v=>v.ransomware));
+    default: return [];
+  }
+}
+function drillMeta(d){
+  const w=d.days===1?"past 24 hours":d.days===7?"past 7 days":d.days===30?"past 30 days":"in the current dataset";
+  const M={
+    "sector":[d.key+" — reported records",`Every report and breached company attributed to the ${d.key} sector, ${w}.`],
+    "category":[d.key+" reports",`Every ${d.key.toLowerCase()} report from security news sources, ${w}.`],
+    "source":["Reports from "+d.key,`Every report in the dataset sourced from ${d.key}, ${w}. Headlines link to the original publisher.`],
+    "country-reports":["Incident reports — "+d.key,`Every incident report attributed to ${d.key} in the current dataset.`],
+    "country-breaches":["Breached companies — "+d.key,`Every breached company attributed to ${d.key} in the breach catalogue dataset.`],
+    "reports":["Attack and security reports",`Every report from security news sources, ${w}.`],
+    "breaches":["Company breaches added",`Every company breach added to the catalogue, ${w} (by date added, not breach date).`],
+    "companies":["Breached companies","Every breached company in the current catalogue dataset, newest additions first."],
+    "ransomware":["Ransomware reports","Every ransomware and extortion report in the current feed window. Criminal-group claims are reported as claims."],
+    "vendor":["Exploited flaws — "+d.key,`Latest CISA catalogue additions for ${d.key} products in the dataset.`],
+    "kev":["Actively exploited vulnerabilities","Latest additions to CISA's Known Exploited Vulnerabilities catalogue."],
+    "kev-ransomware":["Ransomware-linked exploited flaws","Catalogue entries in the latest additions flagged as linked to ransomware campaigns."],
+  };
+  return M[d.kind]||["Records",""];
+}
+function openDrill(d,opts){
+  if(!DATA)return;
+  opts=opts||{};
+  activeDrill=d;
+  if(d.from)drillReturnTo=d.from;
+  renderDrill();
+  if(!opts.noHash){
+    const h=d.kind==="sector"?"#sector="+encodeURIComponent(d.key)
+      :d.kind==="category"?"#category="+encodeURIComponent(d.key)
+      :d.kind==="source"?"#source="+encodeURIComponent(d.key)
+      :d.kind==="vendor"?"#vendor="+encodeURIComponent(d.key)
+      :"#records="+d.kind+(d.days?"-"+d.days:"");
+    history.replaceState(null,"",h);
+  }
+  if(!opts.noScroll)$("#drilldown").scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"});
+}
+function renderDrill(){
+  const d=activeDrill; if(!d||!DATA)return;
+  const panel=$("#drilldown");
+  const records=drillRecords(d);
+  const [title,sub]=drillMeta(d);
+  let note="";
+  if(d.kind==="kev")note=` Showing the latest ${records.length} of ${fmtNum(DATA.kevTotal)} catalogue entries — <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">full catalogue at CISA</a>.`;
+  if(d.kind==="kev-ransomware")note=` ${fmtNum(DATA.kevRansomwareTotal)} catalogue entries in total are flagged ransomware-linked; the latest additions below include ${records.length}.`;
+  const windowable=["sector","category","source","reports","breaches"].includes(d.kind);
+  const chips=windowable?`<div class="pills" role="group" aria-label="Drill-down time window">${[[1,"24 hours"],[7,"7 days"],[30,"30 days"],[0,"All"]].map(([v,l])=>`<button type="button" data-drill-window="${v}" aria-pressed="${(d.days||0)===v}">${l}</button>`).join("")}</div>`:"";
+  panel.classList.remove("hidden");
+  panel.innerHTML=`
+    <div class="drill-head">
+      <div><p class="kicker">Records behind the number</p>
+      <h2>${esc(title)}</h2>
+      <p class="sub" style="margin:8px 0 0">${esc(sub)}${note}</p></div>
+      <button type="button" class="btn" id="drill-close">← Back</button>
+    </div>
+    <div class="drill-tools">
+      <span class="filter-chip">${esc(title)} · ${records.length} record${records.length===1?"":"s"}<button type="button" id="drill-clear" aria-label="Clear this filter">✕</button></span>
+      ${chips}
+    </div>
+    <p class="drill-count" aria-live="polite">${records.length} record${records.length===1?"":"s"} shown</p>
+    <div class="records two">${records.length?records.map(r=>r.html).join(""):'<div class="empty">No records match in this window. Try a wider window above.</div>'}</div>`;
+  const close=()=>{
+    panel.classList.add("hidden");activeDrill=null;
+    history.replaceState(null,"","#"+(drillReturnTo||"risk"));
+    const target=document.getElementById(drillReturnTo||"risk");
+    if(target)target.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"});
+  };
+  $("#drill-close").addEventListener("click",close);
+  $("#drill-clear").addEventListener("click",close);
+  panel.querySelectorAll("[data-drill-window]").forEach(b=>b.addEventListener("click",()=>{
+    activeDrill={...activeDrill,days:+b.dataset.drillWindow};renderDrill();
+  }));
+  bindDrillTags(panel);
+}
+function figureDrill(key){
+  const map={reports7:{kind:"reports",days:7,from:"figures"},
+    breaches30:{kind:"breaches",days:30,from:"figures"},
+    kevTotal:{kind:"kev",days:0,from:"figures"},
+    kevRansomware:{kind:"kev-ransomware",days:0,from:"figures"}};
+  if(map[key])openDrill(map[key]);
+}
+function bindDrillTags(root){
+  (root||document).querySelectorAll("[data-drill-figure]").forEach(el=>{
+    if(el.dataset.bound)return;el.dataset.bound="1";
+    el.addEventListener("click",()=>figureDrill(el.dataset.drillFigure));
+  });
+  (root||document).querySelectorAll("[data-drill-kind]").forEach(el=>{
+    if(el.dataset.bound)return;el.dataset.bound="1";
+    el.addEventListener("click",()=>openDrill({kind:el.dataset.drillKind,key:el.dataset.drillKey,days:+(el.dataset.drillDays||0),from:el.dataset.drillFrom||"risk"}));
+  });
+}
+function tagBtn(kind,key,label,days){
+  if(!key||key==="Not stated")return esc(label||key||"");
+  return `<button type="button" class="tag-btn" data-drill-kind="${kind}" data-drill-key="${esc(key)}" data-drill-days="${days||0}" title="View all ${esc(key)} records">${esc(label||key)}</button>`;
 }
 
 /* ---------- Figures, wire, board ---------- */
@@ -888,14 +1064,14 @@ function reportRecord(r){
   return `<article class="record">
     <h3><a href="${esc(r.link)}" rel="noopener" target="_blank">${esc(r.title)}</a></h3>
     <p>${esc(r.summary||"")}</p>
-    ${byline([isNew(reportId(r))?'<span class="new">New</span>':"",esc(r.country),esc(r.category),esc(r.sector),fmtDate(r.date),"Source: "+esc(r.source)])}
+    ${byline([isNew(reportId(r))?'<span class="new">New</span>':"",esc(r.country),tagBtn("category",r.category),tagBtn("sector",r.sector,null,30),fmtDate(r.date),"Source: "+tagBtn("source",r.source)])}
   </article>`;
 }
 function breachRecord(b){
   return `<article class="record">
     <h3><a href="${esc(b.link)}" rel="noopener" target="_blank">${esc(b.company)}</a>${b.domain?` <span class="domain">${esc(b.domain)}</span>`:""}</h3>
     <p>${esc(b.summary||"")}</p>
-    ${byline([isNew(breachId(b))?'<span class="new">New</span>':"",esc(b.country),"Data breach",esc(b.sector),"Breached "+fmtDate(b.breachDate),fmtNum(b.accounts)+" accounts",
+    ${byline([isNew(breachId(b))?'<span class="new">New</span>':"",esc(b.country),tagBtn("breaches","Data breach","Data breach",30),tagBtn("sector",b.sector,null,30),"Breached "+fmtDate(b.breachDate),fmtNum(b.accounts)+" accounts",
       b.dataClasses&&b.dataClasses.length?esc(b.dataClasses.join(", ")):"","Source: Have I Been Pwned"])}
   </article>`;
 }
@@ -905,7 +1081,7 @@ function renderWire(){
     <div class="wire-item"><div class="when">${fmtDate(r.date)}<br>${esc(r.source)}</div>
     <div><h3><a href="${esc(r.link)}" rel="noopener" target="_blank">${esc(r.title)}</a></h3>
     <p>${esc(r.summary||"")}</p>
-    ${byline([isNew(reportId(r))?'<span class="new">New</span>':"",esc(r.country),esc(r.category),esc(r.sector)])}</div></div>`).join("")
+    ${byline([isNew(reportId(r))?'<span class="new">New</span>':"",esc(r.country),tagBtn("category",r.category),tagBtn("sector",r.sector,null,30)])}</div></div>`).join("")
     :'<div class="empty">No reports in the current feed window.</div>';
   $("#wire-more").style.display=wireShown>=DATA.reports.length?"none":"";
 }
@@ -942,8 +1118,8 @@ function openCountry(country){
     <h2 style="margin-top:16px">${esc(country)}</h2>
     <p class="sub">Publicly reported incidents attributed to ${esc(country)} in the current dataset. This is reported activity only — not every attack in ${esc(country)}, and not proof of fault or current risk.</p>
     <div class="stats">
-      <div><b>${breaches.length}</b><span>Breached companies</span></div>
-      <div><b>${reports.length}</b><span>Incident reports</span></div>
+      <div><button type="button" data-drill-kind="country-breaches" data-drill-key="${esc(country)}" data-drill-from="country-panel" aria-label="View breached companies in ${esc(country)}"><b>${breaches.length}</b><span>Breached companies →</span></button></div>
+      <div><button type="button" data-drill-kind="country-reports" data-drill-key="${esc(country)}" data-drill-from="country-panel" aria-label="View incident reports in ${esc(country)}"><b>${reports.length}</b><span>Incident reports →</span></button></div>
       <div><b>${breaches.reduce((a,b)=>a+(b.accounts||0),0).toLocaleString("en-GB")}</b><span>Accounts in those breaches</span></div>
     </div>
     <div class="country-meter">
@@ -961,27 +1137,40 @@ function openCountry(country){
     history.replaceState(null,"","#countries");
     $("#countries").scrollIntoView({behavior:"smooth"});
   });
+  bindDrillTags(panel);
   history.replaceState(null,"","#country="+encodeURIComponent(country));
   shadeMap();
   zoomToCountry(country);
   setTimeout(()=>panel.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"}),REDUCED?0:520);
 }
 function renderSections(){
-  const ransom=DATA.reports.filter(r=>r.category==="Ransomware").slice(0,10);
-  $("#ransomware-cards").innerHTML=ransom.length?ransom.map(reportRecord).join("")
-    :'<div class="empty">No ransomware reports in the current feed window.</div>';
+  const ransomAll=DATA.reports.filter(r=>r.category==="Ransomware");
+  const ransom=ransomAll.slice(0,10);
+  $("#ransomware-cards").innerHTML=(ransomAll.length>ransom.length?`<p style="grid-column:1/-1;margin:0 0 6px"><button type="button" class="count-chip" style="margin:0" data-drill-kind="ransomware" data-drill-key="" data-drill-from="ransomware">View all ${ransomAll.length} ransomware records →</button></p>`:"")+(ransom.length?ransom.map(reportRecord).join("")
+    :'<div class="empty">No ransomware reports in the current feed window.</div>');
   renderVulns();renderCompanies();
-  $("#source-list").innerHTML=DATA.sources.map(s=>`<li><strong>${esc(s.name)}</strong> — ${s.ok?"checked "+fmtDate(s.fetchedAt)+", "+new Date(s.fetchedAt).toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST":"temporarily unavailable"}; every ${s.intervalMinutes} minutes${s.stale?"; showing last good copy":""}.</li>`).join("");
+  $("#source-list").innerHTML=DATA.sources.map(s=>{
+    const n=DATA.reports.filter(r=>r.source===s.name).length;
+    const drill=s.name.startsWith("CISA Known")?`<button type="button" class="count-chip" data-drill-kind="kev" data-drill-key="" data-drill-from="method">View latest ${DATA.vulnerabilities.length} of ${fmtNum(DATA.kevTotal)} →</button>`
+      :s.name.startsWith("Have I Been")?`<button type="button" class="count-chip" data-drill-kind="companies" data-drill-key="" data-drill-from="method">View ${DATA.breaches.length} companies →</button>`
+      :n?`<button type="button" class="count-chip" data-drill-kind="source" data-drill-key="${esc(s.name)}" data-drill-from="method">View ${n} records →</button>`:"";
+    return `<li><strong>${esc(s.name)}</strong> ${drill} — ${s.ok?"checked "+fmtDate(s.fetchedAt)+", "+new Date(s.fetchedAt).toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST":"temporarily unavailable"}; every ${s.intervalMinutes} minutes${s.stale?"; showing last good copy":""}.</li>`}).join("");
 }
 function renderVulns(){
+  const vendors=new Map();
+  DATA.vulnerabilities.forEach(v=>vendors.set(v.vendor,(vendors.get(v.vendor)||0)+1));
+  const topVendors=[...vendors.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8);
+  let vendorRow=$("#vendor-row");
+  if(!vendorRow){vendorRow=document.createElement("div");vendorRow.id="vendor-row";vendorRow.className="vendor-row";
+    $("#vuln-cards").parentNode.insertBefore(vendorRow,$("#vuln-cards"));}
+  vendorRow.innerHTML='<span class="lbl" style="font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">By vendor:</span>'
+    +topVendors.map(([name,count])=>`<button type="button" class="chip" data-drill-kind="vendor" data-drill-key="${esc(name)}" data-drill-from="vulnerabilities">${esc(name)} · ${count}</button>`).join("");
+  bindDrillTags(vendorRow);
   const q=$("#vuln-search").value.trim().toLowerCase();
   let list=DATA.vulnerabilities;
   if(q)list=list.filter(v=>(v.cve+" "+v.vendor+" "+v.product+" "+v.name).toLowerCase().includes(q));
-  $("#vuln-cards").innerHTML=list.length?list.slice(0,20).map(v=>`<article class="record">
-    <h3><a href="${esc(v.link)}" rel="noopener" target="_blank">${esc(v.cve)}</a> — ${esc(v.vendor)} ${esc(v.product)}</h3>
-    <p>${esc(v.summary||v.name||"")}</p>
-    ${byline(["Added "+fmtDate(v.dateAdded),"Fix by "+fmtDate(v.dueDate),v.ransomware?"Ransomware-linked":"","Source: CISA KEV"])}
-  </article>`).join("")
+  $("#vuln-cards").innerHTML=list.length?list.slice(0,20).map(vulnRecord).join("")
+    +(list.length>20?`<p style="grid-column:1/-1"><button type="button" class="count-chip" style="margin:0" data-drill-kind="kev" data-drill-key="" data-drill-from="vulnerabilities">View all ${list.length} latest catalogue additions →</button></p>`:"")
     :'<div class="empty">No matching vulnerabilities in the latest catalogue additions.</div>';
 }
 function renderCompanies(){
@@ -1009,7 +1198,7 @@ function renderHits(){
   });
 }
 function renderAll(){
-  renderFigures();renderRisk();shadeMap();renderHits();renderWire();renderBoard();renderSections();
+  renderFigures();renderRisk();shadeMap();renderHits();renderWire();renderBoard();renderSections();bindDrillTags(document);if(activeDrill)renderDrill();
   const updated=new Date(DATA.lastUpdatedAt);
   const newCount=firstVisit?0:DATA.reports.filter(r=>isNew(reportId(r))).length+DATA.breaches.filter(b=>isNew(breachId(b))).length;
   $("#live-status").textContent="Updated "+updated.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST · sources checked every 15 minutes"+(newCount?` · ${newCount} new since your last visit`:"");
@@ -1024,8 +1213,14 @@ async function load(){
     DATA=j;renderAll();
     const ld=$("#map-loading"); if(ld)ld.hidden=true;
     if(first){
-      const m=location.hash.match(/^#country=(.+)$/);
-      if(m)openCountry(decodeURIComponent(m[1]));
+      const h=location.hash;
+      let m;
+      if(m=h.match(/^#country=(.+)$/))openCountry(decodeURIComponent(m[1]));
+      else if(m=h.match(/^#sector=(.+)$/))openDrill({kind:"sector",key:decodeURIComponent(m[1]),days:30,from:"risk"},{noHash:true});
+      else if(m=h.match(/^#category=(.+)$/))openDrill({kind:"category",key:decodeURIComponent(m[1]),days:0,from:"latest"},{noHash:true});
+      else if(m=h.match(/^#source=(.+)$/))openDrill({kind:"source",key:decodeURIComponent(m[1]),days:0,from:"method"},{noHash:true});
+      else if(m=h.match(/^#vendor=(.+)$/))openDrill({kind:"vendor",key:decodeURIComponent(m[1]),days:0,from:"vulnerabilities"},{noHash:true});
+      else if(m=h.match(/^#records=([a-z-]+)(?:-(\d+))?$/))openDrill({kind:m[1],key:"",days:+(m[2]||0),from:"figures"},{noHash:true});
     }
   }catch(e){
     $("#live-status").textContent="Sources temporarily unavailable — retrying automatically";
