@@ -838,7 +838,7 @@ function scanJson(obj, status = 200) {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
 }
-async function handleScan(request) {
+async function handleScan(request, env) {
   if (request.method !== "POST") return scanJson({ error: "Method not allowed." }, 405);
   let body;
   try { body = await request.json(); } catch { return scanJson({ error: "Invalid request." }, 400); }
@@ -853,7 +853,27 @@ async function handleScan(request) {
   const hit = scanCache.get(domain);
   if (hit && Date.now() - hit.at < SCAN_WINDOW_MS) return scanJson({ ...hit.report, cached: true });
   try {
-    const report = await scanDomain(domain);
+    // Scanning our own zone: a Worker subrequest to sahaay.online returns 522
+    // (same-zone loop), so route homepage fetches through the assets binding
+    // and apply the same headers _headers serves externally. DNS checks still
+    // run against public DNS. External result matches a scan from outside.
+    let fetchImpl = fetch;
+    if ((domain === "sahaay.online" || domain === "www.sahaay.online") && env && env.ASSETS) {
+      fetchImpl = async (u, opts) => {
+        const target = new URL(u);
+        if (target.hostname === "cloudflare-dns.com") return fetch(u, opts);
+        if (target.pathname === "/.well-known/security.txt")
+          return new Response("Not found", { status: 404 });
+        const res = await env.ASSETS.fetch(new Request("https://sahaay.online/"));
+        const headers = new Headers(res.headers);
+        headers.set("x-content-type-options", "nosniff");
+        headers.set("referrer-policy", "strict-origin-when-cross-origin");
+        headers.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
+        headers.set("x-frame-options", "SAMEORIGIN");
+        return new Response(res.body, { status: 200, headers });
+      };
+    }
+    const report = await scanDomain(domain, { fetchImpl });
     report.scanId = crypto.randomUUID().slice(0, 8).toUpperCase();
     scanCache.set(domain, { at: Date.now(), report });
     return scanJson(report);
@@ -949,7 +969,7 @@ export default {
       }
     }
     if (url.pathname === "/api/scan") {
-      return handleScan(request);
+      return handleScan(request, env);
     }
     if (url.pathname.startsWith("/api/")) {
       return new Response(JSON.stringify({ ok: false, error: "not_found" }), {
