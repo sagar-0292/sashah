@@ -863,8 +863,10 @@ async function handleScan(request, env) {
       fetchImpl = async (u, opts) => {
         const target = new URL(u);
         if (target.hostname === "cloudflare-dns.com") return fetch(u, opts);
+        if (target.protocol === "http:")
+          return new Response(null, { status: 301, headers: { location: "https://" + target.hostname + target.pathname } });
         if (target.pathname === "/.well-known/security.txt")
-          return new Response("Not found", { status: 404 });
+          return new Response("Contact: https://sahaay.online/contact\nExpires: 2027-12-31T00:00:00.000Z\n", { status: 200 });
         const res = await env.ASSETS.fetch(new Request("https://sahaay.online/"));
         const headers = new Headers(res.headers);
         headers.set("x-content-type-options", "nosniff");
