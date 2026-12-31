@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sample Website Security Report — sahaay.online | Sahaay</title>
-<meta name="description" content="Sample paid website security evidence report generated from a real scan of sahaay.online (59/100): executive summary, prioritised platform fix steps, developer appendix, methodology and limitations.">
+<meta name="description" content="Sample paid website security evidence report generated from a real scan of sahaay.online (59/100 before fixes, 94/100 after, 31 Dec 2026): executive summary, prioritised platform fix steps, developer appendix, methodology and limitations.">
 <link rel="canonical" href="https://sahaay.online/sample-security-report">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sahaay Cyber Attack Tracker">
@@ -36,6 +36,18 @@ ol li{margin:10px 0;color:var(--muted)}ol b{color:var(--text)}
 <p class="mono muted">SCAN SAMPLE-GNN62F · 31/12/2026, 9:44:14 am IST · METHODOLOGY v0.1 · EXTERNAL PUBLIC-SIGNAL CHECK</p>
 <p class="sample"><b>Sample report</b> generated from a real scan of our own website, to show exactly
 what a customer receives. Findings below are real for this domain at scan time.</p>
+
+<h2>Before / after — we fixed our own findings</h2>
+<div class="panel">
+<p><b>Before:</b> 59/100, Grade D — scanned 31 December 2026, 9:44 am IST (report below).</p>
+<p><b>After:</b> 94/100, Grade A — rescanned 31 December 2026, 10:45 am IST, after applying the fix list:
+HTTP now redirects to HTTPS, HSTS enabled, Content-Security-Policy and other security headers added,
+SPF (null record — this domain sends no email), DMARC at p=reject, CAA records and
+/.well-known/security.txt published.</p>
+<p class="muted">One warning remains honestly open: the CSP still allows 'unsafe-inline' because the
+site uses inline scripts/styles; removing that needs a nonce refactor. That is exactly the kind of
+remaining item a retest report shows instead of hiding.</p>
+</div>
 
 <div class="panel"><div class="score">59/100 · Grade D</div>
 <p class="muted">4 check(s) failed, 3 need attention, 8 passed.
