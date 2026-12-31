@@ -16,6 +16,8 @@ We are not responsible for this data. It is sourced and aggregated from multiple
 - Country pages: https://sahaay.online/cyber-attacks/<country> (e.g. /cyber-attacks/united-states, /cyber-attacks/france, /cyber-attacks/india) — breached companies and incident reports per country.
 - Sector pages: https://sahaay.online/cyber-attacks/sector/<sector> (e.g. /cyber-attacks/sector/technology) — reported incidents by sector, past 30 days.
 - [Latest breaches](https://sahaay.online/latest-breaches), [Ransomware tracker](https://sahaay.online/ransomware-tracker), [Exploited vulnerabilities](https://sahaay.online/exploited-vulnerabilities), [Embed widget](https://sahaay.online/embed).
+- [Website vulnerability scanner](https://sahaay.online/website-vulnerability-scanner): Free external security check for your own website (HTTPS, security headers, cookie flags, SPF/DMARC), with score, evidence and plain-English fixes. Paid dated evidence reports ₹1,999 single / ₹4,999 for 10 agency white-label reports. Not a penetration test.
+- [Sample security report](https://sahaay.online/sample-security-report): Sample paid report from a real scan of sahaay.online (59/100).
 - [About](https://sahaay.online/about): Method, sources and attribution.
 - [Contact](https://sahaay.online/contact): Corrections and removals.
 - [Privacy](https://sahaay.online/privacy): Data handling.

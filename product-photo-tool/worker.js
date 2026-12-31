@@ -364,7 +364,7 @@ function ssrPage({title,description,path,ogSlug,kicker,h1,lede,body,jsonLd,noind
 </div>
 ${body}
 <div class="adslot" aria-label="Advertisement placeholder"><b>Advertisement</b><span>Ad space — ads will appear here once approved.</span></div>
-<footer><nav><a href="/">Tracker</a><a href="/latest-breaches">Latest breaches</a><a href="/ransomware-tracker">Ransomware</a><a href="/exploited-vulnerabilities">Exploited flaws</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<footer><nav><a href="/">Tracker</a><a href="/latest-breaches">Latest breaches</a><a href="/ransomware-tracker">Ransomware</a><a href="/exploited-vulnerabilities">Exploited flaws</a><a href="/website-vulnerability-scanner">Website scanner</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
 <p>Publicly reported incidents only, aggregated from CISA, Have I Been Pwned (CC BY 4.0) and security news feeds, checked every 15 minutes. Not responsible for third-party data; verify at the original source.</p></footer>
 </main></body></html>`;
 }
@@ -489,12 +489,378 @@ function ogSvg(title,sub){
 }
 function sitemapXml(data){
   const today=new Date().toISOString().slice(0,10);
-  const urls=["/","/about","/contact","/privacy","/terms","/latest-breaches","/ransomware-tracker","/exploited-vulnerabilities","/embed",
+  const urls=["/","/about","/contact","/privacy","/terms","/latest-breaches","/ransomware-tracker","/exploited-vulnerabilities","/embed","/website-vulnerability-scanner","/sample-security-report",
     ...indexableCountries(data).map(c=>"/cyber-attacks/"+slugify(c)),
     ...indexableSectors(data).map(sec=>"/cyber-attacks/sector/"+slugify(sec))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
     +urls.map(u=>`  <url><loc>https://sahaay.online${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")
     +`\n</urlset>\n`;
+}
+
+// ---- Scanner engine (16 external checks; see /website-vulnerability-scanner) ----
+// Sahaay website security scanner — LOCAL PROTOTYPE, not deployed.
+// Defensive, non-intrusive, authorised-use only. Platform-agnostic:
+// works in Node 18+ and Cloudflare Workers (global fetch).
+// Deliberately NO: exploit attempts, credential testing, directory
+// brute-forcing, port scanning, subdomain enumeration, sensitive-path
+// fetching (/.env, /.git, ...), access-control bypass.
+
+const USER_AGENT =
+  "SahaayScanner/0.1 (+https://sahaay.online/website-vulnerability-scanner; contact via https://sahaay.online/contact)";
+
+const MAX_REDIRECTS = 5;
+const FETCH_TIMEOUT_MS = 8000;
+const MAX_BODY_BYTES = 256 * 1024;
+const MAX_SMALL_BYTES = 32 * 1024;
+
+class ScanRejected extends Error {
+  constructor(reason) { super(reason); this.name = "ScanRejected"; this.reason = reason; }
+}
+
+const BLOCKED_SUFFIXES = [".local", ".internal", ".lan", ".home", ".corp",
+  ".intranet", ".localhost", ".invalid", ".test", ".onion", ".example"];
+const BLOCKED_HOSTS = new Set(["localhost", "broadcasthost", "metadata.google.internal"]);
+
+function isIpLiteral(host) {
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return true;          // IPv4
+  if (host.includes(":")) return true;                             // IPv6 (URL strips brackets)
+  if (/^0x[0-9a-f]+$/i.test(host) || /^\d+$/.test(host)) return true; // hex/decimal IP forms
+  return false;
+}
+
+/** Validate + normalise user input to a bare public hostname. Throws ScanRejected. */
+function normaliseDomain(input) {
+  if (typeof input !== "string") throw new ScanRejected("Enter a domain name.");
+  let raw = input.trim().toLowerCase();
+  if (!raw || /\s/.test(raw)) throw new ScanRejected("Enter a single domain name, e.g. example.com.");
+  if (!/^[a-z][a-z0-9+.-]*:\/\//.test(raw)) raw = "https://" + raw;
+  let url;
+  try { url = new URL(raw); } catch { throw new ScanRejected("That does not look like a valid domain."); }
+  if (url.protocol !== "http:" && url.protocol !== "https:")
+    throw new ScanRejected("Only http/https websites can be checked.");
+  if (url.username || url.password)
+    throw new ScanRejected("URLs with usernames or passwords are not accepted.");
+  // URL parser silently strips default ports (80/443), so also check the raw text.
+  if (url.port || /:\/\/[^/?#]*:\d+/.test(raw))
+    throw new ScanRejected("Explicit ports are not accepted — enter the plain domain.");
+  if ((url.pathname && url.pathname !== "/") || url.search || url.hash)
+    throw new ScanRejected("Enter the plain domain only, without a page path.");
+  const host = url.hostname.replace(/\.$/, ""); // URL parser IDNA/punycode-normalises
+  if (!host || host.length > 253) throw new ScanRejected("That domain is too long.");
+  if (isIpLiteral(host)) throw new ScanRejected("IP addresses are not accepted — enter a domain name.");
+  if (BLOCKED_HOSTS.has(host) || BLOCKED_SUFFIXES.some(s => host.endsWith(s)))
+    throw new ScanRejected("That is not a public website domain.");
+  const labels = host.split(".");
+  if (labels.length < 2) throw new ScanRejected("Enter a full domain, e.g. example.com.");
+  for (const l of labels) {
+    if (!l || l.length > 63 || !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(l))
+      throw new ScanRejected("That does not look like a valid domain.");
+  }
+  const tld = labels[labels.length - 1];
+  if (!(/^[a-z]{2,}$/.test(tld) || tld.startsWith("xn--")))
+    throw new ScanRejected("That does not look like a valid domain.");
+  return host;
+}
+
+// ---- IP range checks (for DNS answers; SSRF / rebinding mitigation) ----
+function ipv4ToInt(ip) {
+  const p = ip.split(".").map(Number);
+  return p.length === 4 && p.every(n => Number.isInteger(n) && n >= 0 && n <= 255)
+    ? ((p[0] << 24) >>> 0) + (p[1] << 16) + (p[2] << 8) + p[3] : null;
+}
+const V4_BLOCKED = [
+  ["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8],
+  ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.0.0.0", 24], ["192.0.2.0", 24],
+  ["192.88.99.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15],
+  ["198.51.100.0", 24], ["203.0.113.0", 24], ["224.0.0.0", 4], ["240.0.0.0", 4],
+].map(([base, bits]) => [ipv4ToInt(base), bits]);
+
+function isPublicIp(ip) {
+  const v4 = ipv4ToInt(ip);
+  if (v4 !== null) {
+    return !V4_BLOCKED.some(([base, bits]) => {
+      const mask = bits === 0 ? 0 : (0xffffffff << (32 - bits)) >>> 0;
+      return (v4 & mask) === (base & mask);
+    });
+  }
+  const a = ip.toLowerCase();
+  if (!a.includes(":")) return false;
+  if (a === "::1" || a === "::") return false;
+  if (/^fe[89ab]/.test(a)) return false;          // link-local fe80::/10
+  if (/^f[cd]/.test(a)) return false;             // unique-local fc00::/7
+  if (a.startsWith("ff")) return false;           // multicast
+  if (a.startsWith("2001:db8")) return false;     // documentation
+  if (a.startsWith("::ffff:")) {                  // v4-mapped
+    const tail = a.slice(7);
+    return tail.includes(".") ? isPublicIp(tail) : false;
+  }
+  return true;
+}
+
+// ---- DNS over HTTPS (Cloudflare) ----
+async function doh(name, type, fetchImpl) {
+  const u = `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`;
+  const res = await fetchImpl(u, {
+    headers: { accept: "application/dns-json", "user-agent": USER_AGENT },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+  if (!res.ok) return [];
+  const j = await res.json().catch(() => ({}));
+  return (j.Answer || []).map(a => String(a.data || "").replace(/^"|"$/g, ""));
+}
+
+/** Resolve host; reject if any A/AAAA answer is non-public (rebinding guard). */
+async function assertPublicHost(host, fetchImpl = fetch) {
+  const [a, aaaa] = await Promise.all([doh(host, "A", fetchImpl), doh(host, "AAAA", fetchImpl)]);
+  const ips = [...a, ...aaaa].filter(x => /[.:]/.test(x));
+  if (ips.length === 0) throw new ScanRejected("That domain does not appear to resolve to a website.");
+  if (!ips.every(isPublicIp))
+    throw new ScanRejected("That domain resolves to a non-public address and cannot be checked.");
+  return ips;
+}
+
+// ---- capped fetch with manual, validated redirects ----
+async function readCapped(res, cap) {
+  if (!res.body) return "";
+  const reader = res.body.getReader();
+  const chunks = []; let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > cap) { chunks.push(value.subarray(0, value.byteLength - (total - cap))); break; }
+    chunks.push(value);
+  }
+  try { await reader.cancel(); } catch {}
+  const buf = new Uint8Array(chunks.reduce((n, c) => n + c.byteLength, 0));
+  let off = 0; for (const c of chunks) { buf.set(c, off); off += c.byteLength; }
+  return new TextDecoder("utf-8", { fatal: false }).decode(buf);
+}
+
+/** Validate a redirect/fetch URL's scheme, credentials, port and host (path allowed). */
+function validateFetchUrl(u) {
+  const url = new URL(u);
+  if (url.protocol !== "http:" && url.protocol !== "https:")
+    throw new ScanRejected("That website redirected to an unsupported address.");
+  if (url.username || url.password || url.port)
+    throw new ScanRejected("That website redirected to an unsupported address.");
+  return normaliseDomain(url.hostname); // host rules incl. IP/local/reserved blocks
+}
+
+async function fetchValidated(startUrl, fetchImpl, cap = MAX_BODY_BYTES) {
+  let url = startUrl; const chain = [];
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const host = validateFetchUrl(url);           // re-validate every hop
+    await assertPublicHost(host, fetchImpl);      // ...and its DNS answers
+    const res = await fetchImpl(url, {
+      method: "GET", redirect: "manual",
+      headers: { "user-agent": USER_AGENT, accept: "text/html,application/xhtml+xml,*/*;q=0.5" },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    chain.push({ url, status: res.status });
+    if ([301, 302, 303, 307, 308].includes(res.status)) {
+      const loc = res.headers.get("location");
+      if (!loc || hop === MAX_REDIRECTS) return { res, url, chain, body: "" };
+      url = new URL(loc, url).toString();
+      continue;
+    }
+    const body = await readCapped(res, cap);
+    return { res, url, chain, body };
+  }
+  throw new ScanRejected("That website redirected too many times.");
+}
+
+// ---- checks ----
+const GRADE = s => s >= 90 ? "A" : s >= 75 ? "B" : s >= 60 ? "C" : s >= 40 ? "D" : "F";
+
+async function scanDomain(input, { fetchImpl = fetch } = {}) {
+  const host = normaliseDomain(input);
+  await assertPublicHost(host, fetchImpl);
+  const checks = [];
+  const add = (id, title, weight, status, evidence, fix) =>
+    checks.push({ id, title, weight, status, evidence, fix });
+
+  // HTTP first (redirect behaviour), then HTTPS if needed.
+  let httpResult = null, httpsResult = null, httpError = null, httpsError = null;
+  for (let attempt = 0; attempt < 2 && !httpResult; attempt++) { // one retry: transient timeouts are common
+    try { httpResult = await fetchValidated(`http://${host}/`, fetchImpl); }
+    catch (e) { if (e instanceof ScanRejected) throw e; httpError = e; }
+  }
+  const landedHttps = httpResult && httpResult.url.startsWith("https://");
+  if (landedHttps) httpsResult = httpResult;
+  else {
+    try { httpsResult = await fetchValidated(`https://${host}/`, fetchImpl); }
+    catch (e) { if (e instanceof ScanRejected) throw e; httpsError = e; }
+  }
+  const final = httpsResult || httpResult;
+  if (!final) throw new ScanRejected("We could not reach that website. Check the domain and try again.");
+  const h = final.res.headers;
+  const get = n => h.get(n);
+
+  add("https", "HTTPS available", 15,
+    httpsResult && httpsResult.res.status < 500 ? "pass" : "fail",
+    httpsResult ? `Homepage loads over HTTPS (status ${httpsResult.res.status}).` : "HTTPS homepage could not be loaded.",
+    "Install a TLS certificate (free via Let's Encrypt / your host) and serve the whole site over HTTPS.");
+  add("redirect", "HTTP redirects to HTTPS", 10,
+    landedHttps ? "pass" : httpResult ? "fail" : "warn",
+    landedHttps ? "http:// version redirects to https://." :
+      httpResult ? "http:// version loads without redirecting to HTTPS." : "http:// version could not be checked.",
+    "Add a permanent (301) redirect from every http:// URL to its https:// equivalent.");
+  const hsts = get("strict-transport-security");
+  const hstsAge = hsts ? Number((hsts.match(/max-age=(\d+)/i) || [])[1] || 0) : 0;
+  add("hsts", "HSTS (Strict-Transport-Security)", 10,
+    hstsAge >= 15552000 ? "pass" : hsts ? "warn" : "fail",
+    hsts ? `Header present (max-age ${hstsAge || "not set"}).` : "Header absent.",
+    "Send Strict-Transport-Security: max-age=31536000; includeSubDomains once HTTPS works everywhere.");
+  const csp = get("content-security-policy");
+  add("csp", "Content-Security-Policy", 12,
+    csp ? (/unsafe-inline|unsafe-eval/.test(csp) ? "warn" : "pass") : "fail",
+    csp ? (/unsafe-inline|unsafe-eval/.test(csp)
+      ? "Header present but allows unsafe-inline/unsafe-eval." : "Header present.")
+      : "Header absent.",
+    "Add a Content-Security-Policy that only allows scripts/styles from sources you trust; start in report-only mode.");
+  add("xcto", "X-Content-Type-Options: nosniff", 6,
+    /nosniff/i.test(get("x-content-type-options") || "") ? "pass" : "fail",
+    get("x-content-type-options") ? "Header present." : "Header absent.",
+    "Send X-Content-Type-Options: nosniff on all responses.");
+  const frameOk = get("x-frame-options") || /frame-ancestors/i.test(csp || "");
+  add("frame", "Clickjacking protection", 8, frameOk ? "pass" : "fail",
+    frameOk ? "X-Frame-Options or CSP frame-ancestors present." : "Neither X-Frame-Options nor CSP frame-ancestors found.",
+    "Send X-Frame-Options: SAMEORIGIN (or CSP frame-ancestors 'self') unless other sites must embed your pages.");
+  add("referrer", "Referrer-Policy", 5, get("referrer-policy") ? "pass" : "warn",
+    get("referrer-policy") ? "Header present." : "Header absent.",
+    "Send Referrer-Policy: strict-origin-when-cross-origin.");
+  add("permissions", "Permissions-Policy", 5, get("permissions-policy") ? "pass" : "warn",
+    get("permissions-policy") ? "Header present." : "Header absent.",
+    "Send a Permissions-Policy disabling browser features you do not use (camera, microphone, geolocation).");
+  const cookies = typeof h.getSetCookie === "function" ? h.getSetCookie()
+    : (get("set-cookie") ? [get("set-cookie")] : []);
+  if (cookies.length === 0) {
+    add("cookies", "Cookie flags (Secure / HttpOnly / SameSite)", 8, "na",
+      "Homepage set no cookies, so cookie flags could not be checked.",
+      "When you set cookies, mark them Secure, HttpOnly and SameSite=Lax or Strict.");
+  } else {
+    const bad = cookies.filter(c => !/;\s*secure/i.test(c) || !/;\s*httponly/i.test(c) || !/;\s*samesite/i.test(c));
+    add("cookies", "Cookie flags (Secure / HttpOnly / SameSite)", 8,
+      bad.length === 0 ? "pass" : bad.length === cookies.length ? "fail" : "warn",
+      `${cookies.length} cookie(s) set on homepage; ${bad.length} missing at least one of Secure/HttpOnly/SameSite.`,
+      "Mark cookies Secure, HttpOnly and SameSite=Lax or Strict (session cookies especially).");
+  }
+  const disclosure = ["server", "x-powered-by", "x-aspnet-version", "x-generator"]
+    .filter(n => { const v = get(n); return v && /\d/.test(v); });
+  const anyDisclosure = ["server", "x-powered-by", "x-aspnet-version", "x-generator"].filter(n => get(n));
+  add("disclosure", "Technology/version disclosure", 4,
+    disclosure.length ? "warn" : "pass",
+    disclosure.length ? `Version details exposed via: ${disclosure.join(", ")}.`
+      : anyDisclosure.length ? "Server header present without version details." : "No server/technology headers found.",
+    "Remove version numbers from Server / X-Powered-By headers so attackers cannot fingerprint exact software.");
+  const body = final.body || "";
+  const mixed = [...body.matchAll(/(?:src|href|action)\s*=\s*["']http:\/\//gi)].length;
+  add("mixed", "Mixed content on homepage", 8,
+    !httpsResult ? "na" : mixed === 0 ? "pass" : "fail",
+    !httpsResult ? "Not checked (no HTTPS page)." :
+      mixed === 0 ? "No http:// resources referenced in the homepage sample."
+        : `${mixed} http:// resource reference(s) in the homepage sample.`,
+    "Load every script, style, image and form over https://; update hard-coded http:// URLs.");
+  const pwForm = /type\s*=\s*["']password["']/i.test(body);
+  const httpForm = /<form[^>]+action\s*=\s*["']http:\/\//i.test(body);
+  add("login", "Login/password form safety (homepage sample)", 4,
+    httpForm || (pwForm && !httpsResult) ? "fail" : "pass",
+    httpForm ? "A form on the homepage submits to an http:// address."
+      : pwForm ? "Password field found on the HTTPS homepage sample."
+        : "No password field or insecure form found in the homepage sample.",
+    "Always serve and submit login forms over HTTPS only.");
+
+  // DNS email / certificate records (public DNS, no probing of the site).
+  const [txt, dmarc, caa] = await Promise.all([
+    doh(host, "TXT", fetchImpl), doh(`_dmarc.${host}`, "TXT", fetchImpl), doh(host, "CAA", fetchImpl),
+  ]).catch(() => [[], [], []]);
+  const spf = txt.find(t => /v=spf1/i.test(t));
+  add("spf", "SPF record (email spoofing)", 5, spf ? "pass" : "warn",
+    spf ? "SPF TXT record present." : "No SPF TXT record found.",
+    "Publish an SPF record listing servers allowed to send email for your domain (or v=spf1 -all if you send none).");
+  const dm = dmarc.find(t => /v=DMARC1/i.test(t));
+  const dmPolicy = dm ? ((dm.match(/p=(none|quarantine|reject)/i) || [])[1] || "none").toLowerCase() : null;
+  add("dmarc", "DMARC record (email spoofing)", 5,
+    dmPolicy === "reject" || dmPolicy === "quarantine" ? "pass" : dm ? "warn" : "fail",
+    dm ? `DMARC present with policy p=${dmPolicy}.` : "No DMARC record found.",
+    "Publish a DMARC record at _dmarc and move the policy to p=quarantine or p=reject.");
+  add("caa", "CAA record (certificate control)", 3, caa.length ? "pass" : "warn",
+    caa.length ? "CAA record present." : "No CAA record found.",
+    "Add a CAA record naming the certificate authorities allowed to issue certificates for your domain.");
+
+  // security.txt — the one well-known file we fetch, by design.
+  let secTxt = false;
+  if (httpsResult) {
+    try {
+      const r = await fetchValidated(`https://${host}/.well-known/security.txt`, fetchImpl, MAX_SMALL_BYTES);
+      secTxt = r.res.status === 200 && /contact\s*:/i.test(r.body);
+    } catch { /* absent */ }
+  }
+  add("securitytxt", "security.txt contact file", 2, secTxt ? "pass" : "warn",
+    secTxt ? "/.well-known/security.txt present with a Contact line." : "No valid security.txt found.",
+    "Publish /.well-known/security.txt so researchers can report problems to you privately.");
+
+  const applicable = checks.filter(c => c.status !== "na");
+  const max = applicable.reduce((n, c) => n + c.weight, 0);
+  const earned = applicable.reduce((n, c) =>
+    n + c.weight * (c.status === "pass" ? 1 : c.status === "warn" ? 0.5 : 0), 0);
+  const score = Math.round((earned / max) * 100);
+  const fixes = checks.filter(c => c.status === "fail" || c.status === "warn")
+    .sort((a, b) => (b.weight * (b.status === "fail" ? 1 : 0.5)) - (a.weight * (a.status === "fail" ? 1 : 0.5)))
+    .map(c => ({ title: c.title, status: c.status, fix: c.fix }));
+
+  return {
+    domain: host, finalUrl: final.url, scannedAt: new Date().toISOString(),
+    score, grade: GRADE(score), checks, fixes,
+    note: "Basic external check of public headers, DNS records and the homepage only. " +
+      "This is not a penetration test and cannot prove a website is safe.",
+  };
+}
+
+
+// ---- Website vulnerability scanner (/api/scan) ----
+// Defensive, non-intrusive, authorised-use only. Per-isolate rate limits and
+// brief cache are best-effort; Cloudflare dashboard rate limiting is the
+// production gate. No storage of domains/reports by default.
+const SCAN_WINDOW_MS = 10 * 60 * 1000;
+const SCAN_LIMITS = { perIp: 5, perDomain: 3 };
+const scanHits = new Map();
+const scanCache = new Map();
+function scanRateLimited(key, limit) {
+  const now = Date.now();
+  const arr = (scanHits.get(key) || []).filter(t => now - t < SCAN_WINDOW_MS);
+  if (arr.length >= limit) { scanHits.set(key, arr); return true; }
+  arr.push(now); scanHits.set(key, arr); return false;
+}
+function scanJson(obj, status = 200) {
+  return new Response(JSON.stringify(obj), { status, headers: {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+}
+async function handleScan(request) {
+  if (request.method !== "POST") return scanJson({ error: "Method not allowed." }, 405);
+  let body;
+  try { body = await request.json(); } catch { return scanJson({ error: "Invalid request." }, 400); }
+  if (!body || body.attested !== true)
+    return scanJson({ error: "Please confirm you own this website or have permission to test it." }, 400);
+  let domain;
+  try { domain = normaliseDomain(body.domain); }
+  catch (e) { return scanJson({ error: e.reason || "Enter a valid domain." }, 400); }
+  const ip = request.headers.get("cf-connecting-ip") || "local";
+  if (scanRateLimited("ip:" + ip, SCAN_LIMITS.perIp) || scanRateLimited("dom:" + domain, SCAN_LIMITS.perDomain))
+    return scanJson({ error: "Too many scans. Please wait a few minutes and try again." }, 429);
+  const hit = scanCache.get(domain);
+  if (hit && Date.now() - hit.at < SCAN_WINDOW_MS) return scanJson({ ...hit.report, cached: true });
+  try {
+    const report = await scanDomain(domain);
+    report.scanId = crypto.randomUUID().slice(0, 8).toUpperCase();
+    scanCache.set(domain, { at: Date.now(), report });
+    return scanJson(report);
+  } catch (e) {
+    if (e instanceof ScanRejected) return scanJson({ error: e.reason }, 400);
+    return scanJson({ error: "We could not complete that scan. Please try again." }, 502);
+  }
 }
 
 export default {
@@ -529,6 +895,8 @@ export default {
         : slug === "latest-breaches" ? "Latest company breaches"
         : slug === "ransomware-tracker" ? "Ransomware tracker"
         : slug === "exploited-vulnerabilities" ? "Exploited vulnerabilities"
+        : slug === "website-vulnerability-scanner" ? "Website vulnerability scanner"
+        : slug === "sample-security-report" ? "Sample security report"
         : "Cyber attacks in " + pretty;
       return new Response(ogSvg(title, "Reported incidents · updated near-real-time"), {
         headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" } });
@@ -579,6 +947,9 @@ export default {
         return new Response("Temporarily unavailable — please retry shortly.", { status: 502,
           headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
+    }
+    if (url.pathname === "/api/scan") {
+      return handleScan(request);
     }
     if (url.pathname.startsWith("/api/")) {
       return new Response(JSON.stringify({ ok: false, error: "not_found" }), {

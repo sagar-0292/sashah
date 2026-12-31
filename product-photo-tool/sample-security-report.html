@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample Website Security Report — sahaay.online | Sahaay</title>
+<meta name="description" content="Sample paid website security evidence report generated from a real scan of sahaay.online (59/100): executive summary, prioritised platform fix steps, developer appendix, methodology and limitations.">
+<link rel="canonical" href="https://sahaay.online/sample-security-report">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sahaay Cyber Attack Tracker">
+<meta property="og:title" content="Sample Website Security Report — sahaay.online">
+<meta property="og:description" content="Exactly what a paid evidence report looks like, generated from a real scan of our own website, findings and all.">
+<meta property="og:url" content="https://sahaay.online/sample-security-report">
+<meta property="og:image" content="https://sahaay.online/og/sample-security-report.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0e0d"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--bg:#0a0d0a;--panel:#11150f;--line:#2a3324;--text:#e8ecdf;--muted:#a7b096;--green:#7ee787;--amber:#e3b341;--red:#f47067}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+.mono{font-family:ui-monospace,Menlo,monospace}.brand{font-family:ui-monospace,monospace;letter-spacing:.14em;color:var(--green);text-transform:uppercase;font-size:.82rem}
+h1{font-family:Georgia,serif;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.18;margin:14px 0 6px}
+h2{font-family:Georgia,serif;margin:34px 0 10px}.muted{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+.score{font-family:Georgia,serif;font-size:3.4rem;line-height:1}
+.check{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:560px){.check{grid-template-columns:1fr}}
+.pill{font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid;border-radius:999px;padding:3px 10px;height:fit-content;width:fit-content}
+.pass{color:var(--green);border-color:var(--green)}.warn{color:var(--amber);border-color:var(--amber)}
+.fail{color:var(--red);border-color:var(--red)}.na{color:var(--muted);border-color:var(--line)}
+.check h3{margin:0 0 3px;font-size:1rem}.check p{margin:0;color:var(--muted);font-size:.93rem;overflow-wrap:anywhere}
+ol li{margin:10px 0;color:var(--muted)}ol b{color:var(--text)}
+.sample{border:1px solid rgba(227,179,65,.55);background:rgba(227,179,65,.08);color:#f0d48a;border-radius:12px;padding:12px 16px}
+@media print{body{background:#fff;color:#111}.panel{background:#fff;border-color:#bbb}.check p,ol li,.muted{color:#333}}
+</style></head><body><div class="wrap">
+<div class="brand">Sahaay // Website Security Report</div>
+<p class="mono muted" style="font-size:.85rem"><a href="/website-vulnerability-scanner" style="color:#39c5cf">Free website scanner</a> · <a href="/" style="color:#39c5cf">Cyber Attack Tracker</a> · <a href="/contact" style="color:#39c5cf">Order a report</a></p>
+<h1>sahaay.online</h1>
+<p class="mono muted">SCAN SAMPLE-GNN62F · 31/12/2026, 9:44:14 am IST · METHODOLOGY v0.1 · EXTERNAL PUBLIC-SIGNAL CHECK</p>
+<p class="sample"><b>Sample report</b> generated from a real scan of our own website, to show exactly
+what a customer receives. Findings below are real for this domain at scan time.</p>
+
+<div class="panel"><div class="score">59/100 · Grade D</div>
+<p class="muted">4 check(s) failed, 3 need attention, 8 passed.
+Basic external check of public headers, DNS records and the homepage only. This is not a penetration test and cannot prove a website is safe.</p></div>
+
+<h2>Executive summary</h2>
+<div class="panel"><p>The most important gaps are: HTTP redirects to HTTPS; HSTS (Strict-Transport-Security); Content-Security-Policy; DMARC record (email spoofing). None of these means the site has been hacked; they are missing basic protections that make common attacks easier and that client/insurer questionnaires routinely ask about.
+Fix in the order below, then use the included retest to confirm each item closes.</p></div>
+
+<h2>Prioritised fixes with platform steps</h2>
+<div class="panel"><ol><li><b>Content-Security-Policy</b> (fail) — Add a Content-Security-Policy that only allows scripts/styles from sources you trust; start in report-only mode.<br><span class="mono" style="font-size:.86rem">HOW: Start with Content-Security-Policy-Report-Only, collect violations for a week, then enforce. WordPress: a headers plugin; Shopify: limited — use theme/meta options available; custom: set at server/CDN.</span></li><li><b>HTTP redirects to HTTPS</b> (fail) — Add a permanent (301) redirect from every http:// URL to its https:// equivalent.<br><span class="mono" style="font-size:.86rem">HOW: Cloudflare: SSL/TLS → Edge Certificates → Always Use HTTPS = On. WordPress: force HTTPS in Settings + a redirect plugin. Nginx: return 301 https://$host$request_uri; in the port-80 server block.</span></li><li><b>HSTS (Strict-Transport-Security)</b> (fail) — Send Strict-Transport-Security: max-age=31536000; includeSubDomains once HTTPS works everywhere.<br><span class="mono" style="font-size:.86rem">HOW: Cloudflare: Edge Certificates → HSTS (enable, max-age 12 months, include subdomains after testing). WordPress/custom: add the header via plugin or server config. Warning: only enable once every subdomain works on HTTPS.</span></li><li><b>DMARC record (email spoofing)</b> (fail) — Publish a DMARC record at _dmarc and move the policy to p=quarantine or p=reject.<br><span class="mono" style="font-size:.86rem">HOW: DNS TXT at _dmarc: v=DMARC1; p=none; rua=mailto:you@yourdomain — monitor reports 2 weeks, then p=quarantine, then p=reject.</span></li><li><b>SPF record (email spoofing)</b> (warn) — Publish an SPF record listing servers allowed to send email for your domain (or v=spf1 -all if you send none).<br><span class="mono" style="font-size:.86rem">HOW: DNS TXT at root: v=spf1 include:_spf.your-mail-provider -all (or v=spf1 -all if the domain sends no email).</span></li><li><b>CAA record (certificate control)</b> (warn) — Add a CAA record naming the certificate authorities allowed to issue certificates for your domain.<br><span class="mono" style="font-size:.86rem">HOW: DNS CAA: 0 issue &quot;letsencrypt.org&quot; (replace with your actual certificate authority).</span></li><li><b>security.txt contact file</b> (warn) — Publish /.well-known/security.txt so researchers can report problems to you privately.<br><span class="mono" style="font-size:.86rem">HOW: Create /.well-known/security.txt with Contact: (your contact page URL), Expires: (date &lt;1 year), Preferred-Languages: en.</span></li></ol></div>
+
+<h2>Developer appendix — every check, evidence, weight</h2>
+<div class="panel"><div class="check"><span class="pill pass">pass</span>
+<div><h3>HTTPS available <span class="mono muted">weight 15</span></h3>
+<p>Evidence: Homepage loads over HTTPS (status 200).</p></div></div><div class="check"><span class="pill fail">fail</span>
+<div><h3>HTTP redirects to HTTPS <span class="mono muted">weight 10</span></h3>
+<p>Evidence: http:// version loads without redirecting to HTTPS.</p><p>Fix: Add a permanent (301) redirect from every http:// URL to its https:// equivalent.</p></div></div><div class="check"><span class="pill fail">fail</span>
+<div><h3>HSTS (Strict-Transport-Security) <span class="mono muted">weight 10</span></h3>
+<p>Evidence: Header absent.</p><p>Fix: Send Strict-Transport-Security: max-age=31536000; includeSubDomains once HTTPS works everywhere.</p></div></div><div class="check"><span class="pill fail">fail</span>
+<div><h3>Content-Security-Policy <span class="mono muted">weight 12</span></h3>
+<p>Evidence: Header absent.</p><p>Fix: Add a Content-Security-Policy that only allows scripts/styles from sources you trust; start in report-only mode.</p></div></div><div class="check"><span class="pill pass">pass</span>
+<div><h3>X-Content-Type-Options: nosniff <span class="mono muted">weight 6</span></h3>
+<p>Evidence: Header present.</p></div></div><div class="check"><span class="pill pass">pass</span>
+<div><h3>Clickjacking protection <span class="mono muted">weight 8</span></h3>
+<p>Evidence: X-Frame-Options or CSP frame-ancestors present.</p></div></div><div class="check"><span class="pill pass">pass</span>
+<div><h3>Referrer-Policy <span class="mono muted">weight 5</span></h3>
+<p>Evidence: Header present.</p></div></div><div class="check"><span class="pill pass">pass</span>
+<div><h3>Permissions-Policy <span class="mono muted">weight 5</span></h3>
+<p>Evidence: Header present.</p></div></div><div class="check"><span class="pill na">na</span>
+<div><h3>Cookie flags (Secure / HttpOnly / SameSite) <span class="mono muted">weight 8</span></h3>
+<p>Evidence: Homepage set no cookies, so cookie flags could not be checked.</p></div></div><div class="check"><span class="pill pass">pass</span>
+<div><h3>Technology/version disclosure <span class="mono muted">weight 4</span></h3>
+<p>Evidence: Server header present without version details.</p></div></div><div class="check"><span class="pill pass">pass</span>
+<div><h3>Mixed content on homepage <span class="mono muted">weight 8</span></h3>
+<p>Evidence: No http:// resources referenced in the homepage sample.</p></div></div><div class="check"><span class="pill pass">pass</span>
+<div><h3>Login/password form safety (homepage sample) <span class="mono muted">weight 4</span></h3>
+<p>Evidence: No password field or insecure form found in the homepage sample.</p></div></div><div class="check"><span class="pill warn">warn</span>
+<div><h3>SPF record (email spoofing) <span class="mono muted">weight 5</span></h3>
+<p>Evidence: No SPF TXT record found.</p><p>Fix: Publish an SPF record listing servers allowed to send email for your domain (or v=spf1 -all if you send none).</p></div></div><div class="check"><span class="pill fail">fail</span>
+<div><h3>DMARC record (email spoofing) <span class="mono muted">weight 5</span></h3>
+<p>Evidence: No DMARC record found.</p><p>Fix: Publish a DMARC record at _dmarc and move the policy to p=quarantine or p=reject.</p></div></div><div class="check"><span class="pill warn">warn</span>
+<div><h3>CAA record (certificate control) <span class="mono muted">weight 3</span></h3>
+<p>Evidence: No CAA record found.</p><p>Fix: Add a CAA record naming the certificate authorities allowed to issue certificates for your domain.</p></div></div><div class="check"><span class="pill warn">warn</span>
+<div><h3>security.txt contact file <span class="mono muted">weight 2</span></h3>
+<p>Evidence: No valid security.txt found.</p><p>Fix: Publish /.well-known/security.txt so researchers can report problems to you privately.</p></div></div></div>
+
+<h2>Methodology &amp; limitations</h2>
+<div class="panel">
+<p>Checks map to the OWASP Secure Headers Project and Mozilla HTTP Observatory guidance; email checks
+follow SPF/DMARC standards; only a small subset of OWASP ASVS configuration requirements is observable
+from outside, and this report does not claim ASVS compliance. Score: published weights, pass = full,
+warn = half, fail = none, not-applicable excluded — reproducible from the appendix above.</p>
+<p class="muted">What was done: one homepage fetch over HTTP and HTTPS (redirects followed safely),
+public DNS lookups (SPF, DMARC, CAA), and the standard /.well-known/security.txt file. What was not
+done: no exploitation, login testing, port scanning, brute-forcing, hidden-file probing, or subdomain
+enumeration. A human penetration test would additionally attempt controlled exploitation, test
+authentication and business logic, and review code/configuration — we do not sell penetration testing.</p>
+<p class="muted">Confidence: header/DNS findings are directly observed (high confidence). Homepage-sample
+findings (mixed content, forms, cookies) cover the homepage only and can miss issues on other pages.
+Retest included after fixes; report link expires and can be deleted on request.</p>
+</div>
+<p class="muted mono" style="font-size:.82rem">SAHAAY · REPORT SAMPLE-GNN62F · NOT A PENETRATION TEST, AUDIT OR CERTIFICATION</p>
+</div></body></html>
