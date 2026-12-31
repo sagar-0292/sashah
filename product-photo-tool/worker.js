@@ -3,6 +3,7 @@
 //   cache-based refresh: news feeds every 15 minutes, catalogues hourly.
 // - Old Sahaay Studio / calculator URLs 301 to the tracker homepage.
 // - Everything else is served from static assets.
+const SECURITY_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://adservice.google.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests";
 const UA = "Mozilla/5.0 (compatible; SahaayCyberTracker/1.0; +https://sahaay.online)";
 
 const OLD_PATHS = new RegExp(
@@ -870,6 +871,8 @@ async function handleScan(request, env) {
         headers.set("referrer-policy", "strict-origin-when-cross-origin");
         headers.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
         headers.set("x-frame-options", "SAMEORIGIN");
+        headers.set("strict-transport-security", "max-age=31536000; includeSubDomains");
+        headers.set("content-security-policy", SECURITY_CSP);
         return new Response(res.body, { status: 200, headers });
       };
     }
@@ -883,9 +886,12 @@ async function handleScan(request, env) {
   }
 }
 
-export default {
-  async fetch(request, env, ctx) {
+async function handleRequest(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/.well-known/security.txt") {
+      return new Response("Contact: https://sahaay.online/contact\nExpires: 2027-12-31T00:00:00.000Z\nPreferred-Languages: en\nCanonical: https://sahaay.online/.well-known/security.txt\n",
+        { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" } });
+    }
     if (OLD_PATHS.test(url.pathname)) {
       return Response.redirect(new URL("/", url.origin).toString(), 301);
     }
@@ -976,5 +982,37 @@ export default {
         status: 404, headers: { "Content-Type": "application/json" } });
     }
     return env.ASSETS.fetch(request);
+}
+
+// Security headers on every response. /embed/card must stay embeddable, so it
+// gets no X-Frame-Options and a CSP without frame-ancestors.
+export default {
+  async fetch(request, env, ctx) {
+    const res = await handleRequest(request, env, ctx);
+    const url = new URL(request.url);
+    const headers = new Headers(res.headers);
+    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    if (url.pathname === "/embed/card") {
+      headers.delete("X-Frame-Options");
+      headers.set("Content-Security-Policy", SECURITY_CSP.replace("frame-ancestors 'self'; ", ""));
+    } else {
+      headers.set("X-Frame-Options", "SAMEORIGIN");
+      headers.set("Content-Security-Policy", SECURITY_CSP);
+    }
+    const cookies = typeof headers.getSetCookie === "function" ? headers.getSetCookie() : [];
+    if (cookies.length) {
+      headers.delete("set-cookie");
+      for (const c of cookies) {
+        let v = c;
+        if (!/;\s*secure/i.test(v)) v += "; Secure";
+        if (!/;\s*httponly/i.test(v)) v += "; HttpOnly";
+        if (!/;\s*samesite/i.test(v)) v += "; SameSite=Lax";
+        headers.append("set-cookie", v);
+      }
+    }
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   },
 };
